@@ -4253,8 +4253,7 @@
                 ${photo ? `<h2>${escH(r.rep_photo.replace(/\s*\(.*\)/, ''))}</h2><img src="${photo}">` : ''}
                 <div class="sig"><div>${escH(r.rep_sign1)}<div class="ln">&nbsp;</div></div><div>${escH(r.rep_sign2)}<div class="ln">&nbsp;</div></div></div>
                 <div class="foot">${escH(r.rep_gen)} v${APP_VERSION} · ${escH(fmtFull(e.created))}</div>
-                    <script src="pasang.js"></script>
-</body></html>`;
+                </body></html>`;
             };
             const reportPdf = async (e, photo) => {
                 const PM = PDFMSG[lang] || PDFMSG.en;
@@ -5911,5 +5910,6 @@
 
         ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
+    <script src="pasang.js"></script>
 </body>
 </html>
