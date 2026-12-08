@@ -1,7 +1,7 @@
 /* KAFFAH MR PRO — service worker versi web (PWA).
    Menyimpan halaman dan pustaka agar aplikasi tetap terbuka tanpa internet.
    Data dari internet (alamat, peta, ketinggian medan, cek jam) tidak disimpan. */
-const VERSI = 'kaffah-pwa-2.17';
+const VERSI = 'kaffah-pwa-2.18';
 const INTI = ['./', 'index.html', 'manifest.webmanifest', 'config.js', 'ikon-180.png', 'ikon-192.png', 'ikon-512.png'];
 const PUSTAKA = ["https://cdn.tailwindcss.com", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "https://unpkg.com/react@18.3.1/umd/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js", "https://unpkg.com/@babel/standalone@7.26.10/babel.min.js", "https://unpkg.com/astronomy-engine@2.1.19/astronomy.browser.min.js", "https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js", "https://unpkg.com/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js", "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;600;800&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap"];
 const HOST_PUSTAKA = ['unpkg.com', 'cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
