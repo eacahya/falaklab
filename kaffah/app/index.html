@@ -684,7 +684,7 @@
     }
     function addDays(ymd, n) { var q = new Date(Date.UTC(ymd.Y, ymd.M - 1, ymd.D + n)); return { Y: q.getUTCFullYear(), M: q.getUTCMonth() + 1, D: q.getUTCDate() }; }
 
-    // Titik rujukan wilayah Indonesia: ibu kota provinsi dan titik terluar (seperti paparan Kemenag per kota)
+    // Titik rujukan wilayah Indonesia: ibu kota provinsi, titik terluar, dan kabupaten/kota (data BMKG)
     var INDONESIA = [
         { name: 'Sabang', lat: 5.89, lon: 95.32, elev: 0 },
         { name: 'Banda Aceh', lat: 5.55, lon: 95.32, elev: 0 },
@@ -726,7 +726,502 @@
         { name: 'Nabire', lat: -3.37, lon: 135.50, elev: 0 },
         { name: 'Jayapura', lat: -2.53, lon: 140.72, elev: 0 },
         { name: 'Wamena', lat: -4.10, lon: 138.95, elev: 0 },
-        { name: 'Merauke', lat: -8.49, lon: 140.40, elev: 0 }
+        { name: 'Merauke', lat: -8.49, lon: 140.40, elev: 0 },
+        // Kabupaten/kota seluruh Indonesia (koordinat dari BMKG, Informasi Awal Bulan Rajab 1448 H)
+        // Ibukota Provinsi
+        { name: "Surabaya, Jawa Timur", lat: -7.3365, lon: 112.715, elev: 0 },
+        // Aceh
+        { name: "Calang", lat: 4.6345, lon: 95.5808, elev: 0 },
+        { name: "Jantho", lat: 5.3008, lon: 95.6015, elev: 0 },
+        { name: "Sigli", lat: 5.381, lon: 95.9578, elev: 0 },
+        { name: "Meulaboh", lat: 4.1588, lon: 96.1247, elev: 0 },
+        { name: "Meureudu", lat: 5.233, lon: 96.2613, elev: 0 },
+        { name: "Suka Makmue", lat: 4.176, lon: 96.3065, elev: 0 },
+        { name: "Sinabang", lat: 2.4795, lon: 96.3805, elev: 0 },
+        { name: "Bireuen", lat: 5.1978, lon: 96.7023, elev: 0 },
+        { name: "Blangpidie", lat: 3.7375, lon: 96.8342, elev: 0 },
+        { name: "Takengon", lat: 4.6328, lon: 96.8427, elev: 0 },
+        { name: "Simpang Tiga Redelong", lat: 4.7253, lon: 96.8705, elev: 0 },
+        { name: "Lhokseumawe", lat: 5.18, lon: 97.142, elev: 0 },
+        { name: "Tapak Tuan", lat: 3.258, lon: 97.1793, elev: 0 },
+        { name: "Lhoksukon", lat: 5.0418, lon: 97.3225, elev: 0 },
+        { name: "Blang Kejeren", lat: 3.9972, lon: 97.3385, elev: 0 },
+        { name: "Idi Rayeuk", lat: 4.949, lon: 97.7728, elev: 0 },
+        { name: "Singkil", lat: 2.2842, lon: 97.7877, elev: 0 },
+        { name: "Kutacane", lat: 3.4848, lon: 97.8108, elev: 0 },
+        { name: "Langsa", lat: 4.4698, lon: 97.9712, elev: 0 },
+        { name: "Subulussalam", lat: 2.654, lon: 98.0018, elev: 0 },
+        { name: "Karang Baru", lat: 4.2608, lon: 98.0607, elev: 0 },
+        // Sumatera Utara
+        { name: "Lotu", lat: 1.3972, lon: 97.3547, elev: 0 },
+        { name: "Lahomi", lat: 0.9993, lon: 97.4948, elev: 0 },
+        { name: "Gunung Sitoli", lat: 1.2937, lon: 97.6097, elev: 0 },
+        { name: "Teluk Dalam", lat: 0.5687, lon: 97.82, elev: 0 },
+        { name: "Sidikalang", lat: 2.7472, lon: 98.3143, elev: 0 },
+        { name: "Salak", lat: 2.5417, lon: 98.3238, elev: 0 },
+        { name: "Stabat", lat: 3.7627, lon: 98.4498, elev: 0 },
+        { name: "Binjai", lat: 3.608, lon: 98.4973, elev: 0 },
+        { name: "Kabanjahe", lat: 3.1047, lon: 98.498, elev: 0 },
+        { name: "Panguruan", lat: 2.6067, lon: 98.6953, elev: 0 },
+        { name: "Dolok Sanggul", lat: 2.2612, lon: 98.7475, elev: 0 },
+        { name: "Sibolga", lat: 1.738, lon: 98.7785, elev: 0 },
+        { name: "Lubuk Pakam", lat: 3.5582, lon: 98.8802, elev: 0 },
+        { name: "Parapat", lat: 2.6673, lon: 98.9383, elev: 0 },
+        { name: "Tarutung", lat: 2.021, lon: 98.9647, elev: 0 },
+        { name: "Balige", lat: 2.3317, lon: 99.0513, elev: 0 },
+        { name: "Pematangsiantar", lat: 2.954, lon: 99.0573, elev: 0 },
+        { name: "Sei Rampah", lat: 3.5057, lon: 99.1122, elev: 0 },
+        { name: "Tebing Tinggi, Sumatera Utara", lat: 3.3295, lon: 99.16, elev: 0 },
+        { name: "Padang Sidempuan", lat: 1.3737, lon: 99.2705, elev: 0 },
+        { name: "Sipirok", lat: 1.6013, lon: 99.2735, elev: 0 },
+        { name: "Limapuluh", lat: 3.1687, lon: 99.4175, elev: 0 },
+        { name: "Panyabungan", lat: 0.8608, lon: 99.5628, elev: 0 },
+        { name: "Gunung Tua", lat: 1.5073, lon: 99.6245, elev: 0 },
+        { name: "Kisaran", lat: 2.9787, lon: 99.6298, elev: 0 },
+        { name: "Aek Kanopan", lat: 2.5687, lon: 99.6427, elev: 0 },
+        { name: "Sibuhuan", lat: 1.054, lon: 99.7325, elev: 0 },
+        { name: "Tanjung Balai", lat: 2.9652, lon: 99.8005, elev: 0 },
+        { name: "Rantau Prapat", lat: 2.0947, lon: 99.834, elev: 0 },
+        { name: "Kota Pinang", lat: 1.8953, lon: 100.0837, elev: 0 },
+        // Sumatera Barat
+        { name: "Tua Pejat", lat: -2.0422, lon: 99.5825, elev: 0 },
+        { name: "Simpang Ampek", lat: 0.1073, lon: 99.8233, elev: 0 },
+        { name: "Lubuk Basung", lat: -0.315, lon: 100.0307, elev: 0 },
+        { name: "Pariaman", lat: -0.6287, lon: 100.1197, elev: 0 },
+        { name: "Lubuk Sikaping", lat: 0.1388, lon: 100.1657, elev: 0 },
+        { name: "Parit Malintang", lat: -0.6327, lon: 100.2783, elev: 0 },
+        { name: "Bukittinggi", lat: -0.3048, lon: 100.3725, elev: 0 },
+        { name: "Padangpanjang", lat: -0.4653, lon: 100.4018, elev: 0 },
+        { name: "Painan", lat: -1.3453, lon: 100.579, elev: 0 },
+        { name: "Batusangkar", lat: -0.4523, lon: 100.5922, elev: 0 },
+        { name: "Arosuka", lat: -0.9522, lon: 100.621, elev: 0 },
+        { name: "Payakumbuh", lat: -0.2243, lon: 100.635, elev: 0 },
+        { name: "Solok", lat: -0.7962, lon: 100.6633, elev: 0 },
+        { name: "Sawahlunto", lat: -0.6772, lon: 100.7745, elev: 0 },
+        { name: "Muaro Sijunjung", lat: -0.6608, lon: 100.9312, elev: 0 },
+        { name: "Padang Aro", lat: -1.5505, lon: 101.2498, elev: 0 },
+        { name: "Sungai Dareh", lat: -0.9557, lon: 101.5013, elev: 0 },
+        // Riau
+        { name: "Pasir Pengaraian", lat: 0.8958, lon: 100.3083, elev: 0 },
+        { name: "Bagan Siapi-api", lat: 2.1615, lon: 100.8028, elev: 0 },
+        { name: "Bangkinang", lat: 0.3468, lon: 101.0275, elev: 0 },
+        { name: "Dumai", lat: 1.581, lon: 101.386, elev: 0 },
+        { name: "Teluk Kuantan", lat: -0.5213, lon: 101.5345, elev: 0 },
+        { name: "Pangkalan Kerinci", lat: 0.4017, lon: 101.8575, elev: 0 },
+        { name: "Siak Sri Indrapura", lat: 0.812, lon: 102.0288, elev: 0 },
+        { name: "Bengkalis", lat: 1.4707, lon: 102.1062, elev: 0 },
+        { name: "Rengat", lat: -0.3908, lon: 102.4402, elev: 0 },
+        { name: "Selat Panjang", lat: 1.0143, lon: 102.713, elev: 0 },
+        { name: "Tembilahan", lat: -0.3292, lon: 103.1565, elev: 0 },
+        // Bengkulu
+        { name: "Mukomuko", lat: -2.578, lon: 101.1173, elev: 0 },
+        { name: "Arga Makmur", lat: -3.44, lon: 102.1972, elev: 0 },
+        { name: "Muara Aman", lat: -3.1198, lon: 102.1998, elev: 0 },
+        { name: "Karang Tinggi", lat: -3.7465, lon: 102.425, elev: 0 },
+        { name: "Curup", lat: -3.479, lon: 102.5258, elev: 0 },
+        { name: "Kepahiang", lat: -3.6413, lon: 102.5743, elev: 0 },
+        { name: "Tais", lat: -4.0748, lon: 102.5855, elev: 0 },
+        { name: "Kota Manna", lat: -4.4558, lon: 102.9062, elev: 0 },
+        { name: "Bintuhan", lat: -4.7847, lon: 103.345, elev: 0 },
+        // Jambi
+        { name: "Siulak", lat: -1.968, lon: 101.3562, elev: 0 },
+        { name: "Sungai Penuh", lat: -2.0662, lon: 101.3937, elev: 0 },
+        { name: "Muaro Bungo", lat: -1.483, lon: 102.1152, elev: 0 },
+        { name: "Bangko", lat: -2.0687, lon: 102.272, elev: 0 },
+        { name: "Muara Tebo", lat: -1.4888, lon: 102.4425, elev: 0 },
+        { name: "Sorolangun", lat: -2.3028, lon: 102.7242, elev: 0 },
+        { name: "Muara Bulian", lat: -1.7115, lon: 103.2548, elev: 0 },
+        { name: "Kuala Tungkal", lat: -0.8193, lon: 103.464, elev: 0 },
+        { name: "Sengeti", lat: -1.4543, lon: 103.5107, elev: 0 },
+        { name: "Muara Sabak", lat: -1.1275, lon: 103.8545, elev: 0 },
+        // Kepulauan Riau
+        { name: "Tanjung Balai Karimun", lat: 1.0257, lon: 103.3905, elev: 0 },
+        { name: "Batam", lat: 1.1265, lon: 104.053, elev: 0 },
+        { name: "Bandar Seri Bentan", lat: 1.0868, lon: 104.5037, elev: 0 },
+        { name: "Daik", lat: -0.2298, lon: 104.6085, elev: 0 },
+        { name: "Tarempa", lat: 3.2168, lon: 106.2158, elev: 0 },
+        { name: "Ranai", lat: 3.9527, lon: 108.3835, elev: 0 },
+        // Sumatera Selatan
+        { name: "Lubuklinggau", lat: -3.297, lon: 102.8602, elev: 0 },
+        { name: "Rupit", lat: -2.7085, lon: 102.9098, elev: 0 },
+        { name: "Muara Beliti", lat: -3.2418, lon: 103.0112, elev: 0 },
+        { name: "Tebing Tinggi, Sumatera Selatan", lat: -3.5942, lon: 103.0863, elev: 0 },
+        { name: "Pagar Alam", lat: -4.0213, lon: 103.2503, elev: 0 },
+        { name: "Lahat", lat: -3.7887, lon: 103.5395, elev: 0 },
+        { name: "Muara Enim", lat: -3.6547, lon: 103.7767, elev: 0 },
+        { name: "Talang Ubi", lat: -3.2728, lon: 103.8242, elev: 0 },
+        { name: "Sekayu", lat: -2.8857, lon: 103.836, elev: 0 },
+        { name: "Muaradua", lat: -4.5335, lon: 104.0738, elev: 0 },
+        { name: "Baturaja", lat: -4.1215, lon: 104.171, elev: 0 },
+        { name: "Prabumulih", lat: -3.4232, lon: 104.2417, elev: 0 },
+        { name: "Martapura", lat: -4.3158, lon: 104.3462, elev: 0 },
+        { name: "Pangkalan Balai", lat: -2.9138, lon: 104.4068, elev: 0 },
+        { name: "Indralaya", lat: -3.1907, lon: 104.6822, elev: 0 },
+        { name: "Kayu Agung", lat: -3.3932, lon: 104.8337, elev: 0 },
+        // Lampung
+        { name: "Krui", lat: -5.1867, lon: 103.9335, elev: 0 },
+        { name: "Liwa", lat: -5.0363, lon: 104.0827, elev: 0 },
+        { name: "Blambangan Umpu", lat: -4.5338, lon: 104.4808, elev: 0 },
+        { name: "Kotaagung", lat: -5.4925, lon: 104.623, elev: 0 },
+        { name: "Kotabumi", lat: -4.819, lon: 104.8797, elev: 0 },
+        { name: "Pringsewu", lat: -5.348, lon: 104.9718, elev: 0 },
+        { name: "Gedong Tataan", lat: -5.4005, lon: 105.0872, elev: 0 },
+        { name: "Panaragan", lat: -4.5023, lon: 105.0908, elev: 0 },
+        { name: "Gunungsugih", lat: -4.9803, lon: 105.2115, elev: 0 },
+        { name: "Menggala", lat: -4.4947, lon: 105.2202, elev: 0 },
+        { name: "Metro", lat: -5.1147, lon: 105.3067, elev: 0 },
+        { name: "Wiraga Mulya", lat: -3.8732, lon: 105.4278, elev: 0 },
+        { name: "Sukadana, Lampung", lat: -5.0665, lon: 105.5508, elev: 0 },
+        { name: "Kalianda", lat: -5.7168, lon: 105.587, elev: 0 },
+        // Kepulauan Bangka Belitung
+        { name: "Mentok", lat: -2.0552, lon: 105.1808, elev: 0 },
+        { name: "Sungailiat", lat: -1.8812, lon: 106.1038, elev: 0 },
+        { name: "Koba", lat: -2.49, lon: 106.4092, elev: 0 },
+        { name: "Toboali", lat: -3.0198, lon: 106.5085, elev: 0 },
+        { name: "Tanjung Pandan", lat: -2.7415, lon: 107.6378, elev: 0 },
+        { name: "Manggar", lat: -2.8532, lon: 108.2947, elev: 0 },
+        // Banten
+        { name: "Cilegon", lat: -6.0152, lon: 106.0488, elev: 0 },
+        { name: "Pandeglang", lat: -6.3088, lon: 106.1043, elev: 0 },
+        { name: "Rangkasbitung", lat: -6.3598, lon: 106.2453, elev: 0 },
+        { name: "Tigaraksa", lat: -6.2782, lon: 106.4853, elev: 0 },
+        { name: "Tangerang", lat: -6.1698, lon: 106.6388, elev: 0 },
+        { name: "Ciputat", lat: -6.2838, lon: 106.714, elev: 0 },
+        // Dki Jakarta
+        { name: "Kepulauan Seribu", lat: -5.7453, lon: 106.6132, elev: 0 },
+        { name: "Jakarta Barat", lat: -6.1947, lon: 106.7368, elev: 0 },
+        { name: "Jakarta Timur", lat: -6.2978, lon: 106.884, elev: 0 },
+        { name: "Jakarta Utara", lat: -6.122, lon: 106.9175, elev: 0 },
+        // Jawa Barat
+        { name: "Pelabuhan Ratu", lat: -6.9882, lon: 106.5505, elev: 0 },
+        { name: "Depok", lat: -6.384, lon: 106.772, elev: 0 },
+        { name: "Bogor", lat: -6.6073, lon: 106.8087, elev: 0 },
+        { name: "Cibinong", lat: -6.4802, lon: 106.8233, elev: 0 },
+        { name: "Sukabumi", lat: -6.9212, lon: 106.9252, elev: 0 },
+        { name: "Bekasi", lat: -6.2407, lon: 106.9997, elev: 0 },
+        { name: "Cianjur", lat: -6.8208, lon: 107.1393, elev: 0 },
+        { name: "Cikarang", lat: -6.3658, lon: 107.1717, elev: 0 },
+        { name: "Karawang", lat: -6.3105, lon: 107.2923, elev: 0 },
+        { name: "Purwakarta", lat: -6.5558, lon: 107.441, elev: 0 },
+        { name: "Ngamprah", lat: -6.8488, lon: 107.5178, elev: 0 },
+        { name: "Soreang", lat: -7.0207, lon: 107.5287, elev: 0 },
+        { name: "Subang", lat: -6.5705, lon: 107.7608, elev: 0 },
+        { name: "Garut", lat: -7.2162, lon: 107.9008, elev: 0 },
+        { name: "Sumedang", lat: -6.8597, lon: 107.9198, elev: 0 },
+        { name: "Singaparna", lat: -7.3498, lon: 108.1097, elev: 0 },
+        { name: "Tasikmalaya", lat: -7.3258, lon: 108.2198, elev: 0 },
+        { name: "Majalengka", lat: -6.8355, lon: 108.2268, elev: 0 },
+        { name: "Indramayu", lat: -6.3268, lon: 108.322, elev: 0 },
+        { name: "Ciamis", lat: -7.3267, lon: 108.351, elev: 0 },
+        { name: "Kuningan", lat: -6.9818, lon: 108.4763, elev: 0 },
+        { name: "Sumber", lat: -6.7637, lon: 108.4782, elev: 0 },
+        { name: "Parigi, Jawa Barat", lat: -7.7015, lon: 108.4942, elev: 0 },
+        { name: "Banjar", lat: -7.3695, lon: 108.541, elev: 0 },
+        { name: "Cirebon", lat: -6.71, lon: 108.5583, elev: 0 },
+        // Jawa Tengah
+        { name: "Cilacap", lat: -7.7272, lon: 109.0087, elev: 0 },
+        { name: "Brebes", lat: -6.8707, lon: 109.036, elev: 0 },
+        { name: "Tegal", lat: -6.8673, lon: 109.137, elev: 0 },
+        { name: "Slawi", lat: -6.9747, lon: 109.1388, elev: 0 },
+        { name: "Purwokerto", lat: -7.4243, lon: 109.2292, elev: 0 },
+        { name: "Purbalingga", lat: -7.389, lon: 109.362, elev: 0 },
+        { name: "Pemalang", lat: -6.8905, lon: 109.3797, elev: 0 },
+        { name: "Kajen", lat: -7.0265, lon: 109.5902, elev: 0 },
+        { name: "Kebumen", lat: -7.6687, lon: 109.6502, elev: 0 },
+        { name: "Pekalongan", lat: -6.8902, lon: 109.6752, elev: 0 },
+        { name: "Banjarnegara", lat: -7.396, lon: 109.694, elev: 0 },
+        { name: "Wonosobo", lat: -7.3592, lon: 109.901, elev: 0 },
+        { name: "Purworejo", lat: -7.712, lon: 110.0077, elev: 0 },
+        { name: "Temanggung", lat: -7.3163, lon: 110.1745, elev: 0 },
+        { name: "Kendal", lat: -6.9205, lon: 110.2028, elev: 0 },
+        { name: "Magelang", lat: -7.4772, lon: 110.2168, elev: 0 },
+        { name: "Mungkid", lat: -7.5937, lon: 110.2202, elev: 0 },
+        { name: "Ungaran", lat: -7.135, lon: 110.4088, elev: 0 },
+        { name: "Salatiga", lat: -7.3297, lon: 110.4987, elev: 0 },
+        { name: "Boyolali", lat: -7.5317, lon: 110.597, elev: 0 },
+        { name: "Klaten", lat: -7.6898, lon: 110.6167, elev: 0 },
+        { name: "Demak", lat: -6.8947, lon: 110.6372, elev: 0 },
+        { name: "Jepara", lat: -6.591, lon: 110.6667, elev: 0 },
+        { name: "Surakarta", lat: -7.5745, lon: 110.8267, elev: 0 },
+        { name: "Kudus", lat: -6.8042, lon: 110.8325, elev: 0 },
+        { name: "Sukoharjo", lat: -7.6862, lon: 110.8437, elev: 0 },
+        { name: "Purwodadi", lat: -7.081, lon: 110.9162, elev: 0 },
+        { name: "Wonogiri", lat: -7.8145, lon: 110.9248, elev: 0 },
+        { name: "Karanganyar", lat: -7.5943, lon: 110.9385, elev: 0 },
+        { name: "Sragen", lat: -7.4287, lon: 111.0173, elev: 0 },
+        { name: "Pati", lat: -6.7537, lon: 111.0392, elev: 0 },
+        { name: "Rembang", lat: -6.7057, lon: 111.3478, elev: 0 },
+        { name: "Blora", lat: -6.9688, lon: 111.4122, elev: 0 },
+        // Di Yogyakarta
+        { name: "Wates", lat: -7.8672, lon: 110.1485, elev: 0 },
+        { name: "Bantul", lat: -7.8795, lon: 110.3318, elev: 0 },
+        { name: "Sleman", lat: -7.7145, lon: 110.3553, elev: 0 },
+        { name: "Wonosari", lat: -7.9642, lon: 110.5997, elev: 0 },
+        // Jawa Timur
+        { name: "Pacitan", lat: -8.1945, lon: 111.1013, elev: 0 },
+        { name: "Magetan", lat: -7.656, lon: 111.3272, elev: 0 },
+        { name: "Ngawi", lat: -7.4028, lon: 111.4432, elev: 0 },
+        { name: "Ponorogo", lat: -7.8713, lon: 111.4602, elev: 0 },
+        { name: "Madiun", lat: -7.6292, lon: 111.5153, elev: 0 },
+        { name: "Caruban", lat: -7.5483, lon: 111.6607, elev: 0 },
+        { name: "Trenggalek", lat: -8.0495, lon: 111.7093, elev: 0 },
+        { name: "Bojonegoro", lat: -7.1493, lon: 111.8808, elev: 0 },
+        { name: "Tulungagung", lat: -8.0647, lon: 111.8998, elev: 0 },
+        { name: "Nganjuk", lat: -7.6025, lon: 111.9, elev: 0 },
+        { name: "Kediri", lat: -7.827, lon: 112.01, elev: 0 },
+        { name: "Tuban", lat: -6.895, lon: 112.064, elev: 0 },
+        { name: "Blitar", lat: -8.098, lon: 112.164, elev: 0 },
+        { name: "Jombang", lat: -7.5568, lon: 112.2322, elev: 0 },
+        { name: "Lamongan", lat: -7.1202, lon: 112.4143, elev: 0 },
+        { name: "Mojokerto", lat: -7.4632, lon: 112.4308, elev: 0 },
+        { name: "Batu", lat: -7.8702, lon: 112.5263, elev: 0 },
+        { name: "Mojosari", lat: -7.5203, lon: 112.5592, elev: 0 },
+        { name: "Kepanjen", lat: -8.14, lon: 112.5618, elev: 0 },
+        { name: "Gresik", lat: -7.1665, lon: 112.6138, elev: 0 },
+        { name: "Malang", lat: -7.9823, lon: 112.6297, elev: 0 },
+        { name: "Sidoarjo", lat: -7.4458, lon: 112.7163, elev: 0 },
+        { name: "Bangkalan", lat: -7.0292, lon: 112.7463, elev: 0 },
+        { name: "Bangil", lat: -7.5975, lon: 112.7833, elev: 0 },
+        { name: "Pasuruan", lat: -7.6413, lon: 112.9057, elev: 0 },
+        { name: "Probolinggo", lat: -7.744, lon: 113.2148, elev: 0 },
+        { name: "Lumajang", lat: -8.1347, lon: 113.2233, elev: 0 },
+        { name: "Sampang", lat: -7.1948, lon: 113.2518, elev: 0 },
+        { name: "Kraksaan", lat: -7.7603, lon: 113.4153, elev: 0 },
+        { name: "Pamekasan", lat: -7.1603, lon: 113.4815, elev: 0 },
+        { name: "Jember", lat: -8.1685, lon: 113.7005, elev: 0 },
+        { name: "Bondowoso", lat: -7.9127, lon: 113.8208, elev: 0 },
+        { name: "Sumenep", lat: -7.008, lon: 113.8588, elev: 0 },
+        { name: "Situbondo", lat: -7.707, lon: 114.0043, elev: 0 },
+        { name: "Banyuwangi", lat: -8.2095, lon: 114.3727, elev: 0 },
+        // Kalimantan Barat
+        { name: "Mempawah", lat: 0.3658, lon: 108.952, elev: 0 },
+        { name: "Singkawang", lat: 0.9107, lon: 108.9888, elev: 0 },
+        { name: "Sambas", lat: 1.3615, lon: 109.307, elev: 0 },
+        { name: "Sungai Raya", lat: -0.1305, lon: 109.4075, elev: 0 },
+        { name: "Bengkayang", lat: 0.8263, lon: 109.4832, elev: 0 },
+        { name: "Sukadana, Kalimantan Barat", lat: -1.2413, lon: 109.9492, elev: 0 },
+        { name: "Ngabang", lat: 0.3807, lon: 109.9533, elev: 0 },
+        { name: "Ketapang", lat: -1.8383, lon: 109.9743, elev: 0 },
+        { name: "Sanggau", lat: 0.1245, lon: 110.6023, elev: 0 },
+        { name: "Sekadau", lat: 0.0167, lon: 110.8997, elev: 0 },
+        { name: "Sintang", lat: 0.0758, lon: 111.4953, elev: 0 },
+        { name: "Nanga Pinoh", lat: -0.3313, lon: 111.7367, elev: 0 },
+        { name: "Putussibau", lat: 0.8712, lon: 112.9235, elev: 0 },
+        // Kalimantan Tengah
+        { name: "Sukamara", lat: -2.7358, lon: 111.1665, elev: 0 },
+        { name: "Nanga Bulik", lat: -2.1407, lon: 111.3703, elev: 0 },
+        { name: "Pangkalan Bun", lat: -2.6713, lon: 111.6368, elev: 0 },
+        { name: "Kuala Pembuang", lat: -3.3818, lon: 112.5505, elev: 0 },
+        { name: "Sampit", lat: -2.5453, lon: 112.9635, elev: 0 },
+        { name: "Kasongan", lat: -1.9133, lon: 113.3913, elev: 0 },
+        { name: "Kuala Kurun", lat: -1.1005, lon: 113.867, elev: 0 },
+        { name: "Pulang Pisau", lat: -2.7505, lon: 114.2618, elev: 0 },
+        { name: "Kuala Kapuas", lat: -2.9648, lon: 114.4158, elev: 0 },
+        { name: "Purukcahu", lat: -0.6408, lon: 114.5687, elev: 0 },
+        { name: "Buntok", lat: -1.7197, lon: 114.845, elev: 0 },
+        { name: "Muara Teweh", lat: -0.9595, lon: 114.8932, elev: 0 },
+        { name: "Tamiang Layang", lat: -2.118, lon: 115.1713, elev: 0 },
+        // Kalimantan Selatan
+        { name: "Pelaihari", lat: -3.7993, lon: 114.7643, elev: 0 },
+        { name: "Marabahan", lat: -2.9845, lon: 114.7748, elev: 0 },
+        { name: "Banjarbaru", lat: -3.4612, lon: 114.8245, elev: 0 },
+        { name: "Rantau", lat: -2.9307, lon: 115.1613, elev: 0 },
+        { name: "Amuntai", lat: -2.4205, lon: 115.2547, elev: 0 },
+        { name: "Kandangan", lat: -2.7863, lon: 115.2683, elev: 0 },
+        { name: "Barabai", lat: -2.5815, lon: 115.3827, elev: 0 },
+        { name: "Tanjung, Kalimantan Selatan", lat: -2.1815, lon: 115.4395, elev: 0 },
+        { name: "Paringin", lat: -2.3535, lon: 115.4683, elev: 0 },
+        { name: "Batulicin", lat: -3.4508, lon: 116.0018, elev: 0 },
+        { name: "Kotabaru", lat: -3.2417, lon: 116.2265, elev: 0 },
+        // Kalimantan Timur
+        { name: "Ujoh Bilang", lat: 0.5017, lon: 115.2705, elev: 0 },
+        { name: "Sendawar", lat: -0.2333, lon: 115.6862, elev: 0 },
+        { name: "Tana Paser", lat: -1.9105, lon: 116.199, elev: 0 },
+        { name: "Penajam", lat: -1.301, lon: 116.737, elev: 0 },
+        { name: "Balikpapan", lat: -1.2768, lon: 116.8292, elev: 0 },
+        { name: "Tenggarong", lat: -0.413, lon: 116.9867, elev: 0 },
+        { name: "Bontang", lat: 0.1193, lon: 117.486, elev: 0 },
+        { name: "Tanjungredep", lat: 2.151, lon: 117.5042, elev: 0 },
+        { name: "Sangatta", lat: 0.5217, lon: 117.6102, elev: 0 },
+        // Kalimantan Utara
+        { name: "Malinau", lat: 3.57, lon: 116.6042, elev: 0 },
+        { name: "Tideng Pale", lat: 3.6088, lon: 116.9078, elev: 0 },
+        { name: "Tarakan", lat: 3.2985, lon: 117.6198, elev: 0 },
+        { name: "Nunukan", lat: 4.1418, lon: 117.6485, elev: 0 },
+        // Bali
+        { name: "Negara", lat: -8.3437, lon: 114.5695, elev: 0 },
+        { name: "Singaraja", lat: -8.1058, lon: 115.089, elev: 0 },
+        { name: "Tabanan", lat: -8.5408, lon: 115.1245, elev: 0 },
+        { name: "Gianyar", lat: -8.543, lon: 115.325, elev: 0 },
+        { name: "Bangli", lat: -8.4632, lon: 115.3542, elev: 0 },
+        { name: "Amlapura", lat: -8.4552, lon: 115.5982, elev: 0 },
+        // Nusa Tenggara Barat
+        { name: "Gerung", lat: -8.6685, lon: 116.1352, elev: 0 },
+        { name: "Tanjung, Nusa Tenggara Barat", lat: -8.3543, lon: 116.1585, elev: 0 },
+        { name: "Praya", lat: -8.7027, lon: 116.2677, elev: 0 },
+        { name: "Selong", lat: -8.6507, lon: 116.5383, elev: 0 },
+        { name: "Taliwang", lat: -8.7535, lon: 116.851, elev: 0 },
+        { name: "Sumbawa Besar", lat: -8.5028, lon: 117.4252, elev: 0 },
+        { name: "Dompu", lat: -8.5397, lon: 118.4578, elev: 0 },
+        { name: "Woha", lat: -8.5062, lon: 118.6197, elev: 0 },
+        { name: "Bima", lat: -8.4532, lon: 118.7295, elev: 0 },
+        // Nusa Tenggara Timur
+        { name: "Tambolaka", lat: -9.3938, lon: 119.2213, elev: 0 },
+        { name: "Waikabubak", lat: -9.6337, lon: 119.4105, elev: 0 },
+        { name: "Waibakul", lat: -9.5905, lon: 119.577, elev: 0 },
+        { name: "Labuan Bajo", lat: -8.4928, lon: 119.8838, elev: 0 },
+        { name: "Waingapu", lat: -9.645, lon: 120.2577, elev: 0 },
+        { name: "Ruteng", lat: -8.6197, lon: 120.4622, elev: 0 },
+        { name: "Borong", lat: -8.8187, lon: 120.6133, elev: 0 },
+        { name: "Bajawa", lat: -8.7883, lon: 120.9717, elev: 0 },
+        { name: "Mbay", lat: -8.5198, lon: 121.2957, elev: 0 },
+        { name: "Ende", lat: -8.8542, lon: 121.6545, elev: 0 },
+        { name: "Seba", lat: -10.456, lon: 121.8768, elev: 0 },
+        { name: "Maumere", lat: -8.6192, lon: 122.2168, elev: 0 },
+        { name: "Larantuka", lat: -8.3442, lon: 122.9818, elev: 0 },
+        { name: "Lewoleba", lat: -8.3723, lon: 123.4168, elev: 0 },
+        { name: "Oelamasi", lat: -10.0915, lon: 123.8555, elev: 0 },
+        { name: "Soe", lat: -9.8617, lon: 124.2713, elev: 0 },
+        { name: "Kefamenanu", lat: -9.4465, lon: 124.4773, elev: 0 },
+        { name: "Kalabahi", lat: -8.2173, lon: 124.5157, elev: 0 },
+        { name: "Atambua", lat: -9.1053, lon: 124.8957, elev: 0 },
+        { name: "Betun", lat: -9.5638, lon: 124.9085, elev: 0 },
+        // Sulawesi Barat
+        { name: "Majene", lat: -3.549, lon: 118.9585, elev: 0 },
+        { name: "Polewali", lat: -3.414, lon: 119.3172, elev: 0 },
+        { name: "Pasangkayu", lat: -1.1743, lon: 119.3623, elev: 0 },
+        { name: "Mamasa", lat: -2.9418, lon: 119.3763, elev: 0 },
+        { name: "Tobadak", lat: -2.0923, lon: 119.4888, elev: 0 },
+        // Sulawesi Selatan
+        { name: "Pattallassang", lat: -5.4207, lon: 119.4415, elev: 0 },
+        { name: "Pangkajene", lat: -4.8372, lon: 119.5452, elev: 0 },
+        { name: "Turikale", lat: -5.0065, lon: 119.5737, elev: 0 },
+        { name: "Barru", lat: -4.407, lon: 119.6195, elev: 0 },
+        { name: "Parepare", lat: -4.0097, lon: 119.6363, elev: 0 },
+        { name: "Pinrang", lat: -3.8102, lon: 119.651, elev: 0 },
+        { name: "Bontosunggu", lat: -5.6762, lon: 119.7395, elev: 0 },
+        { name: "Enrekang", lat: -3.5628, lon: 119.7735, elev: 0 },
+        { name: "Watan Sidenreng", lat: -3.9213, lon: 119.7863, elev: 0 },
+        { name: "Makale", lat: -3.1067, lon: 119.8527, elev: 0 },
+        { name: "Watansoppeng", lat: -4.3498, lon: 119.8863, elev: 0 },
+        { name: "Rantepao", lat: -2.9685, lon: 119.8987, elev: 0 },
+        { name: "Bantaeng", lat: -5.5458, lon: 119.946, elev: 0 },
+        { name: "Sengkang", lat: -4.1402, lon: 120.0313, elev: 0 },
+        { name: "Palopo", lat: -2.9945, lon: 120.192, elev: 0 },
+        { name: "Bulukumba", lat: -5.5535, lon: 120.193, elev: 0 },
+        { name: "Balangnipa", lat: -5.1243, lon: 120.2555, elev: 0 },
+        { name: "Masamba", lat: -2.5533, lon: 120.3277, elev: 0 },
+        { name: "Watampone", lat: -4.5343, lon: 120.329, elev: 0 },
+        { name: "Belopa", lat: -3.3923, lon: 120.3672, elev: 0 },
+        { name: "Benteng", lat: -6.1177, lon: 120.46, elev: 0 },
+        { name: "Malili", lat: -2.6387, lon: 121.0853, elev: 0 },
+        // Sulawesi Tengah
+        { name: "Banawa", lat: -0.6677, lon: 119.742, elev: 0 },
+        { name: "Parigi, Sulawesi Tengah", lat: -0.8053, lon: 120.1755, elev: 0 },
+        { name: "Poso", lat: -1.39, lon: 120.7555, elev: 0 },
+        { name: "Toli-Toli", lat: 1.0395, lon: 120.8182, elev: 0 },
+        { name: "Kolonodale", lat: -1.9933, lon: 121.3387, elev: 0 },
+        { name: "Buol", lat: 1.1565, lon: 121.4382, elev: 0 },
+        { name: "Ampana", lat: -0.868, lon: 121.5858, elev: 0 },
+        { name: "Bungku", lat: -2.544, lon: 121.9715, elev: 0 },
+        { name: "Luwuk", lat: -0.9418, lon: 122.7907, elev: 0 },
+        { name: "Salakan", lat: -1.3087, lon: 123.2922, elev: 0 },
+        { name: "Banggai", lat: -1.5897, lon: 123.5013, elev: 0 },
+        // Sulawesi Tenggara
+        { name: "Lasusua", lat: -3.4987, lon: 120.8742, elev: 0 },
+        { name: "Kolaka", lat: -4.0595, lon: 121.5917, elev: 0 },
+        { name: "Tirawuta", lat: -4.026, lon: 121.9215, elev: 0 },
+        { name: "Rumbia", lat: -4.7475, lon: 122.01, elev: 0 },
+        { name: "Unaaha", lat: -3.8543, lon: 122.0498, elev: 0 },
+        { name: "Wanggudu", lat: -3.5148, lon: 122.1083, elev: 0 },
+        { name: "Andolo", lat: -4.345, lon: 122.1972, elev: 0 },
+        { name: "Laworo", lat: -4.79, lon: 122.4927, elev: 0 },
+        { name: "Labungkari", lat: -5.2917, lon: 122.4962, elev: 0 },
+        { name: "Batauga", lat: -5.5898, lon: 122.5965, elev: 0 },
+        { name: "Bau-Bau", lat: -5.457, lon: 122.6057, elev: 0 },
+        { name: "Raha", lat: -4.8377, lon: 122.7285, elev: 0 },
+        { name: "Pasarwajo", lat: -5.4998, lon: 122.8455, elev: 0 },
+        { name: "Langara", lat: -4.0273, lon: 122.989, elev: 0 },
+        { name: "Buranga", lat: -4.7842, lon: 123.1803, elev: 0 },
+        { name: "Wangi-Wangi", lat: -5.3247, lon: 123.536, elev: 0 },
+        // Gorontalo
+        { name: "Marisa", lat: 0.4687, lon: 121.9315, elev: 0 },
+        { name: "Tilamuta", lat: 0.5283, lon: 122.344, elev: 0 },
+        { name: "Kwandang", lat: 0.8357, lon: 122.9157, elev: 0 },
+        { name: "Limboto", lat: 0.6265, lon: 122.9802, elev: 0 },
+        // Sulawesi Utara
+        { name: "Boroko", lat: 0.9065, lon: 123.2652, elev: 0 },
+        { name: "Bolaang Uki", lat: 0.3818, lon: 123.9843, elev: 0 },
+        { name: "Lolak", lat: 0.8758, lon: 124.011, elev: 0 },
+        { name: "Kotamobagu", lat: 0.7373, lon: 124.3167, elev: 0 },
+        { name: "Amurang", lat: 1.1837, lon: 124.569, elev: 0 },
+        { name: "Tutuyan", lat: 0.7642, lon: 124.6145, elev: 0 },
+        { name: "Ratahan", lat: 1.0547, lon: 124.8015, elev: 0 },
+        { name: "Tomohon", lat: 1.319, lon: 124.8377, elev: 0 },
+        { name: "Airmadidi", lat: 1.4293, lon: 124.9763, elev: 0 },
+        { name: "Bitung", lat: 1.4347, lon: 125.1297, elev: 0 },
+        { name: "Ondong Siau", lat: 2.742, lon: 125.3603, elev: 0 },
+        { name: "Tahuna", lat: 3.6088, lon: 125.4878, elev: 0 },
+        { name: "Melonguane", lat: 4.0057, lon: 126.6772, elev: 0 },
+        // Maluku Utara
+        { name: "Bobong", lat: -1.9488, lon: 124.3838, elev: 0 },
+        { name: "Sanana", lat: -2.0627, lon: 125.98, elev: 0 },
+        { name: "Ternate", lat: 0.7985, lon: 127.3853, elev: 0 },
+        { name: "Soa-Siu", lat: 0.6517, lon: 127.4448, elev: 0 },
+        { name: "Jailolo", lat: 1.0657, lon: 127.4672, elev: 0 },
+        { name: "Labuha", lat: -0.6245, lon: 127.477, elev: 0 },
+        { name: "Weda", lat: 0.331, lon: 127.8778, elev: 0 },
+        { name: "Tobelo", lat: 1.7258, lon: 128.01, elev: 0 },
+        { name: "Maba", lat: 0.6942, lon: 128.2948, elev: 0 },
+        { name: "Daruba", lat: 2.0455, lon: 128.3623, elev: 0 },
+        // Maluku
+        { name: "Namrole", lat: -3.7923, lon: 126.8412, elev: 0 },
+        { name: "Namlea", lat: -3.2578, lon: 127.099, elev: 0 },
+        { name: "Tiakur", lat: -8.1705, lon: 127.7887, elev: 0 },
+        { name: "Piru", lat: -3.0632, lon: 128.1885, elev: 0 },
+        { name: "Masohi", lat: -3.3047, lon: 128.9592, elev: 0 },
+        { name: "Bula", lat: -3.1025, lon: 130.486, elev: 0 },
+        { name: "Saumlaki", lat: -7.9747, lon: 131.3038, elev: 0 },
+        { name: "Langgur", lat: -5.6493, lon: 132.7335, elev: 0 },
+        { name: "Dobo", lat: -5.761, lon: 134.2322, elev: 0 },
+        // Papua Barat
+        { name: "Waisai", lat: -0.424, lon: 130.8202, elev: 0 },
+        { name: "Aimas", lat: -1.0068, lon: 131.336, elev: 0 },
+        { name: "Teminabuan", lat: -1.443, lon: 132.012, elev: 0 },
+        { name: "Fef", lat: -0.5018, lon: 132.0848, elev: 0 },
+        { name: "Fakfak", lat: -2.9322, lon: 132.2958, elev: 0 },
+        { name: "Kumurkek", lat: -1.1587, lon: 132.4655, elev: 0 },
+        { name: "Bintuni", lat: -2.111, lon: 133.5237, elev: 0 },
+        { name: "Kaimana", lat: -3.6242, lon: 133.7052, elev: 0 },
+        { name: "Anggi", lat: -1.3933, lon: 133.8738, elev: 0 },
+        { name: "Ransiki", lat: -1.5113, lon: 134.193, elev: 0 },
+        { name: "Rasiei", lat: -2.8132, lon: 134.5322, elev: 0 },
+        // Papua
+        { name: "Sorendiweri", lat: -0.7343, lon: 135.7367, elev: 0 },
+        { name: "Kigamani", lat: -4.0392, lon: 136.0255, elev: 0 },
+        { name: "Biak", lat: -1.1857, lon: 136.0872, elev: 0 },
+        { name: "Serui", lat: -1.8853, lon: 136.2415, elev: 0 },
+        { name: "Tigi", lat: -4.041, lon: 136.2787, elev: 0 },
+        { name: "Enarotali", lat: -3.9315, lon: 136.3733, elev: 0 },
+        { name: "Botawa", lat: -2.2452, lon: 136.3767, elev: 0 },
+        { name: "Timika", lat: -4.5472, lon: 136.8915, elev: 0 },
+        { name: "Sugapa", lat: -3.7395, lon: 137.0392, elev: 0 },
+        { name: "Ilaga", lat: -4.0013, lon: 137.6287, elev: 0 },
+        { name: "Kotamulia", lat: -3.7295, lon: 137.9833, elev: 0 },
+        { name: "Burmeso", lat: -2.3295, lon: 138.0443, elev: 0 },
+        { name: "Agats", lat: -5.5318, lon: 138.1002, elev: 0 },
+        { name: "Kenyam", lat: -4.606, lon: 138.3825, elev: 0 },
+        { name: "Tiom", lat: -3.9268, lon: 138.4638, elev: 0 },
+        { name: "Karubaga", lat: -3.6888, lon: 138.4808, elev: 0 },
+        { name: "Sarmi", lat: -1.8788, lon: 138.7545, elev: 0 },
+        { name: "Kobakma", lat: -3.6663, lon: 139.0608, elev: 0 },
+        { name: "Kepi", lat: -6.5285, lon: 139.32, elev: 0 },
+        { name: "Elelim", lat: -3.8182, lon: 139.407, elev: 0 },
+        { name: "Sumohai", lat: -4.4945, lon: 139.4957, elev: 0 },
+        { name: "Tanah Merah", lat: -6.098, lon: 140.2968, elev: 0 },
+        { name: "Sentani", lat: -2.5343, lon: 140.4585, elev: 0 },
+        { name: "Oksibil", lat: -4.904, lon: 140.633, elev: 0 },
+        { name: "Waris", lat: -2.9063, lon: 140.75, elev: 0 }
     ];
 
     // Cek kriteria di seluruh titik wilayah pada tanggal lokal E (zona tz)
@@ -945,7 +1440,7 @@
         const { useState, useEffect, useRef, useMemo, useCallback } = React;
         const F = window.Falak;
         const PRAYER_KEYS = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'];
-        const APP_VERSION = '2.16';
+        const APP_VERSION = '2.17';
         const LANGS = [['id', 'ID'], ['en', 'EN'], ['ar', 'عربي'], ['ja', '日本語'], ['zh', '中文']];
 
         // --- TERJEMAHAN (kunci yang tidak ada akan jatuh ke bahasa Inggris) ---
@@ -1012,7 +1507,7 @@
                 tut_3_t: "3. KIBLAT · KALIBRASI & KOMPAS",
                 tut_3_d: "Kompas HP mudah terganggu besi dan magnet. Menu ini memakai bayangan Matahari sebagai acuan utara sejati: letakkan HP mendatar, arahkan ujung atas HP ke ujung bayangan benda tegak, lalu tekan KUNCI (ideal saat tinggi Matahari 15°–75°). Setelah terkunci, jangan berpindah tempat; putar HP sampai panah hijau tepat di atas. Tanpa penguncian, kompas mengacu ke utara magnetik dan dapat dikoreksi dengan isian deklinasi magnetik.",
                 tut_4_t: "4. KIBLAT · CEK ARAH BANGUNAN",
-                tut_4_d: "Pilih jenis dinding: dinding samping (sejajar kiblat) atau dinding mihrab (tegak lurus kiblat). Tandai Titik A dan B sejauh mungkin di sepanjang tepi dinding tersebut. Aplikasi menghitung arah hadap bangunan dan selisihnya terhadap kiblat. Untuk meluruskan shaf, buka 'Busur Koreksi', tempelkan HP ke dinding sesuai instruksi, tekan SET 0, lalu putar HP sampai tanda KIBLAT berada di atas.", tut_5_t: "5. RUKYAT (PERKIRAAN LETAK HILAL)", tut_5_d: "Pilih tanggal pengamatan, atau tekan 'Pakai tanggal ini' pada kotak Rukyat terdekat. Sketsa ufuk menampilkan Matahari dan hilal beserta lintasannya; geser waktu untuk melihat perubahannya (bawaannya waktu terbaik: terbenam + 4/9 lama hilal). Pada mode Kamera, arahkan tanda silang ke Matahari, atau ke titik terbenamnya bila Matahari sudah terbenam, lalu tekan KUNCI MATAHARI; tanda hilal akan muncul pada gambar kamera. Agar lebih tepat, kalibrasi lebar pandang dengan mengetuk Matahari di dekat tepi layar. Tombol Layar penuh memutar tampilan ke lanskap, dan foto dapat disimpan sebagai dokumentasi. Posisi hilal adalah hasil hitungan, bukan deteksi gambar. Jangan menatap Matahari secara langsung.", tut_6_t: "6. HISAB (AWAL BULAN, KALENDER, GERHANA)", tut_6_d: "Awal Bulan: pilih bulan dan tahun Hijriah untuk melihat waktu ijtimak, data hilal saat Matahari terbenam (tinggi mar'i, elongasi, umur, lama hilal), rentang tinggi hilal di 41 kota Indonesia, dan tanggal 1 menurut Neo-MABIMS, Wujudul Hilal, Imkanur Rukyat 2-3-8, KHGT, serta hisab urfi. Kalender: tanggal 1 untuk 12 bulan dalam setahun, dapat diunduh sebagai CSV. Gerhana: gerhana Matahari dan Bulan dalam setahun, lengkap dengan waktu kontak, magnitudo, dan ketampakannya dari lokasi Anda. Hasil hisab bukan penetapan resmi; pemerintah menetapkan awal bulan melalui sidang isbat.",
+                tut_4_d: "Pilih jenis dinding: dinding samping (sejajar kiblat) atau dinding mihrab (tegak lurus kiblat). Tandai Titik A dan B sejauh mungkin di sepanjang tepi dinding tersebut. Aplikasi menghitung arah hadap bangunan dan selisihnya terhadap kiblat. Untuk meluruskan shaf, buka 'Busur Koreksi', tempelkan HP ke dinding sesuai instruksi, tekan SET 0, lalu putar HP sampai tanda KIBLAT berada di atas.", tut_5_t: "5. RUKYAT (PERKIRAAN LETAK HILAL)", tut_5_d: "Pilih tanggal pengamatan, atau tekan 'Pakai tanggal ini' pada kotak Rukyat terdekat. Sketsa ufuk menampilkan Matahari dan hilal beserta lintasannya; geser waktu untuk melihat perubahannya (bawaannya waktu terbaik: terbenam + 4/9 lama hilal). Pada mode Kamera, arahkan tanda silang ke Matahari, atau ke titik terbenamnya bila Matahari sudah terbenam, lalu tekan KUNCI MATAHARI; tanda hilal akan muncul pada gambar kamera. Agar lebih tepat, kalibrasi lebar pandang dengan mengetuk Matahari di dekat tepi layar. Tombol Layar penuh memutar tampilan ke lanskap, dan foto dapat disimpan sebagai dokumentasi. Posisi hilal adalah hasil hitungan, bukan deteksi gambar. Jangan menatap Matahari secara langsung.", tut_6_t: "6. HISAB (AWAL BULAN, KALENDER, GERHANA)", tut_6_d: "Awal Bulan: pilih bulan dan tahun Hijriah untuk melihat waktu ijtimak, data hilal saat Matahari terbenam (tinggi mar'i, elongasi, umur, lama hilal), rentang tinggi hilal di 500 kota/kabupaten Indonesia, dan tanggal 1 menurut Neo-MABIMS, Wujudul Hilal, Imkanur Rukyat 2-3-8, KHGT, serta hisab urfi. Kalender: tanggal 1 untuk 12 bulan dalam setahun, dapat diunduh sebagai CSV. Gerhana: gerhana Matahari dan Bulan dalam setahun, lengkap dengan waktu kontak, magnitudo, dan ketampakannya dari lokasi Anda. Hasil hisab bukan penetapan resmi; pemerintah menetapkan awal bulan melalui sidang isbat.",
             },
             en: {
                 app_title: "KAFFAH MR PRO", app_subtitle: "Precision Falak Instrument: Prayer, Qibla, Moon Sighting and Hisab",
@@ -1076,7 +1571,7 @@
                 tut_3_t: "3. QIBLA · CALIBRATION & COMPASS",
                 tut_3_d: "Phone compasses are easily disturbed by iron and magnets. This menu uses the Sun's shadow as a true-north reference: lay the phone flat, point its top toward the tip of a vertical object's shadow, then press LOCK (ideally with the Sun at 15°–75°). After locking, do not change location; rotate the phone until the green arrow is at the top. Without locking, the compass refers to magnetic north and can be corrected with the magnetic declination field.",
                 tut_4_t: "4. QIBLA · BUILDING DIRECTION CHECK",
-                tut_4_d: "Choose the wall type: side wall (parallel to Qibla) or mihrab wall (perpendicular to Qibla). Mark Points A and B as far apart as possible along that wall's edge. The app computes the building's facing direction and its difference from the Qibla. To align prayer rows, open the 'Correction Protractor', place the phone against the wall as instructed, press SET 0, then rotate the phone until the QIBLA mark is at the top.", tut_5_t: "5. SIGHTING (PREDICTED CRESCENT POSITION)", tut_5_d: "Choose an observation date, or tap 'Use this date' in the Next sighting box. The horizon sketch shows the Sun and the crescent with their paths; move the time slider to follow them (the default is the best time: sunset + 4/9 of the lag time). In Camera mode, point the crosshair at the Sun, or at its setting point once it has set, then press LOCK ON SUN; the crescent marker then appears on the camera image. For better accuracy, calibrate the field of view by tapping the Sun near the screen edge. The Full screen button switches to landscape, and photos can be saved for documentation. The crescent position is computed, not detected in the image. Never stare at the Sun.", tut_6_t: "6. HISAB (NEW MONTH, CALENDAR, ECLIPSES)", tut_6_d: "New Month: choose a Hijri month and year to see the conjunction time, crescent data at sunset (apparent altitude, elongation, age, lag time), the altitude range over 41 Indonesian cities, and day 1 according to Neo-MABIMS, Wujudul Hilal, Imkanur Rukyat 2-3-8, KHGT and the urfi calendar. Calendar: day 1 of all 12 months of a year, downloadable as CSV. Eclipses: solar and lunar eclipses in a year with contact times, magnitude and visibility from your location. Results are calculations, not official decisions.",
+                tut_4_d: "Choose the wall type: side wall (parallel to Qibla) or mihrab wall (perpendicular to Qibla). Mark Points A and B as far apart as possible along that wall's edge. The app computes the building's facing direction and its difference from the Qibla. To align prayer rows, open the 'Correction Protractor', place the phone against the wall as instructed, press SET 0, then rotate the phone until the QIBLA mark is at the top.", tut_5_t: "5. SIGHTING (PREDICTED CRESCENT POSITION)", tut_5_d: "Choose an observation date, or tap 'Use this date' in the Next sighting box. The horizon sketch shows the Sun and the crescent with their paths; move the time slider to follow them (the default is the best time: sunset + 4/9 of the lag time). In Camera mode, point the crosshair at the Sun, or at its setting point once it has set, then press LOCK ON SUN; the crescent marker then appears on the camera image. For better accuracy, calibrate the field of view by tapping the Sun near the screen edge. The Full screen button switches to landscape, and photos can be saved for documentation. The crescent position is computed, not detected in the image. Never stare at the Sun.", tut_6_t: "6. HISAB (NEW MONTH, CALENDAR, ECLIPSES)", tut_6_d: "New Month: choose a Hijri month and year to see the conjunction time, crescent data at sunset (apparent altitude, elongation, age, lag time), the altitude range over 500 Indonesian cities and regencies, and day 1 according to Neo-MABIMS, Wujudul Hilal, Imkanur Rukyat 2-3-8, KHGT and the urfi calendar. Calendar: day 1 of all 12 months of a year, downloadable as CSV. Eclipses: solar and lunar eclipses in a year with contact times, magnitude and visibility from your location. Results are calculations, not official decisions.",
             },
             ar: {
                 app_subtitle: "أداة فلكية دقيقة: الصلاة والقبلة ورؤية الهلال والحساب",
@@ -1139,7 +1634,7 @@
                 tut_3_t: "3. القبلة · المعايرة والبوصلة",
                 tut_3_d: "تتأثر بوصلة الهاتف بالحديد والمغناطيس. تستخدم هذه القائمة ظل الشمس مرجعًا للشمال الحقيقي: ضع الهاتف أفقيًا، ووجّه طرفه العلوي نحو طرف ظل جسم عمودي، ثم اضغط قفل (يفضل أن يكون ارتفاع الشمس بين 15° و75°). بعد القفل لا تغيّر مكانك، وأدر الهاتف حتى يصبح السهم الأخضر في الأعلى.",
                 tut_4_t: "4. القبلة · فحص اتجاه المبنى",
-                tut_4_d: "اختر نوع الجدار: جانبي (موازٍ للقبلة) أو جدار المحراب (عمودي على القبلة). حدد النقطتين أ وب على طول حافة الجدار بأبعد مسافة ممكنة. يحسب التطبيق اتجاه المبنى وفرقه عن القبلة. لتعديل الصفوف افتح منقلة التصحيح، وألصق الهاتف بالجدار حسب التعليمات، واضغط تعيين 0، ثم أدر الهاتف حتى تصبح علامة القبلة في الأعلى.", tut_5_t: "5. الرؤية (الموقع المتوقع للهلال)", tut_5_d: "اختر تاريخ الرصد أو اضغط «استخدم هذا التاريخ». يعرض مخطط الأفق الشمس والهلال ومساريهما، ويمكن تحريك الوقت (الافتراضي أفضل وقت: الغروب + 4/9 مدة المكث). في وضع الكاميرا وجّه علامة التقاطع إلى الشمس أو إلى نقطة غروبها ثم اضغط قفل الشمس، فتظهر علامة الهلال على صورة الكاميرا. لمزيد من الدقة عايِر زاوية الرؤية بالنقر على الشمس قرب حافة الشاشة. زر ملء الشاشة يعرض الوضع الأفقي، ويمكن حفظ الصورة للتوثيق. موقع الهلال محسوب لا مكتشف من الصورة. لا تنظر إلى الشمس مباشرة.", tut_6_t: "6. الحساب (بداية الشهر، التقويم، الكسوف)", tut_6_d: "بداية الشهر: اختر الشهر والسنة الهجرية لعرض وقت الاجتماع وبيانات الهلال عند الغروب (الارتفاع الظاهري، الاستطالة، العمر، المكث) ومدى ارتفاع الهلال في 41 مدينة إندونيسية، واليوم الأول وفق المعايير الأربعة والتقويم العرفي. التقويم: بدايات الأشهر الاثني عشر مع تحميل CSV. الكسوف: كسوف الشمس وخسوف القمر خلال السنة مع أوقات التماس والقدر وإمكانية الرؤية من موقعك. النتائج حسابية وليست قرارات رسمية.",
+                tut_4_d: "اختر نوع الجدار: جانبي (موازٍ للقبلة) أو جدار المحراب (عمودي على القبلة). حدد النقطتين أ وب على طول حافة الجدار بأبعد مسافة ممكنة. يحسب التطبيق اتجاه المبنى وفرقه عن القبلة. لتعديل الصفوف افتح منقلة التصحيح، وألصق الهاتف بالجدار حسب التعليمات، واضغط تعيين 0، ثم أدر الهاتف حتى تصبح علامة القبلة في الأعلى.", tut_5_t: "5. الرؤية (الموقع المتوقع للهلال)", tut_5_d: "اختر تاريخ الرصد أو اضغط «استخدم هذا التاريخ». يعرض مخطط الأفق الشمس والهلال ومساريهما، ويمكن تحريك الوقت (الافتراضي أفضل وقت: الغروب + 4/9 مدة المكث). في وضع الكاميرا وجّه علامة التقاطع إلى الشمس أو إلى نقطة غروبها ثم اضغط قفل الشمس، فتظهر علامة الهلال على صورة الكاميرا. لمزيد من الدقة عايِر زاوية الرؤية بالنقر على الشمس قرب حافة الشاشة. زر ملء الشاشة يعرض الوضع الأفقي، ويمكن حفظ الصورة للتوثيق. موقع الهلال محسوب لا مكتشف من الصورة. لا تنظر إلى الشمس مباشرة.", tut_6_t: "6. الحساب (بداية الشهر، التقويم، الكسوف)", tut_6_d: "بداية الشهر: اختر الشهر والسنة الهجرية لعرض وقت الاجتماع وبيانات الهلال عند الغروب (الارتفاع الظاهري، الاستطالة، العمر، المكث) ومدى ارتفاع الهلال في 500 مدينة إندونيسية، واليوم الأول وفق المعايير الأربعة والتقويم العرفي. التقويم: بدايات الأشهر الاثني عشر مع تحميل CSV. الكسوف: كسوف الشمس وخسوف القمر خلال السنة مع أوقات التماس والقدر وإمكانية الرؤية من موقعك. النتائج حسابية وليست قرارات رسمية.",
             },
             ja: {
                 app_subtitle: "精密天文ツール：礼拝時刻・キブラ・新月観測・暦計算",
@@ -1202,7 +1697,7 @@
                 tut_3_t: "3. キブラ · 校正とコンパス",
                 tut_3_d: "スマホのコンパスは鉄や磁石の影響を受けやすいです。このメニューは太陽の影を真北の基準にします。スマホを水平に置き、上端を垂直な物の影の先端に向けてロックを押します（太陽高度15°–75°が理想）。ロック後は移動せず、緑の矢印が真上に来るまで回してください。",
                 tut_4_t: "4. キブラ · 建物の向きの確認",
-                tut_4_d: "壁の種類（キブラに平行な側壁、またはキブラに垂直なミフラーブの壁）を選び、その壁の縁に沿って地点AとBをできるだけ離して置きます。アプリが建物の向きとキブラとの差を計算します。列を合わせるには補正分度器を開き、指示どおりスマホを壁に当てて0設定を押し、キブラの印が真上に来るまで回してください。", tut_5_t: "5. 新月観測（ヒラールの予測位置）", tut_5_d: "観測日を選ぶか、「直近の観測」の「この日付を使う」を押します。地平線スケッチに太陽とヒラールとその軌跡が表示され、時刻を動かせます（初期値は最適時刻：日没＋月の沈むまでの時間の4/9）。カメラモードでは十字線を太陽（沈んだ後は日没点）に合わせて「太陽にロック」を押すと、カメラ画像上にヒラールの位置が表示されます。画面端付近の太陽をタップすると視野角を校正できます。全画面ボタンで横向き表示になり、写真を保存できます。位置は計算値であり画像から検出したものではありません。太陽を直接見ないでください。", tut_6_t: "6. 暦計算（月初め・暦・食）", tut_6_d: "月初め：ヒジュラ暦の月と年を選ぶと、合の時刻、日没時のヒラールのデータ（視高度、離角、月齢、沈むまでの時間）、インドネシア41都市での高度範囲、各基準とウルフィ暦による1日目が表示されます。暦：1年12か月の1日目（CSVでダウンロード可）。食：1年間の日食・月食と接触時刻、食分、現在地からの見え方。結果は計算値であり公式決定ではありません。",
+                tut_4_d: "壁の種類（キブラに平行な側壁、またはキブラに垂直なミフラーブの壁）を選び、その壁の縁に沿って地点AとBをできるだけ離して置きます。アプリが建物の向きとキブラとの差を計算します。列を合わせるには補正分度器を開き、指示どおりスマホを壁に当てて0設定を押し、キブラの印が真上に来るまで回してください。", tut_5_t: "5. 新月観測（ヒラールの予測位置）", tut_5_d: "観測日を選ぶか、「直近の観測」の「この日付を使う」を押します。地平線スケッチに太陽とヒラールとその軌跡が表示され、時刻を動かせます（初期値は最適時刻：日没＋月の沈むまでの時間の4/9）。カメラモードでは十字線を太陽（沈んだ後は日没点）に合わせて「太陽にロック」を押すと、カメラ画像上にヒラールの位置が表示されます。画面端付近の太陽をタップすると視野角を校正できます。全画面ボタンで横向き表示になり、写真を保存できます。位置は計算値であり画像から検出したものではありません。太陽を直接見ないでください。", tut_6_t: "6. 暦計算（月初め・暦・食）", tut_6_d: "月初め：ヒジュラ暦の月と年を選ぶと、合の時刻、日没時のヒラールのデータ（視高度、離角、月齢、沈むまでの時間）、インドネシア500都市での高度範囲、各基準とウルフィ暦による1日目が表示されます。暦：1年12か月の1日目（CSVでダウンロード可）。食：1年間の日食・月食と接触時刻、食分、現在地からの見え方。結果は計算値であり公式決定ではありません。",
             },
             zh: {
                 app_subtitle: "精密天文工具：礼拜时刻、朝向、观月与历算",
@@ -1265,7 +1760,7 @@
                 tut_3_t: "3. 朝向 · 校准与指南针",
                 tut_3_d: "手机指南针易受钢铁和磁铁干扰。本菜单以太阳影子作为真北参考：将手机平放，顶端指向垂直物体影子的末端，然后按锁定（太阳高度 15°–75° 最佳）。锁定后请勿移动位置，旋转手机直到绿色箭头位于正上方。",
                 tut_4_t: "4. 朝向 · 建筑朝向检查",
-                tut_4_d: "选择墙类型：侧墙（平行于朝向）或米哈拉布墙（垂直于朝向）。沿该墙边缘尽量远地标记 A、B 两点。应用会计算建筑朝向及其与朝向的差值。调整礼拜行列时，打开校正量角器，按说明将手机贴墙，按设为0，然后旋转手机直到“朝向”标记位于正上方。", tut_5_t: "5. 观月（新月预测位置）", tut_5_d: "选择观测日期，或在“最近观月”中点“使用此日期”。地平线示意图显示太阳和新月及其轨迹，可拖动时间（默认最佳时刻：日落后加月落滞后时间的 4/9）。在相机模式下，把十字准星对准太阳（日落后对准日落点），按“锁定太阳”，新月标记即显示在相机画面上。在屏幕边缘附近点击太阳可校准视场角。全屏按钮切换为横屏，并可保存照片作记录。新月位置为计算值，并非从图像中识别。切勿直视太阳。", tut_6_t: "6. 历算（月初、历表、日月食）", tut_6_d: "月初：选择伊斯兰历月份和年份，可查看合朔时刻、日落时新月数据（视高度、距角、月龄、滞后时间）、印尼 41 个城市的高度范围，以及按四种标准和乌尔菲历得出的初一日期。历表：一年 12 个月的初一，可下载 CSV。日月食：一年内的日食和月食及其接触时刻、食分和在您所在地的可见性。结果为计算值，并非官方决定。",
+                tut_4_d: "选择墙类型：侧墙（平行于朝向）或米哈拉布墙（垂直于朝向）。沿该墙边缘尽量远地标记 A、B 两点。应用会计算建筑朝向及其与朝向的差值。调整礼拜行列时，打开校正量角器，按说明将手机贴墙，按设为0，然后旋转手机直到“朝向”标记位于正上方。", tut_5_t: "5. 观月（新月预测位置）", tut_5_d: "选择观测日期，或在“最近观月”中点“使用此日期”。地平线示意图显示太阳和新月及其轨迹，可拖动时间（默认最佳时刻：日落后加月落滞后时间的 4/9）。在相机模式下，把十字准星对准太阳（日落后对准日落点），按“锁定太阳”，新月标记即显示在相机画面上。在屏幕边缘附近点击太阳可校准视场角。全屏按钮切换为横屏，并可保存照片作记录。新月位置为计算值，并非从图像中识别。切勿直视太阳。", tut_6_t: "6. 历算（月初、历表、日月食）", tut_6_d: "月初：选择伊斯兰历月份和年份，可查看合朔时刻、日落时新月数据（视高度、距角、月龄、滞后时间）、印尼 500 个城市的高度范围，以及按四种标准和乌尔菲历得出的初一日期。历表：一年 12 个月的初一，可下载 CSV。日月食：一年内的日食和月食及其接触时刻、食分和在您所在地的可见性。结果为计算值，并非官方决定。",
             }
         };
 
@@ -2756,7 +3251,7 @@
             id: {
                 seg_konv: 'Konversi', cal_title: 'Kalender bulanan', cal_g: 'Bulan Masehi', cal_h: 'Bulan Hijriah', cal_crit: 'Kriteria', cal_today_btn: 'Hari ini', cal_d1: 'Tanggal 1 Hijriah', cal_fri: 'Jumat', cal_sel: 'Tanggal terpilih', cal_tap: 'Ketuk tanggal untuk melihat semua kriteria.', cal_len: 'Umur bulan', days: 'hari', cal_note: 'Tanggal Hijriah ditulis untuk siang hari; pergantian hari Hijriah dimulai saat Matahari terbenam pada malam sebelumnya.', konv_g2h: 'Masehi → Hijriah', konv_h2g: 'Hijriah → Masehi', konv_in_g: 'Tanggal Masehi', konv_day: 'Tanggal', konv_res: 'Hasil menurut kriteria', konv_short: 'bulan ini hanya {n} hari', konv_range: 'Tahun di luar rentang hitungan.', seg_eph: 'Ephemeris', eph_title: 'Data ephemeris per jam', eph_sun: 'Matahari', eph_moon: 'Bulan', eph_ut: 'UT (GMT)', eph_loc: 'Waktu lokal', eph_csv: 'Unduh CSV', eph_note: 'Data geosentrik semu (apparent) untuk tanggal tersebut, setara tabel Ephemeris Hisab Rukyat. Sudut dalam derajat-menit-detik; RA juga dalam jam. Dihitung dengan Astronomy Engine; obliquity sejati dengan nutasi Meeus.', eph_hour: 'Jam',
                 step_title: 'Langkah pemeriksaan kriteria di lokasi ini', step_conj: 'Ijtimak sebelum Matahari terbenam', step_upper: 'Piringan atas Bulan di atas ufuk saat terbenam', step_alt: "Tinggi hilal mar'i", step_altgeo: 'Tinggi hilal geosentrik', step_el: 'Elongasi geosentrik', step_age: 'Umur hilal', step_or: 'atau', step_yes: 'Memenuhi di lokasi ini', step_no: 'Belum memenuhi di lokasi ini', step_khgt: 'KHGT berlaku global: cukup terpenuhi di mana saja di dunia sebelum pukul 24.00 UTC (lihat hasil di atas).', step_note: 'Keputusan tanggal 1 di atas memakai seluruh wilayah (Indonesia/global), bukan hanya lokasi ini.',
-                vm_title: '🗺 Peta visibilitas hilal global', vm_btn: 'Hitung peta visibilitas', vm_calc: 'Menghitung {p}%…', vm_note: 'Kelas dihitung pada waktu terbaik (terbenam + 4/9 lama hilal) di tiap titik grid 5°, untuk sore tanggal tersebut waktu setempat. Abu-abu: Bulan terbenam lebih dulu atau belum ijtimak.', vm_none: 'Belum ijtimak / Bulan terbenam lebih dulu', vm_eve: 'Sore', seg_awal: 'Awal Bulan', seg_kal: 'Kalender', seg_gerhana: 'Gerhana',
+                vm_title: '🗺 Peta visibilitas hilal global', vm_btn: 'Hitung peta visibilitas', vm_calc: 'Menghitung {p}%…', vm_note: 'Kelas dihitung pada waktu terbaik (terbenam + 4/9 lama hilal) pada grid 3° yang dihaluskan, untuk sore tanggal tersebut waktu setempat. Abu-abu: Bulan terbenam lebih dulu atau belum ijtimak.', vm_none: 'Belum ijtimak / Bulan terbenam lebih dulu', vm_eve: 'Sore', seg_awal: 'Awal Bulan', seg_kal: 'Kalender', seg_gerhana: 'Gerhana',
                 today: 'Hari ini', urfi: 'Hisab urfi', urfi_note: 'Hisab urfi adalah kalender aritmetik (daur 30 tahun), bukan penetapan resmi.',
                 month: 'Bulan', year: 'Tahun', calc: 'Menghitung…', calc_slow: 'Pencarian global KHGT bisa memakan beberapa detik.',
                 conj: 'Ijtimak (konjungsi)', evening: 'Data hilal saat Matahari terbenam', at_loc: 'di lokasi Anda',
@@ -2768,7 +3263,7 @@
                 indo: 'Wilayah Indonesia', range_alt: "Tinggi mar'i", range_el: 'Elongasi', criteria: 'Kriteria dan awal bulan',
                 ok: 'terpenuhi', no: 'tidak terpenuhi', in_indo: 'di wilayah Indonesia', in_loc: 'di lokasi Anda', first: 'Tanggal 1',
                 khgt_where: 'Titik pertama', disclaimer: 'Hasil hisab, bukan penetapan resmi. Pemerintah menetapkan awal bulan melalui sidang isbat; ormas melalui maklumatnya.',
-                kal_title: 'Awal bulan tahun', kal_note: 'Tanggal masehi hari pertama tiap bulan. Neo-MABIMS, Wujudul Hilal, dan IR 2-3-8 dinilai di 41 kota rujukan di Indonesia; KHGT berlaku global.',
+                kal_title: 'Awal bulan tahun', kal_note: 'Tanggal masehi hari pertama tiap bulan. Neo-MABIMS, Wujudul Hilal, dan IR 2-3-8 dinilai di 500 kota/kabupaten di Indonesia (koordinat BMKG); KHGT berlaku global.',
                 csv: '⬇ Unduh CSV', kal_progress: 'Menghitung bulan', eclipse_year: 'Gerhana tahun', none_year: 'Tidak ada gerhana pada tahun ini.',
                 ecl_moon: 'Gerhana Bulan', ecl_sun: 'Gerhana Matahari', peak: 'Puncak', visible: 'Terlihat dari lokasi Anda', not_visible: 'Tidak terlihat dari lokasi Anda',
                 contacts: 'Kontak', alt: 'Tinggi Bulan', umbral: 'Magnitudo umbra', penumbral: 'Magnitudo penumbra', dur_total: 'Lama total', dur_partial: 'Lama fase sebagian',
@@ -2782,7 +3277,7 @@
             en: {
                 seg_konv: 'Convert', cal_title: 'Monthly calendar', cal_g: 'Gregorian month', cal_h: 'Hijri month', cal_crit: 'Criterion', cal_today_btn: 'Today', cal_d1: 'Hijri day 1', cal_fri: 'Friday', cal_sel: 'Selected date', cal_tap: 'Tap a date to see every criterion.', cal_len: 'Month length', days: 'days', cal_note: 'Hijri dates are given for daytime; the Hijri day begins at sunset on the previous evening.', konv_g2h: 'Gregorian → Hijri', konv_h2g: 'Hijri → Gregorian', konv_in_g: 'Gregorian date', konv_day: 'Day', konv_res: 'Result by criterion', konv_short: 'this month has only {n} days', konv_range: 'Year outside the computable range.', seg_eph: 'Ephemeris', eph_title: 'Hourly ephemeris data', eph_sun: 'Sun', eph_moon: 'Moon', eph_ut: 'UT (GMT)', eph_loc: 'Local time', eph_csv: 'Download CSV', eph_note: 'Apparent geocentric data for the date, equivalent to the Ephemeris Hisab Rukyat tables. Angles in degrees-minutes-seconds; RA also in hours. Computed with Astronomy Engine; true obliquity with Meeus nutation.', eph_hour: 'Hour',
                 step_title: 'Step-by-step criteria check at this location', step_conj: 'Conjunction before sunset', step_upper: "Moon's upper limb above the horizon at sunset", step_alt: 'Apparent crescent altitude', step_altgeo: 'Geocentric crescent altitude', step_el: 'Geocentric elongation', step_age: 'Moon age', step_or: 'or', step_yes: 'Met at this location', step_no: 'Not met at this location', step_khgt: 'KHGT is global: it only needs to be met anywhere in the world before 24:00 UTC (see the result above).', step_note: 'The day-1 decision above uses the whole region (Indonesia/global), not only this location.',
-                vm_title: '🗺 Global crescent visibility map', vm_btn: 'Compute visibility map', vm_calc: 'Computing {p}%…', vm_note: 'Classes are computed at the best time (sunset + 4/9 of the lag) on a 5° grid, for the local evening of that date. Grey: the Moon sets first or before conjunction.', vm_none: 'Before conjunction / Moon sets first', vm_eve: 'Evening', seg_awal: 'New Month', seg_kal: 'Calendar', seg_gerhana: 'Eclipses',
+                vm_title: '🗺 Global crescent visibility map', vm_btn: 'Compute visibility map', vm_calc: 'Computing {p}%…', vm_note: 'Classes are computed at the best time (sunset + 4/9 of the lag) on a smoothed 3° grid, for the local evening of that date. Grey: the Moon sets first or before conjunction.', vm_none: 'Before conjunction / Moon sets first', vm_eve: 'Evening', seg_awal: 'New Month', seg_kal: 'Calendar', seg_gerhana: 'Eclipses',
                 today: 'Today', urfi: 'Tabular (urfi)', urfi_note: 'The urfi calendar is arithmetic (30-year cycle), not an official decision.',
                 month: 'Month', year: 'Year', calc: 'Calculating…', calc_slow: 'The global KHGT search may take a few seconds.',
                 conj: 'Conjunction (ijtimak)', evening: 'Crescent data at sunset', at_loc: 'at your location',
@@ -2809,7 +3304,7 @@
             ar: {
                 seg_konv: "تحويل", cal_title: "التقويم الشهري", cal_g: "الشهر الميلادي", cal_h: "الشهر الهجري", cal_crit: "المعيار", cal_today_btn: "اليوم", cal_d1: "اليوم الأول هجريًا", cal_fri: "الجمعة", cal_sel: "التاريخ المختار", cal_tap: "اضغط على تاريخ لعرض كل المعايير.", cal_len: "طول الشهر", days: "يومًا", cal_note: "التاريخ الهجري المكتوب هو لنهار اليوم؛ يبدأ اليوم الهجري عند غروب الشمس في المساء السابق.", konv_g2h: "ميلادي ← هجري", konv_h2g: "هجري ← ميلادي", konv_in_g: "التاريخ الميلادي", konv_day: "اليوم", konv_res: "النتيجة حسب المعيار", konv_short: "هذا الشهر {n} يومًا فقط", konv_range: "السنة خارج نطاق الحساب.", seg_eph: "التقويم الفلكي", eph_title: "بيانات فلكية لكل ساعة", eph_sun: "الشمس", eph_moon: "القمر", eph_ut: "UT (غرينتش)", eph_loc: "التوقيت المحلي", eph_csv: "تنزيل CSV", eph_note: "بيانات مركزية ظاهرية لهذا التاريخ، تعادل جداول الإفيمرس. الزوايا بالدرجات والدقائق والثواني؛ المطلع المستقيم بالساعات أيضًا. حُسبت بمكتبة Astronomy Engine؛ الميل الحقيقي مع تذبذب ميوس.", eph_hour: "الساعة",
                 step_title: "خطوات فحص المعايير في هذا الموقع", step_conj: "الاقتران قبل الغروب", step_upper: "الحافة العليا للقمر فوق الأفق عند الغروب", step_alt: "ارتفاع الهلال المرئي", step_altgeo: "ارتفاع الهلال المركزي", step_el: "الاستطالة المركزية", step_age: "عمر الهلال", step_or: "أو", step_yes: "متحقق في هذا الموقع", step_no: "غير متحقق في هذا الموقع", step_khgt: "التقويم الهجري العالمي عالمي: يكفي تحققه في أي مكان قبل الساعة 24:00 UTC (انظر النتيجة أعلاه).", step_note: "قرار اليوم الأول أعلاه يعتمد على المنطقة كلها (إندونيسيا/العالم) لا على هذا الموقع فقط.",
-                vm_title: "🗺 خريطة رؤية الهلال العالمية", vm_btn: "حساب خريطة الرؤية", vm_calc: "جارٍ الحساب {p}%…", vm_note: "تُحسب الفئات في أفضل وقت (الغروب + 4/9 مدة المكث) على شبكة 5°، لمساء ذلك التاريخ بالتوقيت المحلي. الرمادي: يغرب القمر أولًا أو قبل الاقتران.", vm_none: "قبل الاقتران / القمر يغرب أولًا", vm_eve: "مساء", seg_awal: "بداية الشهر", seg_kal: "التقويم", seg_gerhana: "الكسوف والخسوف",
+                vm_title: "🗺 خريطة رؤية الهلال العالمية", vm_btn: "حساب خريطة الرؤية", vm_calc: "جارٍ الحساب {p}%…", vm_note: "تُحسب الفئات في أفضل وقت (الغروب + 4/9 مدة المكث) على شبكة 3° منعّمة، لمساء ذلك التاريخ بالتوقيت المحلي. الرمادي: يغرب القمر أولًا أو قبل الاقتران.", vm_none: "قبل الاقتران / القمر يغرب أولًا", vm_eve: "مساء", seg_awal: "بداية الشهر", seg_kal: "التقويم", seg_gerhana: "الكسوف والخسوف",
                 today: "اليوم", urfi: "الحساب العرفي", urfi_note: "التقويم العرفي حساب اصطلاحي (دورة 30 سنة)، وليس قرارًا رسميًا.",
                 month: "الشهر", year: "السنة", calc: "جارٍ الحساب…", calc_slow: "قد يستغرق البحث العالمي لمعيار KHGT بضع ثوانٍ.",
                 conj: "الاقتران (الاجتماع)", evening: "بيانات الهلال عند غروب الشمس", at_loc: "في موقعك",
@@ -2821,7 +3316,7 @@
                 indo: "أراضي إندونيسيا", range_alt: "الارتفاع المرئي", range_el: "الاستطالة", criteria: "المعايير وأول الشهر",
                 ok: "متحقق", no: "غير متحقق", in_indo: "في إندونيسيا", in_loc: "في موقعك", first: "اليوم الأول",
                 khgt_where: "أول نقطة", disclaimer: "نتيجة حسابية، وليست قرارًا رسميًا. تحدد الحكومة بداية الشهر عبر جلسة الإثبات، وتعلنها المنظمات عبر بياناتها.",
-                kal_title: "بدايات الشهور لسنة", kal_note: "التاريخ الميلادي لأول كل شهر. تُقيَّم معايير نيو-مابيمس ووجود الهلال وIR 2-3-8 على 41 مدينة مرجعية في إندونيسيا؛ أما KHGT فعالمي.",
+                kal_title: "بدايات الشهور لسنة", kal_note: "التاريخ الميلادي لأول كل شهر. تُقيَّم معايير نيو-مابيمس ووجود الهلال وIR 2-3-8 على 500 مدينة مرجعية في إندونيسيا؛ أما KHGT فعالمي.",
                 csv: "⬇ تنزيل CSV", kal_progress: "جارٍ حساب الشهر", eclipse_year: "الكسوف والخسوف لسنة", none_year: "لا كسوف ولا خسوف في هذه السنة.",
                 ecl_moon: "خسوف القمر", ecl_sun: "كسوف الشمس", peak: "الذروة", visible: "مرئي من موقعك", not_visible: "غير مرئي من موقعك",
                 contacts: "التماسات", alt: "ارتفاع القمر", umbral: "قدر الظل", penumbral: "قدر شبه الظل", dur_total: "مدة الكلي", dur_partial: "مدة الجزئي",
@@ -2836,7 +3331,7 @@
             ja: {
                 seg_konv: "換算", cal_title: "月間カレンダー", cal_g: "西暦の月", cal_h: "ヒジュラ暦の月", cal_crit: "基準", cal_today_btn: "今日", cal_d1: "ヒジュラ暦の1日", cal_fri: "金曜日", cal_sel: "選択した日", cal_tap: "日付をタップすると全基準を表示します。", cal_len: "月の日数", days: "日", cal_note: "ヒジュラ暦の日付は日中のものです。ヒジュラ暦の1日は前日の日没から始まります。", konv_g2h: "西暦 → ヒジュラ暦", konv_h2g: "ヒジュラ暦 → 西暦", konv_in_g: "西暦の日付", konv_day: "日", konv_res: "基準ごとの結果", konv_short: "この月は{n}日しかありません", konv_range: "計算範囲外の年です。", seg_eph: "暦表", eph_title: "毎時の天体暦", eph_sun: "太陽", eph_moon: "月", eph_ut: "UT（GMT）", eph_loc: "現地時刻", eph_csv: "CSVをダウンロード", eph_note: "その日の視地心データで、エフェメリス表に相当します。角度は度分秒、赤経は時でも表示。Astronomy Engineで計算し、真の黄道傾斜角はMeeusの章動を使用。", eph_hour: "時",
                 step_title: "この場所での基準チェック手順", step_conj: "日没前に合", step_upper: "日没時に月の上縁が地平線より上", step_alt: "見かけの新月高度", step_altgeo: "地心の新月高度", step_el: "地心離角", step_age: "月齢", step_or: "または", step_yes: "この場所で満たす", step_no: "この場所では満たさない", step_khgt: "KHGTは全球基準です。UTC 24時前に世界のどこかで満たせば十分です（上の結果を参照）。", step_note: "上の1日目の判定は地域全体（インドネシア/全球）を用い、この場所だけではありません。",
-                vm_title: "🗺 新月の全球可視マップ", vm_btn: "可視マップを計算", vm_calc: "計算中 {p}%…", vm_note: "各5°格子点で最適時刻（日没＋遅れの4/9）における分類で、その日の現地の夕方です。灰色：月が先に沈むか合の前。", vm_none: "合の前 / 月が先に沈む", vm_eve: "夕方", seg_awal: "月初め", seg_kal: "暦", seg_gerhana: "日食・月食",
+                vm_title: "🗺 新月の全球可視マップ", vm_btn: "可視マップを計算", vm_calc: "計算中 {p}%…", vm_note: "平滑化した3°格子で最適時刻（日没＋遅れの4/9）における分類で、その日の現地の夕方です。灰色：月が先に沈むか合の前。", vm_none: "合の前 / 月が先に沈む", vm_eve: "夕方", seg_awal: "月初め", seg_kal: "暦", seg_gerhana: "日食・月食",
                 today: "今日", urfi: "ウルフィー暦（算術暦）", urfi_note: "ウルフィー暦は算術的な暦（30年周期）で、公式決定ではありません。",
                 month: "月", year: "年", calc: "計算中…", calc_slow: "KHGTの全球探索には数秒かかることがあります。",
                 conj: "合（イジュティマーク）", evening: "日没時の新月（ヒラール）データ", at_loc: "現在地",
@@ -2848,7 +3343,7 @@
                 indo: "インドネシア領域", range_alt: "見かけの高度", range_el: "離角", criteria: "基準と月の初日",
                 ok: "満たす", no: "満たさない", in_indo: "インドネシアで", in_loc: "現在地で", first: "1日",
                 khgt_where: "最初の地点", disclaimer: "計算結果であり、公式決定ではありません。政府はイスバート会議で、各団体は声明で月初めを定めます。",
-                kal_title: "各月の初日：", kal_note: "各月1日の西暦日付。Neo-MABIMS、ウジュードゥル・ヒラール、IR 2-3-8 はインドネシアの41基準都市で評価し、KHGT は全球で判定します。",
+                kal_title: "各月の初日：", kal_note: "各月1日の西暦日付。Neo-MABIMS、ウジュードゥル・ヒラール、IR 2-3-8 はインドネシアの500基準都市で評価し、KHGT は全球で判定します。",
                 csv: "⬇ CSVをダウンロード", kal_progress: "計算中の月", eclipse_year: "日食・月食：", none_year: "この年に日食・月食はありません。",
                 ecl_moon: "月食", ecl_sun: "日食", peak: "食の最大", visible: "現在地から見える", not_visible: "現在地からは見えない",
                 contacts: "接触時刻", alt: "月の高度", umbral: "本影食分", penumbral: "半影食分", dur_total: "皆既継続時間", dur_partial: "部分食継続時間",
@@ -2863,7 +3358,7 @@
             zh: {
                 seg_konv: "换算", cal_title: "月历", cal_g: "公历月", cal_h: "伊斯兰历月", cal_crit: "标准", cal_today_btn: "今天", cal_d1: "伊斯兰历初一", cal_fri: "周五（主麻）", cal_sel: "所选日期", cal_tap: "点击日期可查看各标准结果。", cal_len: "月长", days: "天", cal_note: "伊斯兰历日期按白天标注；伊斯兰历的一天从前一晚日落开始。", konv_g2h: "公历 → 伊斯兰历", konv_h2g: "伊斯兰历 → 公历", konv_in_g: "公历日期", konv_day: "日", konv_res: "各标准结果", konv_short: "本月只有 {n} 天", konv_range: "年份超出计算范围。", seg_eph: "星历", eph_title: "逐时星历数据", eph_sun: "太阳", eph_moon: "月球", eph_ut: "UT（GMT）", eph_loc: "当地时间", eph_csv: "下载 CSV", eph_note: "该日期的视地心数据，相当于星历表。角度用度分秒，赤经也以时表示。由 Astronomy Engine 计算；真黄赤交角采用 Meeus 章动。", eph_hour: "时",
                 step_title: "本地标准检查步骤", step_conj: "日落前合朔", step_upper: "日落时月球上缘在地平线以上", step_alt: "视新月高度", step_altgeo: "地心新月高度", step_el: "地心距角", step_age: "月龄", step_or: "或", step_yes: "本地满足", step_no: "本地不满足", step_khgt: "KHGT 为全球标准：只需在 UTC 24:00 前全球任意地点满足即可（见上方结果）。", step_note: "上方初一的判定基于整个区域（印尼/全球），而不仅是本地。",
-                vm_title: "🗺 全球新月可见度图", vm_btn: "计算可见度图", vm_calc: "计算中 {p}%…", vm_note: "在 5° 网格各点的最佳时刻（日落 + 4/9 滞留时间）计算分类，为该日期当地傍晚。灰色：月亮先落或尚未合朔。", vm_none: "未合朔 / 月亮先落", vm_eve: "傍晚", seg_awal: "月首", seg_kal: "历法", seg_gerhana: "日月食",
+                vm_title: "🗺 全球新月可见度图", vm_btn: "计算可见度图", vm_calc: "计算中 {p}%…", vm_note: "在平滑的 3° 网格上按最佳时刻（日落 + 4/9 滞留时间）计算分类，为该日期当地傍晚。灰色：月亮先落或尚未合朔。", vm_none: "未合朔 / 月亮先落", vm_eve: "傍晚", seg_awal: "月首", seg_kal: "历法", seg_gerhana: "日月食",
                 today: "今天", urfi: "算术历（乌尔菲）", urfi_note: "乌尔菲历为算术历（30年周期），并非官方决定。",
                 month: "月份", year: "年份", calc: "计算中…", calc_slow: "KHGT 全球搜索可能需要几秒钟。",
                 conj: "合朔（伊吉提马克）", evening: "日落时新月数据", at_loc: "在您的位置",
@@ -2875,7 +3370,7 @@
                 indo: "印度尼西亚境内", range_alt: "视高度", range_el: "距角", criteria: "标准与月首日",
                 ok: "满足", no: "不满足", in_indo: "在印度尼西亚", in_loc: "在您的位置", first: "初一",
                 khgt_where: "首个满足点", disclaimer: "此为计算结果，并非官方决定。政府通过伊斯巴特会议确定月首，各组织通过公告确定。",
-                kal_title: "各月首日：", kal_note: "每月初一的公历日期。Neo-MABIMS、Wujudul Hilal 和 IR 2-3-8 在印度尼西亚41个参考城市评估；KHGT 为全球标准。",
+                kal_title: "各月首日：", kal_note: "每月初一的公历日期。Neo-MABIMS、Wujudul Hilal 和 IR 2-3-8 在印度尼西亚500个参考城市评估；KHGT 为全球标准。",
                 csv: "⬇ 下载 CSV", kal_progress: "正在计算月份", eclipse_year: "日月食年份", none_year: "本年无日月食。",
                 ecl_moon: "月食", ecl_sun: "日食", peak: "食甚", visible: "您的位置可见", not_visible: "您的位置不可见",
                 contacts: "接触时刻", alt: "月亮高度", umbral: "本影食分", penumbral: "半影食分", dur_total: "全食持续", dur_partial: "偏食持续",
@@ -2948,8 +3443,9 @@
             // hitung grid bertahap agar layar tetap responsif
             const compute = () => {
                 if (VIS_CACHE[key]) { setTick(n => n + 1); return; }
-                const cells = [], STEP = 5, sunAlt = -0.8333;
-                for (let la = -60; la <= 60; la += STEP) for (let lo = -180; lo < 180; lo += STEP) cells.push([la + STEP / 2, lo + STEP / 2]);
+                // simpul grid tiap 3° (bujur melingkar); nilai V (Odeh) dan q (Yallop) yang kontinu disimpan, lalu dihaluskan saat digambar
+                const STEP = 3, LAT0 = -60, NR = Math.round(120 / STEP) + 1, NC = Math.round(360 / STEP), sunAlt = -0.8333;
+                const cells = []; for (let r = 0; r < NR; r++) for (let c = 0; c < NC; c++) cells.push([LAT0 + r * STEP, -180 + c * STEP]);
                 const out = new Array(cells.length); let i = 0;
                 const D2R = Math.PI / 180, day0 = Date.UTC(day.Y, day.M - 1, day.D);
                 const sunset = (lat, lon) => {   // rumus cepat (galat < 1 menit)
@@ -2984,7 +3480,7 @@
                     }
                     setProg(Math.round(100 * i / cells.length));
                     if (i < cells.length) setTimeout(step, 0);
-                    else { VIS_CACHE[key] = { cells, out, step: STEP }; setProg(null); setTick(n => n + 1); }
+                    else { VIS_CACHE[key] = { cells, out, step: STEP, nr: NR, nc: NC, lat0: LAT0 }; setProg(null); setTick(n => n + 1); }
                 };
                 setProg(0); setTimeout(step, 30);
             };
@@ -2992,13 +3488,28 @@
                 const m = mapRef.current, c = VIS_CACHE[key]; if (!m) return;
                 if (layRef.current) { layRef.current.remove(); layRef.current = null; }
                 if (!c) return;
-                const g = L.layerGroup(), half = c.step / 2;
-                c.cells.forEach(([la, lo], i) => {
-                    const v = c.out[i]; if (!v) return;
-                    const cls = crit === 'odeh' ? v.odeh : v.yallop, col = (crit === 'odeh' ? ODEH_COL : YALLOP_COL)[cls];
-                    if (crit === 'odeh' && cls === 'D') return; if (crit === 'yallop' && cls === 'F') return;
-                    L.rectangle([[la - half, lo - half], [la + half, lo + half]], { stroke: false, fillColor: col, fillOpacity: 0.55, interactive: false }).addTo(g);
-                });
+                // raster halus: interpolasi bilinear nilai V / q pada piksel 0,25° lalu diklasifikasi (tepi kelas mengikuti kontur, bukan kotak)
+                const isO = crit === 'odeh', COL = isO ? ODEH_COL : YALLOP_COL;
+                const NONE = isO ? -12 : -1.2;   // tanpa hilal (Bulan terbenam dulu / belum ijtimak): nilai sangat rendah
+                const val = (r, cc) => { const v = c.out[r * c.nc + Math.max(0, Math.min(c.nc - 1, cc))]; return v ? (isO ? v.V : v.q) : NONE; };   // tidak melintasi garis tanggal
+                const cls = (x) => isO ? (x >= 5.65 ? 'A' : x >= 2 ? 'B' : x >= -0.96 ? 'C' : null) : (x > 0.216 ? 'A' : x > -0.014 ? 'B' : x > -0.160 ? 'C' : x > -0.232 ? 'D' : x > -0.293 ? 'E' : null);
+                const rgb = {}; Object.keys(COL).forEach(k => { const hx = COL[k]; rgb[k] = [parseInt(hx.slice(1, 3), 16), parseInt(hx.slice(3, 5), 16), parseInt(hx.slice(5, 7), 16)]; });
+                const latMax = c.lat0 + (c.nr - 1) * c.step, merc = (la) => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
+                const yN = merc(latMax), yS = merc(c.lat0), CW = 1440, CH = 760;
+                const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
+                const cx = cv.getContext('2d'), im = cx.createImageData(CW, CH), dpx = im.data;
+                for (let py = 0; py < CH; py++) {
+                    const ym = yN - (py + 0.5) / CH * (yN - yS), la = (2 * Math.atan(Math.exp(ym)) - Math.PI / 2) * 180 / Math.PI;
+                    const fr = (la - c.lat0) / c.step, r0 = Math.max(0, Math.min(c.nr - 2, Math.floor(fr))), tr = Math.max(0, Math.min(1, fr - r0));
+                    for (let px = 0; px < CW; px++) {
+                        const lo = -180 + (px + 0.5) * 360 / CW, fc = (lo + 180) / c.step, c0 = Math.floor(fc), tc = fc - c0;
+                        const x = (val(r0, c0) * (1 - tc) + val(r0, c0 + 1) * tc) * (1 - tr) + (val(r0 + 1, c0) * (1 - tc) + val(r0 + 1, c0 + 1) * tc) * tr;
+                        const k = cls(x); if (!k) continue;
+                        const o = (py * CW + px) * 4, q = rgb[k]; dpx[o] = q[0]; dpx[o + 1] = q[1]; dpx[o + 2] = q[2]; dpx[o + 3] = 150;
+                    }
+                }
+                cx.putImageData(im, 0, 0);
+                const g = L.imageOverlay(cv.toDataURL('image/png'), [[c.lat0, -180], [latMax, 180]], { opacity: 1, interactive: false });
                 g.addTo(m); layRef.current = g;
             });
             const shift = (k) => { const d = new Date(Date.UTC(day.Y, day.M - 1, day.D + k)); setDay({ Y: d.getUTCFullYear(), M: d.getUTCMonth() + 1, D: d.getUTCDate() }); };
