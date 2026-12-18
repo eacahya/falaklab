@@ -1440,7 +1440,7 @@
         const { useState, useEffect, useRef, useMemo, useCallback } = React;
         const F = window.Falak;
         const PRAYER_KEYS = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'];
-        const APP_VERSION = '2.18';
+        const APP_VERSION = '2.19';
         const LANGS = [['id', 'ID'], ['en', 'EN'], ['ar', 'عربي'], ['ja', '日本語'], ['zh', '中文']];
 
         // --- TERJEMAHAN (kunci yang tidak ada akan jatuh ke bahasa Inggris) ---
@@ -1449,7 +1449,7 @@
                 app_title: "KAFFAH MR PRO", app_subtitle: "Instrumen Falak Presisi: Sholat, Kiblat, Rukyat, dan Hisab",
                 app_desc: "KAFFAH MR PRO adalah instrumen falak digital yang dikembangkan oleh Komunitas Astronomi dan Falak Fakultas Tarbiyah (KAFFAH) UIN Sunan Gunung Djati Bandung. Aplikasi ini memiliki empat menu:\n\n• SHALAT: jadwal sholat kriteria Kemenag, dengan koreksi ufuk manual atau otomatis dari data ketinggian medan, dan unduhan jadwal sebulan atau setahun, menurut kalender Masehi maupun Hijriah.\n• KIBLAT: arah kiblat dengan trigonometri bola, Rashdul Qibla harian, teodolit HP (bidik Matahari lalu putar ke kiblat), kompas yang dikoreksi bayangan Matahari, dan cek arah bangunan dari citra satelit.\n• RUKYAT: perkiraan letak hilal pada sketsa ufuk dan kamera HP, dengan posisi Matahari sebagai kontrol, atau kalibrasi dua posisi Matahari dengan HP di tripod.\n• HISAB: kalender urfi, data hilal awal bulan dengan empat kriteria (Neo-MABIMS, Wujudul Hilal, Imkanur Rukyat 2-3-8, KHGT), dan gerhana Matahari serta Bulan.\n\nPosisi Matahari untuk jadwal sholat memakai algoritma Jean Meeus yang diperhalus secara iteratif. Posisi Bulan memakai pustaka Astronomy Engine (Don Cross, lisensi MIT). Hasil diuji terhadap efemeris NASA JPL, jadwal Kemenag, penetapan awal bulan resmi, dan katalog gerhana NASA.\n\nDirancang untuk akademisi, praktisi falak, dan DKM masjid.",
                 menu_tutorial: "Panduan Penggunaan", menu_about: "Tentang Aplikasi", menu_lang: "Bahasa",
-                tab_prayer: "SHALAT", tab_compass: "RASHDU", tab_theo: "TEODOLIT", tab_calibration: "KALIBRASI", tab_building: "SATELIT", tab_hisab: "HISAB", tab_qibla: "KIBLAT", tab_rukyat: "RUKYAT",
+                tab_prayer: "SHALAT", tab_compass: "RASHDU", tab_theo: "TEODOLIT", tab_ruler: "PENGGARIS", tab_calibration: "KALIBRASI", tab_building: "SATELIT", tab_hisab: "HISAB", tab_qibla: "KIBLAT", tab_rukyat: "RUKYAT",
                 search_placeholder: "Cari masjid, tempat, kota, atau alamat…", search_btn: "Cari", searching: "Mencari…", search_none: "Lokasi tidak ditemukan. Coba kata lain, tambahkan nama kota, atau ketik koordinat, mis. -6.9385, 107.7052.", search_fail: "Gagal mencari lokasi. Periksa koneksi internet.", search_ok: "Lokasi dipilih: {name}", search_hint: "Tips: ketik nama masjid + kota (mis. \"Masjid Pusdai Bandung\") atau koordinat \"lintang, bujur\".", tz_search: "Zona waktu diambil dari basis data zona waktu untuk lokasi ini.", coord_result: "Koordinat yang diketik", loc_title: "LOKASI & KOORDINAT", gps_btn: "Ambil GPS", addr_btn: "Cek Alamat", auto: "Auto",
                 lat: "Lintang", lon: "Bujur", tz: "Zona Waktu (UTC±)",
                 rk_btn: "Lokasi rukyat", rk_filter: "Saring nama lokasi atau provinsi…", rk_src: "sumber", rk_note: "Koordinat dari skripsi, jurnal ilmu falak, dan berita Kemenag. Periksa titiknya di peta sebelum dipakai; lokasi lain bisa dicari lewat kolom pencarian atau koordinat.", tz_auto_set: "Zona waktu otomatis disesuaikan ke UTC{tz} sesuai lokasi.", tz_device: "Zona waktu diambil dari pengaturan perangkat.", tz_estimate: "Zona waktu diperkirakan dari koordinat. Mohon periksa kembali.",
@@ -1513,7 +1513,7 @@
                 app_title: "KAFFAH MR PRO", app_subtitle: "Precision Falak Instrument: Prayer, Qibla, Moon Sighting and Hisab",
                 app_desc: "KAFFAH MR PRO is a digital astronomy (falak) instrument developed by the Astronomy and Falak Community (KAFFAH), Faculty of Tarbiyah, UIN Sunan Gunung Djati Bandung. It has four menus:\n\n• PRAYER: prayer times using Indonesia's Ministry of Religious Affairs criteria, with manual or automatic (terrain-based) horizon correction, and monthly or yearly downloads by the Gregorian or Hijri calendar.\n• QIBLA: Qibla direction by spherical trigonometry, daily Rashdul Qibla, a phone theodolite (sight the Sun, then turn to the Qibla), a compass corrected by the Sun's shadow, and a building-direction check on satellite imagery.\n• SIGHTING: the predicted position of the new crescent on a horizon sketch and on the phone camera, using the Sun as the reference, or a two-position Sun calibration with the phone on a tripod.\n• HISAB: the tabular (urfi) calendar, new-crescent data with four criteria (Neo-MABIMS, Wujudul Hilal, Imkanur Rukyat 2-3-8, KHGT), and solar and lunar eclipses.\n\nThe Sun's position for prayer times uses Jean Meeus' algorithms refined iteratively. Lunar positions use the Astronomy Engine library (Don Cross, MIT license). Results were checked against NASA JPL ephemerides, official prayer schedules, official new-month decisions, and NASA eclipse catalogues.\n\nDesigned for academics, falak practitioners and mosque administrators (DKM).",
                 menu_tutorial: "User Guide", menu_about: "About App", menu_lang: "Language",
-                tab_prayer: "PRAYER", tab_compass: "RASHDU", tab_theo: "THEODOLITE", tab_calibration: "CALIBRATE", tab_building: "SATELLITE", tab_hisab: "HISAB", tab_qibla: "QIBLA", tab_rukyat: "SIGHTING",
+                tab_prayer: "PRAYER", tab_compass: "RASHDU", tab_theo: "THEODOLITE", tab_ruler: "RULER", tab_calibration: "CALIBRATE", tab_building: "SATELLITE", tab_hisab: "HISAB", tab_qibla: "QIBLA", tab_rukyat: "SIGHTING",
                 search_placeholder: "Search a mosque, place, city, or address…", search_btn: "Search", searching: "Searching…", search_none: "No location found. Try other words, add the city name, or type coordinates, e.g. -6.9385, 107.7052.", search_fail: "Location search failed. Check your internet connection.", search_ok: "Location selected: {name}", search_hint: "Tip: type a mosque name + city (e.g. \"Pusdai Mosque Bandung\") or coordinates \"latitude, longitude\".", tz_search: "Time zone taken from the time-zone database for this location.", coord_result: "Typed coordinates", loc_title: "LOCATION & COORDINATES", gps_btn: "Get GPS", addr_btn: "Check Address", auto: "Auto",
                 lat: "Latitude", lon: "Longitude", tz: "Time Zone (UTC±)",
                 rk_btn: "Rukyat sites", rk_filter: "Filter by site or province…", rk_src: "source", rk_note: "Coordinates from Islamic-astronomy theses, journals and Ministry of Religious Affairs reports. Check the point on the map before use; other sites can be found with the search box or coordinates.", tz_auto_set: "Time zone set automatically to UTC{tz} for this location.", tz_device: "Time zone taken from the device settings.", tz_estimate: "Time zone estimated from coordinates. Please verify.",
@@ -1577,7 +1577,7 @@
                 app_subtitle: "أداة فلكية دقيقة: الصلاة والقبلة ورؤية الهلال والحساب",
                 app_desc: "KAFFAH MR PRO أداة فلكية رقمية طوّرها مجتمع علم الفلك (KAFFAH) بكلية التربية في جامعة سونان غونونغ جاتي الإسلامية الحكومية باندونغ. يضم التطبيق أربع قوائم:\n\n• الصلاة: مواقيت الصلاة وفق معايير وزارة الشؤون الدينية الإندونيسية، مع تصحيح الأفق يدويًا أو تلقائيًا من بيانات التضاريس، وتحميل جدول الشهر أو السنة.\n• القبلة: اتجاه القبلة بالمثلثات الكروية، ورصد القبلة اليومي، ومزواة الهاتف (تصويب الشمس ثم الدوران إلى القبلة)، وبوصلة مصححة بظل الشمس، وفحص اتجاه المبنى على صور الأقمار الصناعية.\n• الرؤية: الموقع المتوقع للهلال على مخطط الأفق وعلى كاميرا الهاتف، باستخدام الشمس مرجعًا.\n• الحساب: التقويم العرفي، وبيانات الهلال لبداية الشهر وفق أربعة معايير (نيو مابيمس، وجود الهلال، إمكان الرؤية 2-3-8، التقويم الهجري العالمي الموحد)، وكسوف الشمس وخسوف القمر.\n\nيُحسب موقع الشمس بخوارزميات جان ميوس، وموقع القمر بمكتبة Astronomy Engine (دون كروس، رخصة MIT). وقد قورنت النتائج بتقاويم NASA JPL والمواقيت الرسمية وقرارات بداية الشهر وفهارس الكسوف لدى NASA.\n\nمصمم للأكاديميين وممارسي علم الفلك وإداريي المساجد.",
                 menu_tutorial: "دليل المستخدم", menu_about: "حول التطبيق", menu_lang: "اللغة",
-                tab_prayer: "صلاة", tab_compass: "رصد", tab_theo: "مزواة", tab_calibration: "معايرة", tab_building: "قمر صناعي", tab_hisab: "حساب", tab_qibla: "القبلة", tab_rukyat: "رؤية",
+                tab_prayer: "صلاة", tab_compass: "رصد", tab_theo: "مزواة", tab_ruler: "مسطرة", tab_calibration: "معايرة", tab_building: "قمر صناعي", tab_hisab: "حساب", tab_qibla: "القبلة", tab_rukyat: "رؤية",
                 search_placeholder: "ابحث عن مسجد أو مكان أو مدينة أو عنوان…", search_btn: "بحث", searching: "جارٍ البحث…", search_none: "لم يُعثر على الموقع. جرّب كلمات أخرى أو أضف اسم المدينة أو اكتب الإحداثيات مثل -6.9385, 107.7052.", search_fail: "تعذّر البحث عن الموقع. تحقق من الاتصال بالإنترنت.", search_ok: "تم اختيار الموقع: {name}", search_hint: "نصيحة: اكتب اسم المسجد مع المدينة أو الإحداثيات \"خط العرض، خط الطول\".", tz_search: "المنطقة الزمنية مأخوذة من قاعدة بيانات المناطق الزمنية لهذا الموقع.", coord_result: "الإحداثيات المكتوبة", loc_title: "الموقع والإحداثيات", gps_btn: "تحديد GPS", addr_btn: "تحقق العنوان", auto: "تلقائي",
                 lat: "دائرة العرض", lon: "خط الطول", tz: "المنطقة الزمنية (UTC±)",
                 rk_btn: "مواقع رصد الهلال", rk_filter: "تصفية حسب الموقع أو المحافظة…", rk_src: "المصدر", rk_note: "الإحداثيات من رسائل ومجلات علم الفلك وتقارير وزارة الشؤون الدينية. تحقق من النقطة على الخريطة قبل الاستخدام.", tz_auto_set: "ضُبطت المنطقة الزمنية تلقائيًا على UTC{tz} حسب الموقع.", tz_device: "المنطقة الزمنية مأخوذة من إعدادات الجهاز.", tz_estimate: "المنطقة الزمنية تقديرية من الإحداثيات. يرجى التحقق.",
@@ -1640,7 +1640,7 @@
                 app_subtitle: "精密天文ツール：礼拝時刻・キブラ・新月観測・暦計算",
                 app_desc: "KAFFAH MR PROは、UINスナン・グヌン・ジャティ・バンドン教育学部の天文学・ファラクコミュニティ（KAFFAH）が開発したデジタル天文計測ツールです。4つのメニューがあります。\n\n• 礼拝：インドネシア宗教省の基準による礼拝時刻。地平線補正（手動、または地形データから自動）と月間・年間のダウンロードに対応。\n• キブラ：球面三角法によるキブラ方位、毎日のラシュドゥル・キブラ、スマホ経緯儀（太陽を視準してキブラへ回転）、太陽の影で補正するコンパス、衛星画像による建物方位の確認。\n• 新月観測：太陽を基準として、地平線スケッチとスマートフォンのカメラ上に新月（ヒラール）の予測位置を表示。\n• 暦計算：ウルフィ暦、4つの基準（Neo-MABIMS、ウジュドゥル・ヒラール、IR 2-3-8、KHGT）による月初めのデータ、日食と月食。\n\n礼拝時刻の太陽位置はJean Meeusのアルゴリズムを反復補正して計算し、月の位置はAstronomy Engine（Don Cross、MITライセンス）を使用しています。結果はNASA JPL暦、公式礼拝時刻表、公式の月初め決定、NASA日食カタログと照合済みです。\n\n研究者、ファラク実践者、モスク管理者（DKM）向けに設計されています。",
                 menu_tutorial: "使い方", menu_about: "アプリについて", menu_lang: "言語",
-                tab_prayer: "礼拝", tab_compass: "ラシュド", tab_theo: "経緯儀", tab_calibration: "校正", tab_building: "衛星", tab_hisab: "暦計算", tab_qibla: "キブラ", tab_rukyat: "新月観測",
+                tab_prayer: "礼拝", tab_compass: "ラシュド", tab_theo: "経緯儀", tab_ruler: "定規", tab_calibration: "校正", tab_building: "衛星", tab_hisab: "暦計算", tab_qibla: "キブラ", tab_rukyat: "新月観測",
                 search_placeholder: "モスク、場所、都市、住所を検索…", search_btn: "検索", searching: "検索中…", search_none: "場所が見つかりません。別の語や都市名を追加するか、座標（例: -6.9385, 107.7052）を入力してください。", search_fail: "場所を検索できませんでした。インターネット接続を確認してください。", search_ok: "選択した場所: {name}", search_hint: "ヒント: モスク名＋都市名、または「緯度, 経度」を入力します。", tz_search: "この場所のタイムゾーンをタイムゾーンデータベースから取得しました。", coord_result: "入力した座標", loc_title: "位置と座標", gps_btn: "GPS取得", addr_btn: "住所確認", auto: "自動",
                 lat: "緯度", lon: "経度", tz: "タイムゾーン (UTC±)",
                 rk_btn: "ルクヤト観測地", rk_filter: "観測地名や州で絞り込み…", rk_src: "出典", rk_note: "座標はイスラム天文学の論文・学術誌・宗教省の報告によるものです。使用前に地図で地点を確認してください。", tz_auto_set: "場所に合わせてタイムゾーンを UTC{tz} に自動設定しました。", tz_device: "タイムゾーンは端末の設定から取得しました。", tz_estimate: "タイムゾーンは座標からの推定です。確認してください。",
@@ -1703,7 +1703,7 @@
                 app_subtitle: "精密天文工具：礼拜时刻、朝向、观月与历算",
                 app_desc: "KAFFAH MR PRO 是由万隆 UIN Sunan Gunung Djati 教育学院天文与法拉克社区（KAFFAH）开发的数字天文仪器，共有四个菜单：\n\n• 礼拜：采用印尼宗教部标准的礼拜时刻，支持手动或基于地形数据的自动地平线修正，可下载月表或年表。\n• 朝向：用球面三角计算吉布拉方向，提供每日拉什杜·吉布拉、手机经纬仪（瞄准太阳后转向朝向）、以太阳影子校正的指南针，以及基于卫星影像的建筑朝向检查。\n• 观月：以太阳为参照，在地平线示意图和手机相机画面上显示新月（希拉勒）的预测位置。\n• 历算：乌尔菲历、四种标准（Neo-MABIMS、Wujudul Hilal、IR 2-3-8、KHGT）的月初数据，以及日食和月食。\n\n礼拜时刻的太阳位置采用 Jean Meeus 算法并迭代修正，月球位置采用 Astronomy Engine 库（Don Cross，MIT 许可）。结果已与 NASA JPL 星历、官方礼拜时刻表、官方月初决定和 NASA 食相目录比对。\n\n专为学者、法拉克实践者和清真寺管理人员（DKM）设计。",
                 menu_tutorial: "使用指南", menu_about: "关于应用", menu_lang: "语言",
-                tab_prayer: "礼拜", tab_compass: "拉什杜", tab_theo: "经纬仪", tab_calibration: "校准", tab_building: "卫星", tab_hisab: "历算", tab_qibla: "朝向", tab_rukyat: "观月",
+                tab_prayer: "礼拜", tab_compass: "拉什杜", tab_theo: "经纬仪", tab_ruler: "直尺", tab_calibration: "校准", tab_building: "卫星", tab_hisab: "历算", tab_qibla: "朝向", tab_rukyat: "观月",
                 search_placeholder: "搜索清真寺、地点、城市或地址…", search_btn: "搜索", searching: "正在搜索…", search_none: "未找到位置。请换个词、加上城市名，或输入坐标，例如 -6.9385, 107.7052。", search_fail: "搜索位置失败，请检查网络连接。", search_ok: "已选择位置：{name}", search_hint: "提示：输入清真寺名称加城市，或输入“纬度, 经度”。", tz_search: "时区取自该位置的时区数据库。", coord_result: "输入的坐标", loc_title: "位置与坐标", gps_btn: "获取GPS", addr_btn: "查询地址", auto: "自动",
                 lat: "纬度", lon: "经度", tz: "时区 (UTC±)",
                 rk_btn: "观月地点", rk_filter: "按地点或省份筛选…", rk_src: "来源", rk_note: "坐标来自伊斯兰天文学论文、期刊及宗教部报告。使用前请在地图上核对地点。", tz_auto_set: "已根据位置自动将时区设为 UTC{tz}。", tz_device: "时区取自设备设置。", tz_estimate: "时区由坐标估算，请核对。",
@@ -2007,7 +2007,7 @@
             doc.autoTable({ startY: y, body: rows.map(([k, v]) => [pS(k), pS(v)]), theme: 'plain', margin: { left: 14, right: 14 },
                 styles: { fontSize: opts.fs || 8.6, cellPadding: { top: 0.9, bottom: 0.9, left: 1.5, right: 1.5 }, textColor: [15, 23, 42] },
                 columnStyles: { 0: { fontStyle: 'bold', cellWidth: opts.kw || 52, textColor: [51, 65, 85] } },
-                didDrawCell: (d) => { if (d.column.index === 0 && d.section === 'body') { doc.setDrawColor(226, 232, 240); doc.line(d.cell.x, d.cell.y + d.cell.height, 196, d.cell.y + d.cell.height); } } });
+                didDrawCell: (d) => { if (d.column.index === 0 && d.section === 'body') { const xr = doc.internal.pageSize.getWidth() - 14; doc.setDrawColor(226, 232, 240); doc.line(d.cell.x, d.cell.y + d.cell.height, xr, d.cell.y + d.cell.height); } } });
             return doc.lastAutoTable.finalY + 3;
         };
         const pdfSection = (doc, y, title) => {
@@ -2069,8 +2069,8 @@
 
         // --- BERITA ACARA PENGUKURAN ARAH KIBLAT ---
         const BATXT = {
-            id: { title: '📜 Berita acara arah kiblat', no: 'Nomor (opsional)', masjid: 'Nama masjid / mushala', addr: 'Alamat', place: 'Tempat penandatanganan (kota)', date: 'Tanggal pengukuran', time: 'Jam', method: 'Metode', methods: { rashdul: 'Rashdul Qibla (bayangan Matahari)', theo: 'Teodolit HP (bidik Matahari)', satelit: 'Citra satelit (analisis garis A–B)', kompas: 'Kompas terkoreksi bayangan Matahari', lain: 'Lainnya' }, tool: 'Alat yang digunakan', team: 'Tim pengukur (pisahkan dengan koma)', dkm: 'Ketua DKM / Nazhir', dkm_t: 'Jabatan', dkm_def: 'Ketua DKM', witness: 'Saksi (pisahkan dengan koma)', measured: 'Arah bangunan/shaf terukur (° dari utara)', use_sat: 'Pakai hasil analisis satelit', no_sat: 'Belum ada hasil analisis satelit (tandai A–B di menu SATELIT).', notes: 'Catatan / rekomendasi tambahan', photo: 'Foto dokumentasi (opsional)', make: '⬇ Unduh berita acara (PDF)', head: 'BERITA ACARA PENGUKURAN ARAH KIBLAT', ok: 'SESUAI ARAH KIBLAT', fix: 'PERLU PENYESUAIAN', rot_r: 'Shaf perlu diputar {d} ke kanan (searah jarum jam).', rot_l: 'Shaf perlu diputar {d} ke kiri (berlawanan jarum jam).', in_tol: 'Selisih masih dalam toleransi ±{t}°.', open: 'Pada hari ini {hari}, tanggal {tgl} ({hij}), pukul {jam} {tz}, telah dilakukan pengukuran dan verifikasi arah kiblat {masjid}{addr}, dengan data dan hasil sebagai berikut:', close: 'Demikian berita acara ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.', s_data: 'A. Data lokasi', s_meas: 'B. Pengukuran', s_res: 'C. Hasil dan kesimpulan', s_photo: 'D. Dokumentasi', dev: 'Selisih arah bangunan terhadap kiblat', dev_km: "Setara pergeseran sekitar {k} km di sekitar Ka'bah", rash: 'Rashdul Qibla hari itu', shadow: 'bayangan menunjuk kiblat pukul', measurer: 'Pengukur', witness_t: 'Saksi', team_p: 'Tim pengukur', measured_p: 'Arah bangunan/shaf terukur', witness_p: 'Saksi', at: 'di', need_measured: 'Isi arah bangunan terukur terlebih dahulu.' },
-            en: { title: '📜 Qibla measurement record', no: 'Number (optional)', masjid: 'Mosque / prayer room name', addr: 'Address', place: 'Place of signing (city)', date: 'Measurement date', time: 'Time', method: 'Method', methods: { rashdul: 'Rashdul Qibla (Sun shadow)', theo: 'Phone theodolite (Sun sighting)', satelit: 'Satellite imagery (A–B line analysis)', kompas: 'Compass corrected by the Sun shadow', lain: 'Other' }, tool: 'Instruments used', team: 'Measurement team (comma separated)', dkm: 'Mosque chairman / Nazhir', dkm_t: 'Title', dkm_def: 'Mosque chairman', witness: 'Witnesses (comma separated)', measured: 'Measured building/row direction (° from north)', use_sat: 'Use the satellite analysis result', no_sat: 'No satellite analysis yet (mark A–B in the SATELLITE menu).', notes: 'Notes / recommendations', photo: 'Documentation photo (optional)', make: '⬇ Download record (PDF)', head: 'QIBLA DIRECTION MEASUREMENT RECORD', ok: 'MATCHES THE QIBLA', fix: 'ADJUSTMENT NEEDED', rot_r: 'Rows should be turned {d} to the right (clockwise).', rot_l: 'Rows should be turned {d} to the left (counter-clockwise).', in_tol: 'The deviation is within the ±{t}° tolerance.', open: 'On {hari}, {tgl} ({hij}), at {jam} {tz}, the Qibla direction of {masjid}{addr} was measured and verified, with the following data and results:', close: 'This record is made truthfully to be used as appropriate.', s_data: 'A. Location data', s_meas: 'B. Measurement', s_res: 'C. Results and conclusion', s_photo: 'D. Documentation', dev: 'Building deviation from the Qibla', dev_km: 'Equivalent to a shift of about {k} km near the Kaaba', rash: 'Rashdul Qibla on that day', shadow: 'shadow points to the Qibla at', measurer: 'Measured by', witness_t: 'Witness', team_p: 'Measurement team', measured_p: 'Measured building/row direction', witness_p: 'Witnesses', at: 'at', need_measured: 'Enter the measured building direction first.' },
+            id: { title: '📜 Berita acara arah kiblat', no: 'Nomor (opsional)', masjid: 'Nama masjid / mushala', addr: 'Alamat', place: 'Tempat penandatanganan (kota)', date: 'Tanggal pengukuran', time: 'Jam', method: 'Metode', methods: { rashdul: 'Rashdul Qibla (bayangan Matahari)', theo: 'Teodolit HP (bidik Matahari)', satelit: 'Citra satelit (analisis garis A–B)', kompas: 'Kompas terkoreksi bayangan Matahari', maraqi: 'Penggaris Marāqī (garis Timur–Barat sejati)', lain: 'Lainnya' }, tool: 'Alat yang digunakan', team: 'Tim pengukur (pisahkan dengan koma)', dkm: 'Ketua DKM / Nazhir', dkm_t: 'Jabatan', dkm_def: 'Ketua DKM', witness: 'Saksi (pisahkan dengan koma)', measured: 'Arah bangunan/shaf terukur (° dari utara)', use_sat: 'Pakai hasil analisis satelit', no_sat: 'Belum ada hasil analisis satelit (tandai A–B di menu SATELIT).', notes: 'Catatan / rekomendasi tambahan', photo: 'Foto dokumentasi (opsional)', make: '⬇ Unduh berita acara (PDF)', head: 'BERITA ACARA PENGUKURAN ARAH KIBLAT', ok: 'SESUAI ARAH KIBLAT', fix: 'PERLU PENYESUAIAN', rot_r: 'Shaf perlu diputar {d} ke kanan (searah jarum jam).', rot_l: 'Shaf perlu diputar {d} ke kiri (berlawanan jarum jam).', in_tol: 'Selisih masih dalam toleransi ±{t}°.', open: 'Pada hari ini {hari}, tanggal {tgl} ({hij}), pukul {jam} {tz}, telah dilakukan pengukuran dan verifikasi arah kiblat {masjid}{addr}, dengan data dan hasil sebagai berikut:', close: 'Demikian berita acara ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.', s_data: 'A. Data lokasi', s_meas: 'B. Pengukuran', s_res: 'C. Hasil dan kesimpulan', s_photo: 'D. Dokumentasi', dev: 'Selisih arah bangunan terhadap kiblat', dev_km: "Setara pergeseran sekitar {k} km di sekitar Ka'bah", rash: 'Rashdul Qibla hari itu', shadow: 'bayangan menunjuk kiblat pukul', measurer: 'Pengukur', witness_t: 'Saksi', team_p: 'Tim pengukur', measured_p: 'Arah bangunan/shaf terukur', witness_p: 'Saksi', at: 'di', need_measured: 'Isi arah bangunan terukur terlebih dahulu.' },
+            en: { title: '📜 Qibla measurement record', no: 'Number (optional)', masjid: 'Mosque / prayer room name', addr: 'Address', place: 'Place of signing (city)', date: 'Measurement date', time: 'Time', method: 'Method', methods: { rashdul: 'Rashdul Qibla (Sun shadow)', theo: 'Phone theodolite (Sun sighting)', satelit: 'Satellite imagery (A–B line analysis)', kompas: 'Compass corrected by the Sun shadow', maraqi: 'Marāqī ruler (true East–West line)', lain: 'Other' }, tool: 'Instruments used', team: 'Measurement team (comma separated)', dkm: 'Mosque chairman / Nazhir', dkm_t: 'Title', dkm_def: 'Mosque chairman', witness: 'Witnesses (comma separated)', measured: 'Measured building/row direction (° from north)', use_sat: 'Use the satellite analysis result', no_sat: 'No satellite analysis yet (mark A–B in the SATELLITE menu).', notes: 'Notes / recommendations', photo: 'Documentation photo (optional)', make: '⬇ Download record (PDF)', head: 'QIBLA DIRECTION MEASUREMENT RECORD', ok: 'MATCHES THE QIBLA', fix: 'ADJUSTMENT NEEDED', rot_r: 'Rows should be turned {d} to the right (clockwise).', rot_l: 'Rows should be turned {d} to the left (counter-clockwise).', in_tol: 'The deviation is within the ±{t}° tolerance.', open: 'On {hari}, {tgl} ({hij}), at {jam} {tz}, the Qibla direction of {masjid}{addr} was measured and verified, with the following data and results:', close: 'This record is made truthfully to be used as appropriate.', s_data: 'A. Location data', s_meas: 'B. Measurement', s_res: 'C. Results and conclusion', s_photo: 'D. Documentation', dev: 'Building deviation from the Qibla', dev_km: 'Equivalent to a shift of about {k} km near the Kaaba', rash: 'Rashdul Qibla on that day', shadow: 'shadow points to the Qibla at', measurer: 'Measured by', witness_t: 'Witness', team_p: 'Measurement team', measured_p: 'Measured building/row direction', witness_p: 'Witnesses', at: 'at', need_measured: 'Enter the measured building direction first.' },
         };
         const QiblaReport = ({ location, lang, showToast, bld, defMethod, hijriLabel }) => {
             const B = BATXT[lang === 'id' ? 'id' : 'en'], M = PDFMSG[lang] || PDFMSG.en, L = pdfLang(lang), T = PDFT[L];
@@ -2113,6 +2113,12 @@
                     doc.setFont('helvetica', 'normal'); doc.setFontSize(9.3); doc.setTextColor(15, 23, 42);
                     const advice = okk ? B.in_tol.replace('{t}', tol) : (dev > 0 ? B.rot_l : B.rot_r).replace('{d}', fmtDMS(Math.abs(dev), 0));
                     doc.text(pS(advice), 105, y + 13.5, { align: 'center' }); y += 23;
+                    if (f.method === 'satelit' && bld && bld.snap) {
+                        try {
+                            const img = await bld.snap(L);
+                            if (img) { y = pdfSection(doc, y, L === 'id' ? 'Citra satelit dan garis analisis' : 'Satellite image and analysis lines'); y = await pdfImage(doc, y, img, 150); }
+                        } catch (e) { showToast(String(e && e.message || e), 'warn'); }
+                    }
                     if (f.notes) { doc.setFontSize(9.5); doc.splitTextToSize(pS(`${B.notes}: ${f.notes}`), 182).forEach(l => { doc.text(l, 14, y); y += 4.6; }); y += 2; }
                     doc.setFontSize(9.8); doc.splitTextToSize(pS(B.close), 182).forEach(l => { doc.text(l, 14, y); y += 4.6; }); y += 4;
                     const team = String(f.team || '').split(',').map(x => x.trim()).filter(Boolean), wit = String(f.witness || '').split(',').map(x => x.trim()).filter(Boolean);
@@ -2156,6 +2162,7 @@
                             <label className="block text-[10px] text-slate-500">{B.witness}<input value={f.witness} onChange={set('witness')} className={inp} /></label>
                             <label className="block text-[10px] text-slate-500">{B.place}<input value={f.place} onChange={set('place')} className={inp} /></label>
                             <label className="block text-[10px] text-slate-500">{B.notes}<textarea rows="2" value={f.notes} onChange={set('notes')} className={inp} /></label>
+                            {f.method === 'satelit' && <p className="text-[11px] leading-snug text-emerald-800 bg-emerald-50 border border-emerald-100 rounded-lg p-2">🛰️ {bld && bld.snap ? (lang === 'id' ? 'Gambar citra satelit beserta garis A–B dan garis kiblat dilampirkan otomatis di PDF.' : 'The satellite image with the A–B line and the Qibla line is attached to the PDF automatically.') : (lang === 'id' ? 'Tandai Titik A dan B di peta SATELIT agar gambar citra dan garis analisisnya ikut dilampirkan di PDF.' : 'Mark points A and B on the SATELLITE map so the image and its analysis lines are attached to the PDF.')}</p>}
                             <div className="flex gap-2 items-center flex-wrap">
                                 <label className="text-[11px] font-bold bg-slate-100 text-slate-700 px-3 py-2 rounded-lg cursor-pointer">📎 {B.photo}<input type="file" accept="image/*" onChange={onPhoto} className="hidden" /></label>
                                 {f.photo && <img src={f.photo} alt="" className="h-12 rounded border" />}
@@ -2998,8 +3005,83 @@
                 cbRef.current.onPointA(refine.prev[0].lat, refine.prev[0].lng); update(); setRefine(null);
             };
 
+            // --- Gambar citra satelit + garis analisis untuk berita acara (ubin diunduh ulang lewat CORS) ---
+            const snapRef = useRef(null);
+            snapRef.current = async (PL) => {
+                const map = mapRef.current, ms = markersRef.current; if (!map || ms.length < 2) return null;
+                const lay = activeTileLayer() || layersRef.current.sat; if (!lay) return null;
+                const idL = PL === 'id', a = ms[0].getLatLng(), b = ms[1].getLatLng();
+                const q = F.qiblaAzimuth(a.lat, a.lng), dAB = map.distance(a, b), brg = F.initialBearing(a.lat, a.lng, b.lat, b.lng);
+                const an = F.buildingAnalysis(brg, q, wallType);
+                const qe0 = F.destination(a.lat, a.lng, q, Math.max(dAB, 8)), qe = L.latLng(qe0.lat, qe0.lon);
+                const o = lay.options, ts = o.tileSize || 256, zoff = o.zoomOffset || 0, nat = (o.maxNativeZoom != null ? o.maxNativeZoom : 19);
+                let zu = Math.min(Math.floor(map.getZoom()), nat) + zoff, zs, P, minx, maxx, miny, maxy, tiles;
+                for (;;) {
+                    zs = zu + Math.log2(ts / 256);
+                    P = [a, b, qe].map(ll => map.project(ll, zs));
+                    let x0 = Math.min(...P.map(p => p.x)), x1 = Math.max(...P.map(p => p.x)), y0 = Math.min(...P.map(p => p.y)), y1 = Math.max(...P.map(p => p.y));
+                    const span = Math.max(x1 - x0, y1 - y0, 60), pad = span * 0.35;
+                    x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+                    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; let wv = x1 - x0, hv = y1 - y0;
+                    if (wv < hv * 4 / 3) wv = hv * 4 / 3; else hv = Math.max(hv, wv * 3 / 4);
+                    minx = Math.floor(cx - wv / 2); maxx = Math.ceil(cx + wv / 2); miny = Math.floor(cy - hv / 2); maxy = Math.ceil(cy + hv / 2);
+                    tiles = [];
+                    for (let tx = Math.floor(minx / ts); tx <= Math.floor(maxx / ts); tx++) for (let ty = Math.floor(miny / ts); ty <= Math.floor(maxy / ts); ty++) tiles.push([tx, ty]);
+                    if (tiles.length <= 30 || zu <= 12) break;
+                    zu--;
+                }
+                const cw = maxx - minx, ch = maxy - miny, OW = 1400, k = OW / cw, OH = Math.round(ch * k);
+                const cv = document.createElement('canvas'); cv.width = OW; cv.height = OH;
+                const g = cv.getContext('2d'); g.fillStyle = '#334155'; g.fillRect(0, 0, OW, OH);
+                let okTiles = 0;
+                await Promise.all(tiles.map(async ([tx, ty]) => {
+                    try {
+                        const url = L.Util.template(lay._url, L.extend({}, o, { x: tx, y: ty, z: zu, s: 'a', r: '' }));
+                        const res = await fetch(url, { mode: 'cors' }); if (!res.ok) return;
+                        const bmp = await createImageBitmap(await res.blob());
+                        g.drawImage(bmp, (tx * ts - minx) * k, (ty * ts - miny) * k, ts * k + 0.5, ts * k + 0.5); okTiles++;
+                    } catch (e) { }
+                }));
+                if (!okTiles) throw new Error(idL ? 'Citra satelit tidak bisa diunduh untuk dilampirkan.' : 'The satellite image could not be downloaded.');
+                const px = p => [(p.x - minx) * k, (p.y - miny) * k], [ax, ay] = px(P[0]), [bx, by] = px(P[1]), [qx, qy] = px(P[2]);
+                g.lineCap = 'round';
+                // garis kiblat (hijau putus-putus) dan garis bangunan A-B (merah)
+                g.setLineDash([18, 12]); g.lineWidth = 7; g.strokeStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(qx, qy); g.stroke();
+                g.lineWidth = 5; g.strokeStyle = '#22c55e'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(qx, qy); g.stroke(); g.setLineDash([]);
+                g.lineWidth = 8; g.strokeStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+                g.lineWidth = 5; g.strokeStyle = '#ef4444'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+                // busur sudut selisih di titik A
+                const ang = (x, y) => Math.atan2(y - ay, x - ax), r0 = Math.min(90, Math.hypot(bx - ax, by - ay) * 0.45);
+                let t1 = ang(bx, by), t2 = ang(qx, qy), dt = Math.atan2(Math.sin(t2 - t1), Math.cos(t2 - t1));
+                if (Math.abs(dt) > Math.PI / 2) { t1 += Math.PI; dt = Math.atan2(Math.sin(t2 - t1), Math.cos(t2 - t1)); }
+                g.lineWidth = 3; g.strokeStyle = '#facc15'; g.beginPath(); g.arc(ax, ay, r0, t1, t1 + dt, dt < 0); g.stroke();
+                const pin = (x, y, lb, col) => { g.beginPath(); g.arc(x, y, 13, 0, 2 * Math.PI); g.fillStyle = col; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = 'bold 16px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lb, x, y + 1); };
+                pin(ax, ay, 'A', '#b91c1c'); pin(bx, by, 'B', '#b91c1c');
+                g.font = 'bold 20px sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+                const tag = (x, y, txt, col) => { const w = g.measureText(txt).width + 16; const xx = Math.min(Math.max(x, 6), OW - w - 6), yy = Math.min(Math.max(y, 20), OH - 20); g.fillStyle = 'rgba(15,23,42,0.78)'; g.fillRect(xx, yy - 15, w, 30); g.fillStyle = col; g.fillText(txt, xx + 8, yy + 1); };
+                tag(qx + 12, qy, `${idL ? 'Kiblat' : 'Qibla'} ${q.toFixed(2)}°`, '#4ade80');
+                tag((ax + bx) / 2 + 14, (ay + by) / 2 + 22, `A-B ${brg.toFixed(2)}° · ${dAB.toFixed(1)} m`, '#fca5a5');
+                // panah utara
+                const nx = OW - 60, ny = 70; g.fillStyle = 'rgba(15,23,42,0.75)'; g.beginPath(); g.arc(nx, ny, 38, 0, 2 * Math.PI); g.fill();
+                g.fillStyle = '#fff'; g.beginPath(); g.moveTo(nx, ny - 28); g.lineTo(nx + 11, ny + 6); g.lineTo(nx, ny); g.lineTo(nx - 11, ny + 6); g.closePath(); g.fill();
+                g.font = 'bold 16px sans-serif'; g.textAlign = 'center'; g.fillText(idL ? 'U' : 'N', nx, ny + 22);
+                // skala
+                const mpp = map.distance(map.unproject(L.point(minx, (miny + maxy) / 2), zs), map.unproject(L.point(maxx, (miny + maxy) / 2), zs)) / OW;
+                const nice = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000].find(v => v / mpp > 110) || 1000, sw = nice / mpp;
+                g.fillStyle = 'rgba(15,23,42,0.75)'; g.fillRect(14, OH - 118, sw + 28, 40); g.fillStyle = '#fff'; g.fillRect(28, OH - 92, sw, 6);
+                g.font = 'bold 15px sans-serif'; g.textAlign = 'left'; g.fillText(`${nice} m`, 28, OH - 104);
+                // keterangan bawah
+                const facTxt = `${idL ? 'Arah hadap bangunan' : 'Building facing'} ${an.facing.toFixed(2)}° · ${idL ? 'selisih terhadap kiblat' : 'deviation from the Qibla'} ${an.diff >= 0 ? '+' : ''}${an.diff.toFixed(2)}°`;
+                g.fillStyle = 'rgba(15,23,42,0.82)'; g.fillRect(0, OH - 64, OW, 64);
+                g.textAlign = 'left'; g.font = 'bold 19px sans-serif'; g.fillStyle = '#fff'; g.fillText(facTxt, 16, OH - 42);
+                g.font = '15px sans-serif'; g.fillStyle = '#cbd5e1';
+                g.fillText(`${idL ? 'Merah: tepi bangunan A-B' : 'Red: building edge A-B'} (${wallType === 'front' ? (idL ? 'dinding mihrab' : 'mihrab wall') : (idL ? 'dinding samping' : 'side wall')}) · ${idL ? 'Hijau: arah kiblat dari A' : 'Green: Qibla direction from A'} · A ${a.lat.toFixed(6)}, ${a.lng.toFixed(6)}`, 16, OH - 16);
+                const src = layerRef.current === 'google' ? 'Imagery © Google' : 'Imagery © Esri, Maxar, Earthstar Geographics';
+                g.textAlign = 'right'; g.font = '13px sans-serif'; g.fillStyle = '#e2e8f0'; g.fillText(src, OW - 12, OH - 16);
+                return cv.toDataURL('image/jpeg', 0.88);
+            };
             const analysis = geom && geom.bearing !== null ? F.buildingAnalysis(geom.bearing, geom.qibla, wallType) : null;
-            useEffect(() => { if (onAnalysis) onAnalysis(analysis ? { bearing: geom.bearing, dist: geom.dist, qibla: geom.qibla, facing: analysis.facing, diff: analysis.diff, wallType } : null); }, [geom && geom.bearing, geom && geom.dist, wallType]);
+            useEffect(() => { if (onAnalysis) onAnalysis(analysis ? { bearing: geom.bearing, dist: geom.dist, qibla: geom.qibla, facing: analysis.facing, diff: analysis.diff, wallType, snap: (PL) => snapRef.current(PL) } : null); }, [geom && geom.bearing, geom && geom.dist, wallType]);
             const tol = F.CONFIG.qiblaTolerance;
             const layerButtons = [
                 ...(GOOGLE_KEY ? [['google', t.layer_google], ['groad', t.layer_google_road]] : []),
@@ -3249,7 +3331,7 @@
 
         const HTXT = {
             id: {
-                seg_konv: 'Konversi', cal_title: 'Kalender bulanan', cal_g: 'Bulan Masehi', cal_h: 'Bulan Hijriah', cal_crit: 'Kriteria', cal_today_btn: 'Hari ini', cal_d1: 'Tanggal 1 Hijriah', cal_fri: 'Jumat', cal_sel: 'Tanggal terpilih', cal_tap: 'Ketuk tanggal untuk melihat semua kriteria.', cal_len: 'Umur bulan', days: 'hari', cal_note: 'Tanggal Hijriah ditulis untuk siang hari; pergantian hari Hijriah dimulai saat Matahari terbenam pada malam sebelumnya.', konv_g2h: 'Masehi → Hijriah', konv_h2g: 'Hijriah → Masehi', konv_in_g: 'Tanggal Masehi', konv_day: 'Tanggal', konv_res: 'Hasil menurut kriteria', konv_short: 'bulan ini hanya {n} hari', konv_range: 'Tahun di luar rentang hitungan.', seg_eph: 'Ephemeris', eph_title: 'Data ephemeris per jam', eph_sun: 'Matahari', eph_moon: 'Bulan', eph_ut: 'UT (GMT)', eph_loc: 'Waktu lokal', eph_csv: 'Unduh CSV', eph_note: 'Data geosentrik semu (apparent) untuk tanggal tersebut, setara tabel Ephemeris Hisab Rukyat. Sudut dalam derajat-menit-detik; RA juga dalam jam. Dihitung dengan Astronomy Engine; obliquity sejati dengan nutasi Meeus.', eph_hour: 'Jam',
+                seg_konv: 'Konversi', cal_title: 'Kalender bulanan', cal_g: 'Bulan Masehi', cal_h: 'Bulan Hijriah', cal_crit: 'Kriteria', cal_today_btn: 'Hari ini', cal_d1: 'Tanggal 1 Hijriah', cal_fri: 'Jumat', cal_sel: 'Tanggal terpilih', cal_tap: 'Ketuk tanggal untuk melihat semua kriteria.', cal_len: 'Umur bulan', days: 'hari', cal_note: 'Tanggal Hijriah ditulis untuk siang hari; pergantian hari Hijriah dimulai saat Matahari terbenam pada malam sebelumnya.', konv_g2h: 'Masehi → Hijriah', konv_h2g: 'Hijriah → Masehi', konv_in_g: 'Tanggal Masehi', konv_day: 'Tanggal', konv_res: 'Hasil menurut kriteria', konv_short: 'bulan ini hanya {n} hari', konv_range: 'Tahun di luar rentang hitungan.', seg_eph: 'Ephemeris', eph_title: 'Data ephemeris per jam', eph_sun: 'Matahari', eph_moon: 'Bulan', eph_ut: 'UT (GMT)', eph_loc: 'Waktu lokal', eph_csv: 'Unduh CSV', eph_pdf: 'Unduh PDF', eph_note: 'Data geosentrik semu (apparent) untuk tanggal tersebut, setara tabel Ephemeris Hisab Rukyat. Sudut dalam derajat-menit-detik; RA juga dalam jam. Dihitung dengan Astronomy Engine; obliquity sejati dengan nutasi Meeus.', eph_hour: 'Jam',
                 step_title: 'Langkah pemeriksaan kriteria di lokasi ini', step_conj: 'Ijtimak sebelum Matahari terbenam', step_upper: 'Piringan atas Bulan di atas ufuk saat terbenam', step_alt: "Tinggi hilal mar'i", step_altgeo: 'Tinggi hilal geosentrik', step_el: 'Elongasi geosentrik', step_age: 'Umur hilal', step_or: 'atau', step_yes: 'Memenuhi di lokasi ini', step_no: 'Belum memenuhi di lokasi ini', step_khgt: 'KHGT berlaku global: cukup terpenuhi di mana saja di dunia sebelum pukul 24.00 UTC (lihat hasil di atas).', step_note: 'Keputusan tanggal 1 di atas memakai seluruh wilayah (Indonesia/global), bukan hanya lokasi ini.',
                 vm_title: '🗺 Peta visibilitas hilal global', vm_btn: 'Hitung peta visibilitas', vm_calc: 'Menghitung {p}%…', vm_note: 'Kelas dihitung pada waktu terbaik (terbenam + 4/9 lama hilal) pada grid 3° yang dihaluskan, untuk sore tanggal tersebut waktu setempat. Abu-abu: Bulan terbenam lebih dulu atau belum ijtimak.', vm_none: 'Belum ijtimak / Bulan terbenam lebih dulu', vm_eve: 'Sore', seg_awal: 'Awal Bulan', seg_kal: 'Kalender', seg_gerhana: 'Gerhana',
                 today: 'Hari ini', urfi: 'Hisab urfi', urfi_note: 'Hisab urfi adalah kalender aritmetik (daur 30 tahun), bukan penetapan resmi.',
@@ -3264,7 +3346,7 @@
                 ok: 'terpenuhi', no: 'tidak terpenuhi', in_indo: 'di wilayah Indonesia', in_loc: 'di lokasi Anda', first: 'Tanggal 1',
                 khgt_where: 'Titik pertama', disclaimer: 'Hasil hisab, bukan penetapan resmi. Pemerintah menetapkan awal bulan melalui sidang isbat; ormas melalui maklumatnya.',
                 kal_title: 'Awal bulan tahun', kal_note: 'Tanggal masehi hari pertama tiap bulan. Neo-MABIMS, Wujudul Hilal, dan IR 2-3-8 dinilai di 500 kota/kabupaten di Indonesia (koordinat BMKG); KHGT berlaku global.',
-                csv: '⬇ Unduh CSV', kal_progress: 'Menghitung bulan', eclipse_year: 'Gerhana tahun', none_year: 'Tidak ada gerhana pada tahun ini.',
+                csv: '⬇ Unduh CSV', pdf: '⬇ Unduh PDF', kal_progress: 'Menghitung bulan', eclipse_year: 'Gerhana tahun', none_year: 'Tidak ada gerhana pada tahun ini.',
                 ecl_moon: 'Gerhana Bulan', ecl_sun: 'Gerhana Matahari', peak: 'Puncak', visible: 'Terlihat dari lokasi Anda', not_visible: 'Tidak terlihat dari lokasi Anda',
                 contacts: 'Kontak', alt: 'Tinggi Bulan', umbral: 'Magnitudo umbra', penumbral: 'Magnitudo penumbra', dur_total: 'Lama total', dur_partial: 'Lama fase sebagian',
                 local_circ: 'Keadaan setempat', begin: 'Mulai', end: 'Selesai', obsc: 'Tertutup', mag: 'Magnitudo', sun_alt: 'Tinggi Matahari',
@@ -3275,7 +3357,7 @@
                 csv_head: ['Bulan', 'Tahun', 'Ijtimak', 'Urfi', 'Neo-MABIMS', 'Wujudul Hilal', 'IR 2-3-8', 'KHGT', "Tinggi mar'i lokasi", 'Elongasi geosentrik']
             },
             en: {
-                seg_konv: 'Convert', cal_title: 'Monthly calendar', cal_g: 'Gregorian month', cal_h: 'Hijri month', cal_crit: 'Criterion', cal_today_btn: 'Today', cal_d1: 'Hijri day 1', cal_fri: 'Friday', cal_sel: 'Selected date', cal_tap: 'Tap a date to see every criterion.', cal_len: 'Month length', days: 'days', cal_note: 'Hijri dates are given for daytime; the Hijri day begins at sunset on the previous evening.', konv_g2h: 'Gregorian → Hijri', konv_h2g: 'Hijri → Gregorian', konv_in_g: 'Gregorian date', konv_day: 'Day', konv_res: 'Result by criterion', konv_short: 'this month has only {n} days', konv_range: 'Year outside the computable range.', seg_eph: 'Ephemeris', eph_title: 'Hourly ephemeris data', eph_sun: 'Sun', eph_moon: 'Moon', eph_ut: 'UT (GMT)', eph_loc: 'Local time', eph_csv: 'Download CSV', eph_note: 'Apparent geocentric data for the date, equivalent to the Ephemeris Hisab Rukyat tables. Angles in degrees-minutes-seconds; RA also in hours. Computed with Astronomy Engine; true obliquity with Meeus nutation.', eph_hour: 'Hour',
+                seg_konv: 'Convert', cal_title: 'Monthly calendar', cal_g: 'Gregorian month', cal_h: 'Hijri month', cal_crit: 'Criterion', cal_today_btn: 'Today', cal_d1: 'Hijri day 1', cal_fri: 'Friday', cal_sel: 'Selected date', cal_tap: 'Tap a date to see every criterion.', cal_len: 'Month length', days: 'days', cal_note: 'Hijri dates are given for daytime; the Hijri day begins at sunset on the previous evening.', konv_g2h: 'Gregorian → Hijri', konv_h2g: 'Hijri → Gregorian', konv_in_g: 'Gregorian date', konv_day: 'Day', konv_res: 'Result by criterion', konv_short: 'this month has only {n} days', konv_range: 'Year outside the computable range.', seg_eph: 'Ephemeris', eph_title: 'Hourly ephemeris data', eph_sun: 'Sun', eph_moon: 'Moon', eph_ut: 'UT (GMT)', eph_loc: 'Local time', eph_csv: 'Download CSV', eph_pdf: 'Download PDF', eph_note: 'Apparent geocentric data for the date, equivalent to the Ephemeris Hisab Rukyat tables. Angles in degrees-minutes-seconds; RA also in hours. Computed with Astronomy Engine; true obliquity with Meeus nutation.', eph_hour: 'Hour',
                 step_title: 'Step-by-step criteria check at this location', step_conj: 'Conjunction before sunset', step_upper: "Moon's upper limb above the horizon at sunset", step_alt: 'Apparent crescent altitude', step_altgeo: 'Geocentric crescent altitude', step_el: 'Geocentric elongation', step_age: 'Moon age', step_or: 'or', step_yes: 'Met at this location', step_no: 'Not met at this location', step_khgt: 'KHGT is global: it only needs to be met anywhere in the world before 24:00 UTC (see the result above).', step_note: 'The day-1 decision above uses the whole region (Indonesia/global), not only this location.',
                 vm_title: '🗺 Global crescent visibility map', vm_btn: 'Compute visibility map', vm_calc: 'Computing {p}%…', vm_note: 'Classes are computed at the best time (sunset + 4/9 of the lag) on a smoothed 3° grid, for the local evening of that date. Grey: the Moon sets first or before conjunction.', vm_none: 'Before conjunction / Moon sets first', vm_eve: 'Evening', seg_awal: 'New Month', seg_kal: 'Calendar', seg_gerhana: 'Eclipses',
                 today: 'Today', urfi: 'Tabular (urfi)', urfi_note: 'The urfi calendar is arithmetic (30-year cycle), not an official decision.',
@@ -3290,7 +3372,7 @@
                 ok: 'met', no: 'not met', in_indo: 'in Indonesia', in_loc: 'at your location', first: 'Day 1',
                 khgt_where: 'First point', disclaimer: 'Calculated result, not an official decision.',
                 kal_title: 'First days of year', kal_note: 'Gregorian date of day 1 of each month. Neo-MABIMS, Wujudul Hilal and IR 2-3-8 are evaluated over Indonesia; KHGT is global.',
-                csv: '⬇ Download CSV', kal_progress: 'Calculating month', eclipse_year: 'Eclipses in', none_year: 'No eclipses this year.',
+                csv: '⬇ Download CSV', pdf: '⬇ Download PDF', kal_progress: 'Calculating month', eclipse_year: 'Eclipses in', none_year: 'No eclipses this year.',
                 ecl_moon: 'Lunar eclipse', ecl_sun: 'Solar eclipse', peak: 'Maximum', visible: 'Visible from your location', not_visible: 'Not visible from your location',
                 contacts: 'Contacts', alt: 'Moon altitude', umbral: 'Umbral magnitude', penumbral: 'Penumbral magnitude', dur_total: 'Totality', dur_partial: 'Partial phase',
                 local_circ: 'Local circumstances', begin: 'Begins', end: 'Ends', obsc: 'Obscuration', mag: 'Magnitude', sun_alt: 'Sun altitude',
@@ -3302,7 +3384,7 @@
                 csv_head: ['Month', 'Year', 'Conjunction', 'Urfi', 'Neo-MABIMS', 'Wujudul Hilal', 'IR 2-3-8', 'KHGT', 'Apparent altitude at location', 'Geocentric elongation']
             },
             ar: {
-                seg_konv: "تحويل", cal_title: "التقويم الشهري", cal_g: "الشهر الميلادي", cal_h: "الشهر الهجري", cal_crit: "المعيار", cal_today_btn: "اليوم", cal_d1: "اليوم الأول هجريًا", cal_fri: "الجمعة", cal_sel: "التاريخ المختار", cal_tap: "اضغط على تاريخ لعرض كل المعايير.", cal_len: "طول الشهر", days: "يومًا", cal_note: "التاريخ الهجري المكتوب هو لنهار اليوم؛ يبدأ اليوم الهجري عند غروب الشمس في المساء السابق.", konv_g2h: "ميلادي ← هجري", konv_h2g: "هجري ← ميلادي", konv_in_g: "التاريخ الميلادي", konv_day: "اليوم", konv_res: "النتيجة حسب المعيار", konv_short: "هذا الشهر {n} يومًا فقط", konv_range: "السنة خارج نطاق الحساب.", seg_eph: "التقويم الفلكي", eph_title: "بيانات فلكية لكل ساعة", eph_sun: "الشمس", eph_moon: "القمر", eph_ut: "UT (غرينتش)", eph_loc: "التوقيت المحلي", eph_csv: "تنزيل CSV", eph_note: "بيانات مركزية ظاهرية لهذا التاريخ، تعادل جداول الإفيمرس. الزوايا بالدرجات والدقائق والثواني؛ المطلع المستقيم بالساعات أيضًا. حُسبت بمكتبة Astronomy Engine؛ الميل الحقيقي مع تذبذب ميوس.", eph_hour: "الساعة",
+                seg_konv: "تحويل", cal_title: "التقويم الشهري", cal_g: "الشهر الميلادي", cal_h: "الشهر الهجري", cal_crit: "المعيار", cal_today_btn: "اليوم", cal_d1: "اليوم الأول هجريًا", cal_fri: "الجمعة", cal_sel: "التاريخ المختار", cal_tap: "اضغط على تاريخ لعرض كل المعايير.", cal_len: "طول الشهر", days: "يومًا", cal_note: "التاريخ الهجري المكتوب هو لنهار اليوم؛ يبدأ اليوم الهجري عند غروب الشمس في المساء السابق.", konv_g2h: "ميلادي ← هجري", konv_h2g: "هجري ← ميلادي", konv_in_g: "التاريخ الميلادي", konv_day: "اليوم", konv_res: "النتيجة حسب المعيار", konv_short: "هذا الشهر {n} يومًا فقط", konv_range: "السنة خارج نطاق الحساب.", seg_eph: "التقويم الفلكي", eph_title: "بيانات فلكية لكل ساعة", eph_sun: "الشمس", eph_moon: "القمر", eph_ut: "UT (غرينتش)", eph_loc: "التوقيت المحلي", eph_csv: "تنزيل CSV", eph_pdf: "تنزيل PDF", eph_note: "بيانات مركزية ظاهرية لهذا التاريخ، تعادل جداول الإفيمرس. الزوايا بالدرجات والدقائق والثواني؛ المطلع المستقيم بالساعات أيضًا. حُسبت بمكتبة Astronomy Engine؛ الميل الحقيقي مع تذبذب ميوس.", eph_hour: "الساعة",
                 step_title: "خطوات فحص المعايير في هذا الموقع", step_conj: "الاقتران قبل الغروب", step_upper: "الحافة العليا للقمر فوق الأفق عند الغروب", step_alt: "ارتفاع الهلال المرئي", step_altgeo: "ارتفاع الهلال المركزي", step_el: "الاستطالة المركزية", step_age: "عمر الهلال", step_or: "أو", step_yes: "متحقق في هذا الموقع", step_no: "غير متحقق في هذا الموقع", step_khgt: "التقويم الهجري العالمي عالمي: يكفي تحققه في أي مكان قبل الساعة 24:00 UTC (انظر النتيجة أعلاه).", step_note: "قرار اليوم الأول أعلاه يعتمد على المنطقة كلها (إندونيسيا/العالم) لا على هذا الموقع فقط.",
                 vm_title: "🗺 خريطة رؤية الهلال العالمية", vm_btn: "حساب خريطة الرؤية", vm_calc: "جارٍ الحساب {p}%…", vm_note: "تُحسب الفئات في أفضل وقت (الغروب + 4/9 مدة المكث) على شبكة 3° منعّمة، لمساء ذلك التاريخ بالتوقيت المحلي. الرمادي: يغرب القمر أولًا أو قبل الاقتران.", vm_none: "قبل الاقتران / القمر يغرب أولًا", vm_eve: "مساء", seg_awal: "بداية الشهر", seg_kal: "التقويم", seg_gerhana: "الكسوف والخسوف",
                 today: "اليوم", urfi: "الحساب العرفي", urfi_note: "التقويم العرفي حساب اصطلاحي (دورة 30 سنة)، وليس قرارًا رسميًا.",
@@ -3317,7 +3399,7 @@
                 ok: "متحقق", no: "غير متحقق", in_indo: "في إندونيسيا", in_loc: "في موقعك", first: "اليوم الأول",
                 khgt_where: "أول نقطة", disclaimer: "نتيجة حسابية، وليست قرارًا رسميًا. تحدد الحكومة بداية الشهر عبر جلسة الإثبات، وتعلنها المنظمات عبر بياناتها.",
                 kal_title: "بدايات الشهور لسنة", kal_note: "التاريخ الميلادي لأول كل شهر. تُقيَّم معايير نيو-مابيمس ووجود الهلال وIR 2-3-8 على 500 مدينة مرجعية في إندونيسيا؛ أما KHGT فعالمي.",
-                csv: "⬇ تنزيل CSV", kal_progress: "جارٍ حساب الشهر", eclipse_year: "الكسوف والخسوف لسنة", none_year: "لا كسوف ولا خسوف في هذه السنة.",
+                csv: "⬇ تنزيل CSV", pdf: "⬇ تنزيل PDF", kal_progress: "جارٍ حساب الشهر", eclipse_year: "الكسوف والخسوف لسنة", none_year: "لا كسوف ولا خسوف في هذه السنة.",
                 ecl_moon: "خسوف القمر", ecl_sun: "كسوف الشمس", peak: "الذروة", visible: "مرئي من موقعك", not_visible: "غير مرئي من موقعك",
                 contacts: "التماسات", alt: "ارتفاع القمر", umbral: "قدر الظل", penumbral: "قدر شبه الظل", dur_total: "مدة الكلي", dur_partial: "مدة الجزئي",
                 local_circ: "الظروف المحلية", begin: "البداية", end: "النهاية", obsc: "نسبة الحجب", mag: "القدر", sun_alt: "ارتفاع الشمس",
@@ -3329,7 +3411,7 @@
                 csv_head: ["الشهر", "السنة", "الاقتران", "العرفي", "Neo-MABIMS", "Wujudul Hilal", "IR 2-3-8", "KHGT", "الارتفاع المرئي في الموقع", "الاستطالة المركزية الأرضية"]
             },
             ja: {
-                seg_konv: "換算", cal_title: "月間カレンダー", cal_g: "西暦の月", cal_h: "ヒジュラ暦の月", cal_crit: "基準", cal_today_btn: "今日", cal_d1: "ヒジュラ暦の1日", cal_fri: "金曜日", cal_sel: "選択した日", cal_tap: "日付をタップすると全基準を表示します。", cal_len: "月の日数", days: "日", cal_note: "ヒジュラ暦の日付は日中のものです。ヒジュラ暦の1日は前日の日没から始まります。", konv_g2h: "西暦 → ヒジュラ暦", konv_h2g: "ヒジュラ暦 → 西暦", konv_in_g: "西暦の日付", konv_day: "日", konv_res: "基準ごとの結果", konv_short: "この月は{n}日しかありません", konv_range: "計算範囲外の年です。", seg_eph: "暦表", eph_title: "毎時の天体暦", eph_sun: "太陽", eph_moon: "月", eph_ut: "UT（GMT）", eph_loc: "現地時刻", eph_csv: "CSVをダウンロード", eph_note: "その日の視地心データで、エフェメリス表に相当します。角度は度分秒、赤経は時でも表示。Astronomy Engineで計算し、真の黄道傾斜角はMeeusの章動を使用。", eph_hour: "時",
+                seg_konv: "換算", cal_title: "月間カレンダー", cal_g: "西暦の月", cal_h: "ヒジュラ暦の月", cal_crit: "基準", cal_today_btn: "今日", cal_d1: "ヒジュラ暦の1日", cal_fri: "金曜日", cal_sel: "選択した日", cal_tap: "日付をタップすると全基準を表示します。", cal_len: "月の日数", days: "日", cal_note: "ヒジュラ暦の日付は日中のものです。ヒジュラ暦の1日は前日の日没から始まります。", konv_g2h: "西暦 → ヒジュラ暦", konv_h2g: "ヒジュラ暦 → 西暦", konv_in_g: "西暦の日付", konv_day: "日", konv_res: "基準ごとの結果", konv_short: "この月は{n}日しかありません", konv_range: "計算範囲外の年です。", seg_eph: "暦表", eph_title: "毎時の天体暦", eph_sun: "太陽", eph_moon: "月", eph_ut: "UT（GMT）", eph_loc: "現地時刻", eph_csv: "CSVをダウンロード", eph_pdf: "PDFをダウンロード", eph_note: "その日の視地心データで、エフェメリス表に相当します。角度は度分秒、赤経は時でも表示。Astronomy Engineで計算し、真の黄道傾斜角はMeeusの章動を使用。", eph_hour: "時",
                 step_title: "この場所での基準チェック手順", step_conj: "日没前に合", step_upper: "日没時に月の上縁が地平線より上", step_alt: "見かけの新月高度", step_altgeo: "地心の新月高度", step_el: "地心離角", step_age: "月齢", step_or: "または", step_yes: "この場所で満たす", step_no: "この場所では満たさない", step_khgt: "KHGTは全球基準です。UTC 24時前に世界のどこかで満たせば十分です（上の結果を参照）。", step_note: "上の1日目の判定は地域全体（インドネシア/全球）を用い、この場所だけではありません。",
                 vm_title: "🗺 新月の全球可視マップ", vm_btn: "可視マップを計算", vm_calc: "計算中 {p}%…", vm_note: "平滑化した3°格子で最適時刻（日没＋遅れの4/9）における分類で、その日の現地の夕方です。灰色：月が先に沈むか合の前。", vm_none: "合の前 / 月が先に沈む", vm_eve: "夕方", seg_awal: "月初め", seg_kal: "暦", seg_gerhana: "日食・月食",
                 today: "今日", urfi: "ウルフィー暦（算術暦）", urfi_note: "ウルフィー暦は算術的な暦（30年周期）で、公式決定ではありません。",
@@ -3344,7 +3426,7 @@
                 ok: "満たす", no: "満たさない", in_indo: "インドネシアで", in_loc: "現在地で", first: "1日",
                 khgt_where: "最初の地点", disclaimer: "計算結果であり、公式決定ではありません。政府はイスバート会議で、各団体は声明で月初めを定めます。",
                 kal_title: "各月の初日：", kal_note: "各月1日の西暦日付。Neo-MABIMS、ウジュードゥル・ヒラール、IR 2-3-8 はインドネシアの500基準都市で評価し、KHGT は全球で判定します。",
-                csv: "⬇ CSVをダウンロード", kal_progress: "計算中の月", eclipse_year: "日食・月食：", none_year: "この年に日食・月食はありません。",
+                csv: "⬇ CSVをダウンロード", pdf: "⬇ PDFをダウンロード", kal_progress: "計算中の月", eclipse_year: "日食・月食：", none_year: "この年に日食・月食はありません。",
                 ecl_moon: "月食", ecl_sun: "日食", peak: "食の最大", visible: "現在地から見える", not_visible: "現在地からは見えない",
                 contacts: "接触時刻", alt: "月の高度", umbral: "本影食分", penumbral: "半影食分", dur_total: "皆既継続時間", dur_partial: "部分食継続時間",
                 local_circ: "現地の状況", begin: "開始", end: "終了", obsc: "食面積比", mag: "食分", sun_alt: "太陽の高度",
@@ -3356,7 +3438,7 @@
                 csv_head: ["月", "年", "合", "ウルフィー", "Neo-MABIMS", "Wujudul Hilal", "IR 2-3-8", "KHGT", "現在地の見かけの高度", "地心離角"]
             },
             zh: {
-                seg_konv: "换算", cal_title: "月历", cal_g: "公历月", cal_h: "伊斯兰历月", cal_crit: "标准", cal_today_btn: "今天", cal_d1: "伊斯兰历初一", cal_fri: "周五（主麻）", cal_sel: "所选日期", cal_tap: "点击日期可查看各标准结果。", cal_len: "月长", days: "天", cal_note: "伊斯兰历日期按白天标注；伊斯兰历的一天从前一晚日落开始。", konv_g2h: "公历 → 伊斯兰历", konv_h2g: "伊斯兰历 → 公历", konv_in_g: "公历日期", konv_day: "日", konv_res: "各标准结果", konv_short: "本月只有 {n} 天", konv_range: "年份超出计算范围。", seg_eph: "星历", eph_title: "逐时星历数据", eph_sun: "太阳", eph_moon: "月球", eph_ut: "UT（GMT）", eph_loc: "当地时间", eph_csv: "下载 CSV", eph_note: "该日期的视地心数据，相当于星历表。角度用度分秒，赤经也以时表示。由 Astronomy Engine 计算；真黄赤交角采用 Meeus 章动。", eph_hour: "时",
+                seg_konv: "换算", cal_title: "月历", cal_g: "公历月", cal_h: "伊斯兰历月", cal_crit: "标准", cal_today_btn: "今天", cal_d1: "伊斯兰历初一", cal_fri: "周五（主麻）", cal_sel: "所选日期", cal_tap: "点击日期可查看各标准结果。", cal_len: "月长", days: "天", cal_note: "伊斯兰历日期按白天标注；伊斯兰历的一天从前一晚日落开始。", konv_g2h: "公历 → 伊斯兰历", konv_h2g: "伊斯兰历 → 公历", konv_in_g: "公历日期", konv_day: "日", konv_res: "各标准结果", konv_short: "本月只有 {n} 天", konv_range: "年份超出计算范围。", seg_eph: "星历", eph_title: "逐时星历数据", eph_sun: "太阳", eph_moon: "月球", eph_ut: "UT（GMT）", eph_loc: "当地时间", eph_csv: "下载 CSV", eph_pdf: "下载 PDF", eph_note: "该日期的视地心数据，相当于星历表。角度用度分秒，赤经也以时表示。由 Astronomy Engine 计算；真黄赤交角采用 Meeus 章动。", eph_hour: "时",
                 step_title: "本地标准检查步骤", step_conj: "日落前合朔", step_upper: "日落时月球上缘在地平线以上", step_alt: "视新月高度", step_altgeo: "地心新月高度", step_el: "地心距角", step_age: "月龄", step_or: "或", step_yes: "本地满足", step_no: "本地不满足", step_khgt: "KHGT 为全球标准：只需在 UTC 24:00 前全球任意地点满足即可（见上方结果）。", step_note: "上方初一的判定基于整个区域（印尼/全球），而不仅是本地。",
                 vm_title: "🗺 全球新月可见度图", vm_btn: "计算可见度图", vm_calc: "计算中 {p}%…", vm_note: "在平滑的 3° 网格上按最佳时刻（日落 + 4/9 滞留时间）计算分类，为该日期当地傍晚。灰色：月亮先落或尚未合朔。", vm_none: "未合朔 / 月亮先落", vm_eve: "傍晚", seg_awal: "月首", seg_kal: "历法", seg_gerhana: "日月食",
                 today: "今天", urfi: "算术历（乌尔菲）", urfi_note: "乌尔菲历为算术历（30年周期），并非官方决定。",
@@ -3371,7 +3453,7 @@
                 ok: "满足", no: "不满足", in_indo: "在印度尼西亚", in_loc: "在您的位置", first: "初一",
                 khgt_where: "首个满足点", disclaimer: "此为计算结果，并非官方决定。政府通过伊斯巴特会议确定月首，各组织通过公告确定。",
                 kal_title: "各月首日：", kal_note: "每月初一的公历日期。Neo-MABIMS、Wujudul Hilal 和 IR 2-3-8 在印度尼西亚500个参考城市评估；KHGT 为全球标准。",
-                csv: "⬇ 下载 CSV", kal_progress: "正在计算月份", eclipse_year: "日月食年份", none_year: "本年无日月食。",
+                csv: "⬇ 下载 CSV", pdf: "⬇ 下载 PDF", kal_progress: "正在计算月份", eclipse_year: "日月食年份", none_year: "本年无日月食。",
                 ecl_moon: "月食", ecl_sun: "日食", peak: "食甚", visible: "您的位置可见", not_visible: "您的位置不可见",
                 contacts: "接触时刻", alt: "月亮高度", umbral: "本影食分", penumbral: "半影食分", dur_total: "全食持续", dur_partial: "偏食持续",
                 local_circ: "当地情况", begin: "开始", end: "结束", obsc: "遮蔽率", mag: "食分", sun_alt: "太阳高度",
@@ -3714,6 +3796,53 @@
                 catch (e) { showToast(String(e && e.message || e), 'error'); }
             };
 
+            const exportKalPdf = async () => {
+                const M = PDFMSG[lang] || PDFMSG.en;
+                if (!pdfReady()) { showToast(M.nolib, 'error'); return; }
+                const PL = pdfLang(lang), idL = PL === 'id', T = PDFT[PL], HMp = hMonths(PL), DY = GDAYS[PL] || GDAYS.en;
+                try {
+                    const doc = newPdf();
+                    let y = pdfHeader(doc, { kop: 'KAFFAH MR PRO', addr: idL ? 'Instrumen falak: hisab awal bulan Hijriah' : 'Islamic astronomy instrument: start of Hijri months', title: idL ? `Perbandingan Awal Bulan Hijriah ${kal.y} H Menurut Kriteria` : `Start of the Hijri Months of ${kal.y} AH by Criterion`, sub: idL ? 'Tanggal 1 tiap bulan (Masehi) menurut setiap kriteria' : 'Gregorian date of day 1 of each month for each criterion' });
+                    y = pdfInfo(doc, y, [[T.loc, location.address || '-'], [T.coord, `${latDMS(location.lat, PL)}, ${lonDMS(location.lon, PL)}  (${location.lat.toFixed(6)}, ${location.lon.toFixed(6)})`], [T.tz, tzName(tz)]]);
+                    const dd = o => `${DY[new Date(Date.UTC(o.Y, o.M - 1, o.D)).getUTCDay()]} ${o.D}/${o.M}/${o.Y}`;
+                    const body = [];
+                    kal.rows.forEach(r => {
+                        if (!r) return;
+                        const p = partsOf(r.conj);
+                        body.push([`${HMp[r.m - 1]} ${r.y}`, `${p.D}/${p.M}/${p.Y} ${F.pad2(p.h)}:${F.pad2(p.m)}`, dd(r.urfi), dd(r.criteria.neomabims.day1), dd(r.criteria.wh.day1), dd(r.criteria.ir238.day1), dd(r.criteria.khgt.day1), r.hilal ? `${r.hilal.altMarI.toFixed(2)}°` : '-', r.hilal ? `${r.hilal.elongGeo.toFixed(2)}°` : '-'].map(pS));
+                    });
+                    doc.autoTable({
+                        startY: y + 1, margin: { left: 10, right: 10 }, theme: 'grid',
+                        head: [[idL ? 'Bulan' : 'Month', `${idL ? 'Ijtimak' : 'Conjunction'} (${tzLabel})`, idL ? 'Urfi' : 'Urfi', 'Neo-MABIMS', 'Wujudul Hilal', 'IR 2-3-8', 'KHGT', idL ? "Tinggi mar'i*" : 'Altitude*', idL ? 'Elongasi*' : 'Elongation*']],
+                        body,
+                        styles: { fontSize: 7.4, cellPadding: 1.3, halign: 'center', valign: 'middle', lineColor: [203, 213, 225], lineWidth: 0.15, textColor: [15, 23, 42] },
+                        headStyles: { fillColor: [6, 78, 59], textColor: 255, fontStyle: 'bold', fontSize: 7.2 },
+                        columnStyles: { 0: { halign: 'left', fontStyle: 'bold' }, 3: { fillColor: [236, 253, 245], fontStyle: 'bold', textColor: [4, 120, 87] } },
+                        didParseCell: (d) => {
+                            if (d.section !== 'body' || d.column.index < 2 || d.column.index > 6 || d.column.index === 3) return;
+                            const base = d.row.raw[3];
+                            if (String(d.cell.raw) !== String(base)) { d.cell.styles.fontStyle = 'bold'; d.cell.styles.textColor = [194, 65, 12]; d.cell.styles.fillColor = [255, 247, 237]; }
+                        }
+                    });
+                    y = doc.lastAutoTable.finalY + 4;
+                    doc.setFontSize(8); doc.setTextColor(71, 85, 105);
+                    const notes = idL ? [
+                        'Kolom Neo-MABIMS (hijau) menjadi acuan. Tanggal kriteria lain yang berbeda dari Neo-MABIMS dicetak tebal berwarna oranye.',
+                        "* Tinggi hilal mar'i dan elongasi geosentrik saat Matahari terbenam pada sore ijtimak, di lokasi di atas.",
+                        'Neo-MABIMS: tinggi >= 3° dan elongasi >= 6,4°. IR 2-3-8: tinggi >= 2° dan elongasi >= 3° atau umur >= 8 jam. KHGT: tinggi geosentrik >= 5° dan elongasi >= 8°. Rincian tiap bulan ada di menu Hisab › Awal Bulan.',
+                        HTXT.id.disclaimer
+                    ] : [
+                        'The Neo-MABIMS column (green) is the reference. Dates of other criteria that differ from Neo-MABIMS are printed in bold orange.',
+                        '* Apparent crescent altitude and geocentric elongation at sunset on the evening of the conjunction, at the location above.',
+                        'Neo-MABIMS: altitude >= 3° and elongation >= 6.4°. IR 2-3-8: altitude >= 2° and elongation >= 3° or age >= 8 h. KHGT: geocentric altitude >= 5° and elongation >= 8°. Details for each month are in Hisab › Start of month.',
+                        HTXT.en.disclaimer
+                    ];
+                    notes.forEach(n => { doc.splitTextToSize(pS(n), 190).forEach(l => { if (y > 280) { doc.addPage(); y = 16; } doc.text(l, 10, y); y += 3.8; }); y += 0.8; });
+                    pdfFooter(doc, PL, tz);
+                    deliverPdf(doc, `Hisab_Awal_Bulan_${kal.y}H.pdf`, false, showToast, M);
+                } catch (e) { showToast(M.fail + ' ' + (e && e.message || e), 'error'); }
+            };
+
             const row = (label, value, cls = '') => (
                 <div className="flex justify-between gap-3 px-4 py-2 text-sm"><span className="text-slate-500">{label}</span><span className={`font-mono font-bold text-slate-800 num text-end ${cls}`}>{value}</span></div>
             );
@@ -3834,11 +3963,38 @@
                     const lines = [[h.eph_hour, ...cols.map(c => c[0])].map(q).join(',')].concat(rows.map(rw => [rw.hh, ...cols.map(c => c[1](rw.e))].map(q).join(',')));
                     saveTextFile(`Ephemeris_${ephBody === 'sun' ? 'Matahari' : 'Bulan'}_${ephDate}${ephLocal ? '_lokal' : '_UT'}.csv`, '\ufeff' + lines.join('\n'), 'text/csv');
                 };
+                const exportEphPdf = () => {
+                    const Mm = PDFMSG[lang] || PDFMSG.en;
+                    if (!pdfReady()) { showToast(Mm.nolib, 'error'); return; }
+                    const PL = pdfLang(lang), idL = PL === 'id', T = PDFT[PL];
+                    try {
+                        const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape' }); doc.setFont('helvetica', 'normal');
+                        const body = ephBody === 'sun' ? (idL ? 'Matahari' : 'Sun') : (idL ? 'Bulan' : 'Moon');
+                        const tgl = `${D} ${(GMONTHS_FULL[PL] || GMONTHS_FULL.en)[M - 1]} ${Y}`;
+                        const tzTxt = ephLocal ? `${idL ? 'waktu lokal' : 'local time'} ${tzName(location.tz)}` : (idL ? 'waktu UT (Universal Time)' : 'UT (Universal Time)');
+                        let y = pdfHeader(doc, { kop: 'KAFFAH MR PRO', addr: idL ? 'Instrumen falak: data ephemeris per jam' : 'Islamic astronomy instrument: hourly ephemeris', title: `${idL ? 'Data Ephemeris' : 'Ephemeris of the'} ${body} · ${tgl}`, sub: `${idL ? 'Jam dalam' : 'Hours in'} ${tzTxt}` });
+                        y = pdfInfo(doc, y, [[T.loc, location.address || '-'], [T.coord, `${latDMS(location.lat, PL)}, ${lonDMS(location.lon, PL)}`]], { kw: 40 });
+                        doc.autoTable({
+                            startY: y + 1, margin: { left: 10, right: 10 }, theme: 'grid',
+                            head: [[`${idL ? 'Jam' : 'Hour'} (${ephLocal ? tzName(location.tz) : 'UT'})`, ...cols.map(c => c[0])]],
+                            body: rows.map(rw => [`${F.pad2(rw.hh)}:00`, ...cols.map(c => pS(c[1](rw.e)))]),
+                            styles: { fontSize: 7.3, cellPadding: 0.9, halign: 'right', valign: 'middle', lineColor: [203, 213, 225], lineWidth: 0.15, textColor: [15, 23, 42] },
+                            headStyles: { fillColor: [6, 78, 59], textColor: 255, fontStyle: 'bold', fontSize: 7, halign: 'center' },
+                            alternateRowStyles: { fillColor: [248, 250, 252] },
+                            columnStyles: { 0: { halign: 'center', fontStyle: 'bold' } }
+                        });
+                        y = doc.lastAutoTable.finalY + 4;
+                        doc.setFontSize(7.8); doc.setTextColor(71, 85, 105);
+                        doc.text(pS(idL ? 'Dihitung dengan pustaka Astronomy Engine. Sudut dalam derajat, menit, detik busur; RA (h) dalam jam, menit, detik.' : 'Computed with the Astronomy Engine library. Angles in degrees, arcminutes, arcseconds; RA (h) in hours, minutes, seconds.'), 10, y);
+                        pdfFooter(doc, PL, location.tz);
+                        deliverPdf(doc, `Ephemeris_${ephBody === 'sun' ? 'Matahari' : 'Bulan'}_${ephDate}${ephLocal ? '_lokal' : '_UT'}.pdf`, false, showToast, Mm);
+                    } catch (e) { showToast(Mm.fail + ' ' + (e && e.message || e), 'error'); }
+                };
                 return (
                     <div className="space-y-3">
                         <div className="flex gap-2 items-center">
                             <input type="date" value={ephDate} onChange={e => e.target.value && setEphDate(e.target.value)} className={`${sel} flex-1 min-w-0`} />
-                            <button onClick={exportEph} className="text-[11px] font-bold bg-emerald-600 text-white px-3 py-2 rounded-lg shrink-0">{h.eph_csv}</button>
+                            <button onClick={exportEph} className="text-[11px] font-bold bg-emerald-600 text-white px-3 py-2 rounded-lg shrink-0">{h.eph_csv}</button><button onClick={exportEphPdf} className="text-[11px] font-bold bg-slate-800 text-white px-3 py-2 rounded-lg shrink-0">{h.eph_pdf}</button>
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                             <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-lg">{[['sun', h.eph_sun], ['moon', h.eph_moon]].map(([k, lb]) => <button key={k} onClick={() => setEphBody(k)} className={`py-1.5 text-[11px] font-bold rounded-md ${ephBody === k ? 'bg-white text-emerald-700 shadow' : 'text-slate-500'}`}>{lb}</button>)}</div>
@@ -4054,7 +4210,7 @@
                             </table>
                         </div>
                         <p className="text-[10px] text-slate-500 leading-snug px-1">ⓘ {h.kal_note} <span className="text-orange-600 font-bold">{h.orange}</span></p>
-                        {kal.done === 12 && <button onClick={exportKal} className="w-full bg-emerald-600 text-white text-xs py-3 rounded-xl shadow-lg active:bg-emerald-700 font-bold">{h.csv}</button>}
+                        {kal.done === 12 && <div className="grid grid-cols-2 gap-2"><button onClick={exportKal} className="bg-emerald-600 text-white text-xs py-3 rounded-xl shadow-lg active:bg-emerald-700 font-bold">{h.csv}</button><button onClick={exportKalPdf} className="bg-slate-800 text-white text-xs py-3 rounded-xl shadow-lg active:bg-slate-900 font-bold">{h.pdf}</button></div>}
                         <p className="text-[10px] text-slate-500 leading-snug px-1">ⓘ {h.disclaimer}</p>
                     </div>
                 );
@@ -5123,6 +5279,91 @@
                 tips: '提示：使用三脚架或靠稳手机；每隔几分钟重新锁定；避免振动。使用陀螺仪而非磁力计，附近的铁器和电线不会干扰。切勿直视太阳。',
                 sensor_mag: '浏览器只提供磁力方位传感器；由于有太阳校正仍可使用，但请远离铁器。',
             },
+        };
+
+        // --- METODE PENGGARIS MARĀQĪ (dari aplikasi Marāqī; terinspirasi Marāqil 'Ubūdiyyah, Syaikh Nawawi al-Bantani) ---
+        const RLTXT = {
+            id: { title: '📏 Metode penggaris Marāqī', sub: "Terinspirasi kitab Marāqil 'Ubūdiyyah karya Syaikh Nawawi al-Bantani", base: 'Panjang alas (penggaris atau ubin)', custom: 'Lainnya (cm)', go: 'Ukur ke', then: 'lalu geser ke', hyp: 'Cek panjang garis miring', err: 'Salah tandai 1 mm pada geseran ≈', qib: 'Arah kiblat lokasi ini', N: 'Utara', E: 'Timur', S: 'Selatan', W: 'Barat', n1: 'U', e1: 'T', s1: 'S', w1: 'B', legend: 'Hijau = arah kiblat; biru = alas; merah = geseran', tbl: 'Tabel geseran', tbl_b: 'Alas', tbl_s: 'Geser', steps: 'Langkah di lapangan',
+                st: ['Buat dulu garis {base1}–{base2} sejati di lantai. Gunakan kompas yang sudah dikunci bayangan Matahari (menu KALIBRASI), atau garis bayangan tongkat: tandai ujung bayangan pagi pada sebuah lingkaran, lalu tandai lagi saat ujung bayangan sore menyentuh lingkaran yang sama; garis kedua titik itu = Timur–Barat. Kompas magnet biasa tanpa koreksi tidak cukup.', 'Tentukan titik pusat O di garis itu. Dari O ukur {x} cm ke arah {dir}, tandai titik P.', 'Dari P ukur {y} cm tegak lurus ke arah {off} (pakai penyiku atau sudut ubin), tandai titik Q.', 'Tarik garis dari O ke Q: itulah arah kiblat. Perpanjang dengan benang. Periksa jarak O–Q ≈ {h} cm.'],
+                tip: 'Pakai alas sepanjang mungkin (misalnya 1 m atau beberapa ubin) agar kesalahan menandai makin kecil.', kitab: 'Dasar dari kitab', kitab_note: 'Kitab menyusun 64, 21, dan 6 koin di atas garis Timur–Barat. Aplikasi ini memakai cara menggambar yang sama (alas ke Barat, lalu geser ke Utara), tetapi angka geserannya dihitung dari azimut kiblat trigonometri bola untuk koordinat Anda.' },
+            en: { title: '📏 Marāqī ruler method', sub: "Inspired by Marāqil 'Ubūdiyyah by Sheikh Nawawi al-Bantani", base: 'Base length (ruler or floor tiles)', custom: 'Other (cm)', go: 'Measure toward', then: 'then offset toward', hyp: 'Check the slanted line length', err: 'A 1 mm marking error on the offset ≈', qib: 'Qibla direction here', N: 'North', E: 'East', S: 'South', W: 'West', n1: 'N', e1: 'E', s1: 'S', w1: 'W', legend: 'Green = Qibla; blue = base; red = offset', tbl: 'Offset table', tbl_b: 'Base', tbl_s: 'Offset', steps: 'Steps in the field',
+                st: ['First draw a true {base1}–{base2} line on the floor. Use a compass locked to the Sun shadow (CALIBRATE menu), or a stick shadow: mark the morning shadow tip on a circle, then mark again when the afternoon shadow tip touches the same circle; the line through both points runs East–West. A plain magnetic compass without correction is not enough.', 'Choose a centre point O on that line. From O measure {x} cm toward the {dir}, mark point P.', 'From P measure {y} cm at a right angle toward the {off} (use a set square or a tile corner), mark point Q.', 'Draw a line from O to Q: that is the Qibla direction. Extend it with a string. Check that O–Q ≈ {h} cm.'],
+                tip: 'Use the longest base you can (e.g. 1 m or several tiles) so marking errors matter less.', kitab: 'Basis in the book', kitab_note: 'The book lays 64, 21 and 6 coins on an East–West line. This app keeps the same drawing method (base toward the West, then offset toward the North), but computes the offset from the spherical-trigonometry Qibla azimuth for your coordinates.' },
+        };
+        const RL_QUOTE = { ar: "ثم إذا أراد معرفة عين القبلة لأهل جاوه فليعلم أولاً خط الاستواء في المشرق إلى المغرب، ثم ليجعل عليه أشياء متساوية كالفلوس مصفوفة من جهة المغرب إلى جهة المشرق بأربعة وستين شيئاً وهو مقدار فضل الطول بين مكة وجاوه، ثم ليجعل من جهة المغرب إلى جهة اليمين مصفوفاً بواحد وعشرين وهو عرض مكة من خط الاستواء، وليجعل جهة المشرق إلى جهة اليسار مصفوفاً بستة وهو مقدار عرض جاوه، ثم خط من آخر الستة إلى آخر الواحد والعشرين فذلك ميل القبلة، وهذه صورته", id: "Kemudian jika seseorang ingin mengetahui arah kiblat bagi penduduk Jawa, maka hendaklah ia mengetahui terlebih dahulu garis khatulistiwa dari Timur ke Barat. Kemudian hendaklah ia meletakkan di atasnya benda-benda yang sama ukurannya seperti koin (fulus) yang disusun dari arah Barat ke arah Timur sebanyak 64 buah, yaitu ukuran selisih bujur antara Mekah dan Jawa. Kemudian hendaklah ia meletakkan dari arah Barat ke arah kanan (Utara) susunan sebanyak 21 koin, yaitu lintang Mekah dari garis khatulistiwa. Dan hendaklah ia meletakkan dari arah Timur ke arah kiri (Selatan) susunan sebanyak 6 koin, yaitu ukuran lintang Jawa. Kemudian tariklah garis dari ujung koin ke-6 ke ujung koin ke-21, maka itulah kemiringan kiblat, dan inilah gambarnya.", en: "Then if someone wants to know the exact direction of the Qibla for the people of Java, let him first know the equator from the East to the West, then let him place on it equal things like coins arranged from the West to the East with sixty-four things, which is the amount of the difference in longitude between Mecca and Java, then let him place from the West to the right side arranged with twenty-one, which is the latitude of Mecca from the equator, and let him place from the East to the left side arranged with six, which is the amount of the latitude of Java, then a line from the end of the six to the end of the twenty-one, that is the inclination of the Qibla, and this is its image." };
+        const RulerPanel = ({ location, lang, qibla }) => {
+            const R = RLTXT[lang === 'id' ? 'id' : 'en'], idL = lang === 'id';
+            const [base, setBase] = useState(() => { try { return Number(localStorage.getItem('kaffah_ruler_base')) || 30; } catch (e) { return 30; } });
+            const [kitab, setKitab] = useState(false);
+            useEffect(() => { try { localStorage.setItem('kaffah_ruler_base', String(base)); } catch (e) { } }, [base]);
+            const geo = (X) => {
+                const az = F.norm360(qibla), c = Math.round(az / 90) % 4 * 90, dev = F.angDiff(az, c);
+                const y = X * Math.tan(Math.abs(dev) * Math.PI / 180), side = F.norm360(c + (dev >= 0 ? 90 : -90));
+                return { c, dev, y, side, h: X / Math.cos(dev * Math.PI / 180) };
+            };
+            const X = Math.max(1, Number(base) || 30), G = geo(X);
+            const nm = (d) => ({ 0: R.N, 90: R.E, 180: R.S, 270: R.W })[d];
+            const opp = F.norm360(G.c + 180);
+            const errDeg = (0.1 / X) * Math.pow(Math.cos(G.dev * Math.PI / 180), 2) * 180 / Math.PI;
+            // gambar: utara ke atas, O di tengah
+            const S = 300, O = S / 2, Lb = 120, sc = Lb / X, vec = (d, len) => [Math.sin(d * Math.PI / 180) * len, -Math.cos(d * Math.PI / 180) * len];
+            const [bx, by] = vec(G.c, Lb), [ox, oy] = vec(G.side, Math.min(G.y * sc, 120));
+            const P = [O + bx, O + by], Qp = [P[0] + ox, P[1] + oy];
+            const card = (d, lb) => { const [x, y] = vec(d, 138); return <text key={d} x={O + x} y={O + y + 4} textAnchor="middle" className="fill-slate-400" fontSize="11" fontWeight="700">{lb}</text>; };
+            const fill = (t) => t.replace('{base1}', nm(G.c === 0 || G.c === 180 ? 0 : 90)).replace('{base2}', nm(G.c === 0 || G.c === 180 ? 180 : 270)).replace('{x}', X).replace('{dir}', nm(G.c)).replace('{y}', G.y.toFixed(1)).replace('{off}', nm(G.side)).replace('{h}', G.h.toFixed(1));
+            return (
+                <div className="space-y-3 animate-fade-in">
+                    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 space-y-3">
+                        <div><h3 className="font-bold text-slate-800">{R.title}</h3><p className="text-[11px] text-slate-500">{R.sub}</p></div>
+                        <div className="flex justify-between text-xs"><span className="text-slate-500">{R.qib}</span><span className="font-mono font-bold text-emerald-700">{fmtDeg(qibla, 2)} · {fmtDMS(qibla, 0)}</span></div>
+                        <div>
+                            <p className="text-[10px] font-bold text-slate-500 uppercase mb-1">{R.base}</p>
+                            <div className="flex flex-wrap gap-1.5 items-center">
+                                {[10, 20, 30, 50, 100].map(v => <button key={v} onClick={() => setBase(v)} className={`px-3 py-1.5 rounded-full text-[11px] font-bold ${X === v ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}`}>{v} cm</button>)}
+                                <label className="text-[10px] text-slate-500 flex items-center gap-1">{R.custom}<input type="number" min="1" max="1000" value={base} onChange={e => setBase(e.target.value)} className="w-16 p-1 border border-slate-200 rounded text-xs" /></label>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                            <div className="bg-sky-50 border border-sky-100 rounded-xl p-3 text-center"><p className="text-[10px] font-bold text-sky-700 uppercase">{R.go} {nm(G.c)}</p><p className="text-3xl font-black text-sky-700 num">{X}<span className="text-sm"> cm</span></p></div>
+                            <div className="bg-rose-50 border border-rose-100 rounded-xl p-3 text-center"><p className="text-[10px] font-bold text-rose-700 uppercase">{R.then} {nm(G.side)}</p><p className="text-3xl font-black text-rose-600 num">{G.y.toFixed(1)}<span className="text-sm"> cm</span></p></div>
+                        </div>
+                        <svg viewBox={`0 0 ${S} ${S}`} className="w-full max-w-[300px] mx-auto bg-slate-50 rounded-xl border border-slate-100" role="img" aria-label={R.legend}>
+                            <line x1={O} y1="12" x2={O} y2={S - 12} stroke="#e2e8f0" strokeWidth="1" /><line x1="12" y1={O} x2={S - 12} y2={O} stroke="#e2e8f0" strokeWidth="1" />
+                            {card(0, R.n1)}{card(90, R.e1)}{card(180, R.s1)}{card(270, R.w1)}
+                            <line x1={O} y1={O} x2={P[0]} y2={P[1]} stroke="#0284c7" strokeWidth="5" strokeLinecap="round" />
+                            <line x1={P[0]} y1={P[1]} x2={Qp[0]} y2={Qp[1]} stroke="#e11d48" strokeWidth="5" strokeLinecap="round" />
+                            <line x1={O} y1={O} x2={Qp[0]} y2={Qp[1]} stroke="#059669" strokeWidth="4" strokeLinecap="round" />
+                            <circle cx={Qp[0]} cy={Qp[1]} r="6" fill="#059669" /><circle cx={O} cy={O} r="6" fill="#0f172a" /><circle cx={P[0]} cy={P[1]} r="4" fill="#0284c7" />
+                            <text x={O + 8} y={O + 18} fontSize="12" fontWeight="800" className="fill-slate-700">O</text>
+                            <text x={P[0] - 4} y={P[1] + 18} fontSize="12" fontWeight="800" className="fill-sky-700">P</text>
+                            <text x={Qp[0] - 16} y={Qp[1] - 8} fontSize="12" fontWeight="800" className="fill-emerald-700">Q</text>
+                        </svg>
+                        <p className="text-[10px] text-center text-slate-500">{R.legend}</p>
+                        <div className="text-xs space-y-1">
+                            <div className="flex justify-between"><span className="text-slate-500">{R.hyp} O–Q</span><span className="font-mono font-bold">{G.h.toFixed(1)} cm</span></div>
+                            <div className="flex justify-between"><span className="text-slate-500">{R.err}</span><span className="font-mono font-bold">{errDeg.toFixed(2)}°</span></div>
+                        </div>
+                    </div>
+                    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
+                        <h4 className="text-xs font-bold text-slate-700 uppercase mb-2">{R.steps}</h4>
+                        <ol className="space-y-2 text-xs text-slate-600 list-decimal ps-4">{R.st.map((t, i) => <li key={i} className="leading-snug">{fill(t)}</li>)}</ol>
+                        <p className="text-[11px] text-emerald-800 bg-emerald-50 rounded-lg p-2 mt-3">💡 {R.tip}</p>
+                    </div>
+                    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                        <p className="text-[10px] font-bold text-slate-500 uppercase px-4 pt-3">{R.tbl}</p>
+                        <table className="w-full text-xs num mt-1"><thead className="bg-slate-50 text-slate-500"><tr><th className="py-1.5">{R.tbl_b} ({nm(G.c)})</th><th>{R.tbl_s} ({nm(G.side)})</th><th>O–Q</th></tr></thead>
+                            <tbody className="divide-y divide-slate-50">{[10, 20, 25, 30, 40, 50, 60, 100].map(v => { const g = geo(v); return <tr key={v} className={v === X ? 'bg-emerald-50 font-bold' : ''}><td className="text-center py-1.5">{v} cm</td><td className="text-center text-rose-600">{g.y.toFixed(1)} cm</td><td className="text-center text-slate-500">{g.h.toFixed(1)} cm</td></tr>; })}</tbody></table>
+                    </div>
+                    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-3">
+                        <button onClick={() => setKitab(!kitab)} className="w-full text-start text-xs font-bold text-slate-700">{kitab ? '▾' : '▸'} {R.kitab}</button>
+                        {kitab && <div className="mt-2 space-y-2">
+                            <p dir="rtl" lang="ar" className="text-base leading-loose text-slate-800 bg-amber-50 rounded-lg p-3">{RL_QUOTE.ar}</p>
+                            <p className="text-xs text-slate-600 italic leading-relaxed">{idL ? RL_QUOTE.id : RL_QUOTE.en}</p>
+                            <p className="text-[11px] text-slate-500 leading-snug">ⓘ {R.kitab_note}</p>
+                        </div>}
+                    </div>
+                </div>
+            );
         };
 
         const TheodolitePanel = ({ location, lang, showToast, qibla }) => {
@@ -6241,7 +6482,7 @@
             );
 
             // Menu utama; KIBLAT berisi sub-menu Rashdu, Kalibrasi, dan Satelit
-            const QIBLA_TABS = ['COMPASS', 'THEO', 'CALIBRATION', 'BUILDING'];
+            const QIBLA_TABS = ['COMPASS', 'THEO', 'CALIBRATION', 'BUILDING', 'RULER'];
             const navItems = [['PRAYER', <IconPrayer />, t.tab_prayer], ['QIBLA', <IconKaaba />, t.tab_qibla], ['RUKYAT', <IconTelescope />, t.tab_rukyat], ['HISAB', <IconMoon />, t.tab_hisab]];
             const navActive = (key) => key === 'QIBLA' ? QIBLA_TABS.includes(activeTab) : activeTab === key;
             const goNav = (key) => setActiveTab(key === 'QIBLA' ? (QIBLA_TABS.includes(activeTab) ? activeTab : lastQiblaRef.current) : key);
@@ -6287,8 +6528,8 @@
                     {/* ISI */}
                     <main className="flex-1 min-h-0 px-4 py-4 overflow-y-auto bg-slate-50/30 no-scrollbar">
                         {QIBLA_TABS.includes(activeTab) && (
-                            <div className="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl mb-3">
-                                {[['COMPASS', t.tab_compass], ['THEO', t.tab_theo], ['CALIBRATION', t.tab_calibration], ['BUILDING', t.tab_building]].map(([k, label]) => (
+                            <div className="grid grid-cols-5 gap-1 bg-slate-100 p-1 rounded-xl mb-3">
+                                {[['COMPASS', t.tab_compass], ['THEO', t.tab_theo], ['CALIBRATION', t.tab_calibration], ['BUILDING', t.tab_building], ['RULER', t.tab_ruler]].map(([k, label]) => (
                                     <button key={k} onClick={() => setActiveTab(k)} className={`py-2 px-0.5 text-[10px] leading-tight font-bold rounded-lg ${activeTab === k ? 'bg-white text-emerald-700 shadow' : 'text-slate-500'}`}>{label}</button>
                                 ))}
                             </div>
@@ -6374,6 +6615,7 @@
                         )}
 
                         {activeTab === 'THEO' && <div className="space-y-3"><TheodolitePanel location={location} lang={lang} showToast={showToast} qibla={sunData.qibla} /><QiblaReport location={location} lang={lang} showToast={showToast} bld={bldA} defMethod="theo" hijriLabel={hijriLabel} /></div>}
+                        {activeTab === 'RULER' && <div className="space-y-3"><RulerPanel location={location} lang={lang} qibla={sunData.qibla} /><QiblaReport location={location} lang={lang} showToast={showToast} bld={bldA} defMethod="maraqi" hijriLabel={hijriLabel} /></div>}
                         {activeTab === 'CALIBRATION' && (
                             <div className="flex flex-col items-center animate-fade-in">
                                 <button onClick={() => setModal('calib')} className="text-[11px] bg-slate-200 px-3 py-1 rounded-full mb-2 active:bg-slate-300">{t.calib_open}</button>
