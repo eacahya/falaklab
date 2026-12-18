@@ -1454,7 +1454,7 @@
                 lat: "Lintang", lon: "Bujur", tz: "Zona Waktu (UTC±)",
                 rk_btn: "Lokasi rukyat", rk_filter: "Saring nama lokasi atau provinsi…", rk_src: "sumber", rk_note: "Koordinat dari skripsi, jurnal ilmu falak, dan berita Kemenag. Periksa titiknya di peta sebelum dipakai; lokasi lain bisa dicari lewat kolom pencarian atau koordinat.", tz_auto_set: "Zona waktu otomatis disesuaikan ke UTC{tz} sesuai lokasi.", tz_device: "Zona waktu diambil dari pengaturan perangkat.", tz_estimate: "Zona waktu diperkirakan dari koordinat. Mohon periksa kembali.",
                 height: "Tinggi di atas ufuk (m)",
-                hz_title: "Koreksi ufuk (Terbit & Maghrib)", hz_off: "Mati", hz_auto: "Otomatis", hz_manual: "Manual", hz_off_hint: "Tanpa koreksi kerendahan ufuk (ufuk astronomis), seperti jadwal standar.", hz_loading: "Mengambil data ketinggian medan… {n}%", hz_fail: "Gagal mengambil data ketinggian medan. Periksa internet lalu tekan Muat ulang. Sementara jadwal memakai ufuk tanpa koreksi.", hz_elev: "Elevasi titik (DEM)", hz_west: "Ufuk barat", hz_east: "Ufuk timur", hz_blocked: "terhalang, tanpa koreksi", hz_extra: "Tinggi pengamat di atas tanah (m)", hz_reload: "Muat ulang", hz_pending: "Koreksi ufuk otomatis belum tersedia.", hz_auto_hint: "Sudut ufuk dihitung dari profil ketinggian medan (Copernicus DEM ~90 m, kelengkungan Bumi, dan refraksi) pada arah terbenam/terbit Matahari hari itu. Ufuk yang lebih rendah (laut, dataran) memundurkan Maghrib dan memajukan Terbit. Ufuk yang terhalang gunung tidak memajukan Maghrib. Isi tinggi pengamat bila berada di menara/gedung. Butuh internet sekali per lokasi.",
+                hz_title: "Koreksi ufuk (Terbit & Maghrib)", hz_goto: "Atur di SHALAT", hz_active: "Aktif", hz_why: "Mengubah waktu Terbit dan Maghrib pada jadwal ini, jadwal PDF, dan unduhan CSV. Pilih Otomatis agar ketinggian tempat dan medan sekitar (gunung, bukit, laut) ikut diperhitungkan.", hz_off: "Mati", hz_auto: "Otomatis", hz_manual: "Manual", hz_off_hint: "Tanpa koreksi kerendahan ufuk (ufuk astronomis), seperti jadwal standar.", hz_loading: "Mengambil data ketinggian medan… {n}%", hz_fail: "Gagal mengambil data ketinggian medan. Periksa internet lalu tekan Muat ulang. Sementara jadwal memakai ufuk tanpa koreksi.", hz_elev: "Elevasi titik (DEM)", hz_west: "Ufuk barat", hz_east: "Ufuk timur", hz_blocked: "terhalang, tanpa koreksi", hz_extra: "Tinggi pengamat di atas tanah (m)", hz_reload: "Muat ulang", hz_pending: "Koreksi ufuk otomatis belum tersedia.", hz_auto_hint: "Sudut ufuk dihitung dari profil ketinggian medan (Copernicus DEM ~90 m, kelengkungan Bumi, dan refraksi) pada arah terbenam/terbit Matahari hari itu. Ufuk yang lebih rendah (laut, dataran) memundurkan Maghrib dan memajukan Terbit. Ufuk yang terhalang gunung tidak memajukan Maghrib. Isi tinggi pengamat bila berada di menara/gedung. Butuh internet sekali per lokasi.",
                 height_hint: "Isi tinggi pengamat terhadap dataran/ufuk di sekitarnya (lantai menara, puncak bukit, tepi pantai), BUKAN mdpl. Dip = 1,76′ × √h.",
                 address: "Alamat", loading_addr: "Memuat alamat…", addr_fail: "Gagal memuat alamat. Periksa koneksi.", map_point: "Titik A (peta)",
                 date: "Tanggal", time: "Jam", ihtiyat: "Ihtiyat (menit)", realtime: "REALTIME", manual: "MANUAL", now_btn: "Sekarang",
@@ -1518,7 +1518,7 @@
                 lat: "Latitude", lon: "Longitude", tz: "Time Zone (UTC±)",
                 rk_btn: "Rukyat sites", rk_filter: "Filter by site or province…", rk_src: "source", rk_note: "Coordinates from Islamic-astronomy theses, journals and Ministry of Religious Affairs reports. Check the point on the map before use; other sites can be found with the search box or coordinates.", tz_auto_set: "Time zone set automatically to UTC{tz} for this location.", tz_device: "Time zone taken from the device settings.", tz_estimate: "Time zone estimated from coordinates. Please verify.",
                 height: "Height above horizon (m)",
-                hz_title: "Horizon correction (Sunrise & Maghrib)", hz_off: "Off", hz_auto: "Automatic", hz_manual: "Manual", hz_off_hint: "No horizon dip correction (astronomical horizon), as in standard timetables.", hz_loading: "Fetching terrain elevation data… {n}%", hz_fail: "Could not fetch terrain elevation data. Check your connection and press Reload. Meanwhile times use the uncorrected horizon.", hz_elev: "Point elevation (DEM)", hz_west: "West horizon", hz_east: "East horizon", hz_blocked: "obstructed, no correction", hz_extra: "Observer height above ground (m)", hz_reload: "Reload", hz_pending: "Automatic horizon correction not available yet.", hz_auto_hint: "The horizon angle is computed from the terrain elevation profile (Copernicus DEM ~90 m, Earth curvature and refraction) in the direction of that day's sunset/sunrise. A lower horizon (sea, plains) delays Maghrib and advances Sunrise. A horizon blocked by mountains never advances Maghrib. Enter the observer height if on a tower/building. Needs internet once per location.",
+                hz_title: "Horizon correction (Sunrise & Maghrib)", hz_goto: "Set in PRAYER", hz_active: "On", hz_why: "Changes Sunrise and Maghrib in this schedule, the PDF schedules and the CSV downloads. Choose Automatic to account for elevation and the surrounding terrain (mountains, hills, sea).", hz_off: "Off", hz_auto: "Automatic", hz_manual: "Manual", hz_off_hint: "No horizon dip correction (astronomical horizon), as in standard timetables.", hz_loading: "Fetching terrain elevation data… {n}%", hz_fail: "Could not fetch terrain elevation data. Check your connection and press Reload. Meanwhile times use the uncorrected horizon.", hz_elev: "Point elevation (DEM)", hz_west: "West horizon", hz_east: "East horizon", hz_blocked: "obstructed, no correction", hz_extra: "Observer height above ground (m)", hz_reload: "Reload", hz_pending: "Automatic horizon correction not available yet.", hz_auto_hint: "The horizon angle is computed from the terrain elevation profile (Copernicus DEM ~90 m, Earth curvature and refraction) in the direction of that day's sunset/sunrise. A lower horizon (sea, plains) delays Maghrib and advances Sunrise. A horizon blocked by mountains never advances Maghrib. Enter the observer height if on a tower/building. Needs internet once per location.",
                 height_hint: "Enter the observer's height above the surrounding terrain/horizon (tower, hilltop, seashore), NOT elevation above sea level. Dip = 1.76′ × √h.",
                 address: "Address", loading_addr: "Loading address…", addr_fail: "Failed to load address. Check your connection.", map_point: "Point A (map)",
                 date: "Date", time: "Time", ihtiyat: "Ihtiyat (min)", realtime: "REALTIME", manual: "MANUAL", now_btn: "Now",
@@ -1582,7 +1582,7 @@
                 lat: "دائرة العرض", lon: "خط الطول", tz: "المنطقة الزمنية (UTC±)",
                 rk_btn: "مواقع رصد الهلال", rk_filter: "تصفية حسب الموقع أو المحافظة…", rk_src: "المصدر", rk_note: "الإحداثيات من رسائل ومجلات علم الفلك وتقارير وزارة الشؤون الدينية. تحقق من النقطة على الخريطة قبل الاستخدام.", tz_auto_set: "ضُبطت المنطقة الزمنية تلقائيًا على UTC{tz} حسب الموقع.", tz_device: "المنطقة الزمنية مأخوذة من إعدادات الجهاز.", tz_estimate: "المنطقة الزمنية تقديرية من الإحداثيات. يرجى التحقق.",
                 height: "الارتفاع فوق الأفق (م)",
-                hz_title: "تصحيح الأفق (الشروق والمغرب)", hz_off: "إيقاف", hz_auto: "تلقائي", hz_manual: "يدوي", hz_off_hint: "بدون تصحيح انخفاض الأفق (الأفق الفلكي) كما في الجداول القياسية.", hz_loading: "جارٍ جلب بيانات ارتفاع التضاريس… {n}%", hz_fail: "تعذّر جلب بيانات الارتفاع. تحقق من الاتصال ثم اضغط إعادة التحميل. تُستخدم الأوقات مؤقتًا دون تصحيح.", hz_elev: "ارتفاع النقطة (DEM)", hz_west: "الأفق الغربي", hz_east: "الأفق الشرقي", hz_blocked: "محجوب، بدون تصحيح", hz_extra: "ارتفاع الراصد فوق الأرض (م)", hz_reload: "إعادة التحميل", hz_pending: "التصحيح التلقائي غير متاح بعد.", hz_auto_hint: "تُحسب زاوية الأفق من مقطع ارتفاع التضاريس (Copernicus DEM بدقة ~90 م مع انحناء الأرض والانكسار) في اتجاه غروب وشروق الشمس لذلك اليوم. الأفق المنخفض (بحر، سهل) يؤخر المغرب ويقدّم الشروق، والأفق المحجوب بالجبال لا يقدّم المغرب. يحتاج إلى الإنترنت مرة واحدة لكل موقع.",
+                hz_title: "تصحيح الأفق (الشروق والمغرب)", hz_goto: "اضبطه في الصلاة", hz_active: "مفعّل", hz_why: "يغيّر وقتي الشروق والمغرب في هذا الجدول وفي ملفات PDF وCSV. اختر «تلقائي» ليُحتسب الارتفاع والتضاريس المحيطة.", hz_off: "إيقاف", hz_auto: "تلقائي", hz_manual: "يدوي", hz_off_hint: "بدون تصحيح انخفاض الأفق (الأفق الفلكي) كما في الجداول القياسية.", hz_loading: "جارٍ جلب بيانات ارتفاع التضاريس… {n}%", hz_fail: "تعذّر جلب بيانات الارتفاع. تحقق من الاتصال ثم اضغط إعادة التحميل. تُستخدم الأوقات مؤقتًا دون تصحيح.", hz_elev: "ارتفاع النقطة (DEM)", hz_west: "الأفق الغربي", hz_east: "الأفق الشرقي", hz_blocked: "محجوب، بدون تصحيح", hz_extra: "ارتفاع الراصد فوق الأرض (م)", hz_reload: "إعادة التحميل", hz_pending: "التصحيح التلقائي غير متاح بعد.", hz_auto_hint: "تُحسب زاوية الأفق من مقطع ارتفاع التضاريس (Copernicus DEM بدقة ~90 م مع انحناء الأرض والانكسار) في اتجاه غروب وشروق الشمس لذلك اليوم. الأفق المنخفض (بحر، سهل) يؤخر المغرب ويقدّم الشروق، والأفق المحجوب بالجبال لا يقدّم المغرب. يحتاج إلى الإنترنت مرة واحدة لكل موقع.",
                 height_hint: "أدخل ارتفاع الراصد فوق الأرض أو الأفق المحيط (مئذنة، قمة تل، شاطئ)، وليس الارتفاع عن سطح البحر.",
                 address: "العنوان", loading_addr: "جارٍ تحميل العنوان…", addr_fail: "تعذّر تحميل العنوان. تحقق من الاتصال.", map_point: "النقطة أ (الخريطة)",
                 date: "التاريخ", time: "الوقت", ihtiyat: "الاحتياط (دقيقة)", realtime: "مباشر", manual: "يدوي", now_btn: "الآن",
@@ -1645,7 +1645,7 @@
                 lat: "緯度", lon: "経度", tz: "タイムゾーン (UTC±)",
                 rk_btn: "ルクヤト観測地", rk_filter: "観測地名や州で絞り込み…", rk_src: "出典", rk_note: "座標はイスラム天文学の論文・学術誌・宗教省の報告によるものです。使用前に地図で地点を確認してください。", tz_auto_set: "場所に合わせてタイムゾーンを UTC{tz} に自動設定しました。", tz_device: "タイムゾーンは端末の設定から取得しました。", tz_estimate: "タイムゾーンは座標からの推定です。確認してください。",
                 height: "地平線からの高さ (m)",
-                hz_title: "地平線補正（日の出・マグリブ）", hz_off: "オフ", hz_auto: "自動", hz_manual: "手動", hz_off_hint: "眼高差補正なし（天文地平線）。標準的な時刻表と同じです。", hz_loading: "地形標高データを取得中… {n}%", hz_fail: "地形標高データを取得できませんでした。接続を確認して再読み込みを押してください。それまでは補正なしで計算します。", hz_elev: "地点の標高（DEM）", hz_west: "西の地平線", hz_east: "東の地平線", hz_blocked: "遮られている・補正なし", hz_extra: "地面からの観測者の高さ (m)", hz_reload: "再読み込み", hz_pending: "自動地平線補正はまだ利用できません。", hz_auto_hint: "その日の日の入り・日の出方向の地形標高プロファイル（Copernicus DEM 約90 m、地球の曲率と大気差を考慮）から地平線の角度を計算します。低い地平線（海・平野）はマグリブを遅らせ日の出を早めます。山に遮られた地平線でマグリブを早めることはありません。場所ごとに一度インターネットが必要です。",
+                hz_title: "地平線補正（日の出・マグリブ）", hz_goto: "礼拝タブで設定", hz_active: "オン", hz_why: "この時刻表、PDF、CSVの日の出とマグリブの時刻が変わります。「自動」を選ぶと標高と周囲の地形も考慮されます。", hz_off: "オフ", hz_auto: "自動", hz_manual: "手動", hz_off_hint: "眼高差補正なし（天文地平線）。標準的な時刻表と同じです。", hz_loading: "地形標高データを取得中… {n}%", hz_fail: "地形標高データを取得できませんでした。接続を確認して再読み込みを押してください。それまでは補正なしで計算します。", hz_elev: "地点の標高（DEM）", hz_west: "西の地平線", hz_east: "東の地平線", hz_blocked: "遮られている・補正なし", hz_extra: "地面からの観測者の高さ (m)", hz_reload: "再読み込み", hz_pending: "自動地平線補正はまだ利用できません。", hz_auto_hint: "その日の日の入り・日の出方向の地形標高プロファイル（Copernicus DEM 約90 m、地球の曲率と大気差を考慮）から地平線の角度を計算します。低い地平線（海・平野）はマグリブを遅らせ日の出を早めます。山に遮られた地平線でマグリブを早めることはありません。場所ごとに一度インターネットが必要です。",
                 height_hint: "周囲の地面・地平線に対する観測者の高さ（塔、丘の上、海岸など）を入力してください。海抜ではありません。盆地の都市ではオフのままにしてください。",
                 address: "住所", loading_addr: "住所を読み込み中…", addr_fail: "住所を取得できませんでした。接続を確認してください。", map_point: "地点A（地図）",
                 date: "日付", time: "時刻", ihtiyat: "イフティヤート（分）", realtime: "リアルタイム", manual: "手動", now_btn: "現在",
@@ -1708,7 +1708,7 @@
                 lat: "纬度", lon: "经度", tz: "时区 (UTC±)",
                 rk_btn: "观月地点", rk_filter: "按地点或省份筛选…", rk_src: "来源", rk_note: "坐标来自伊斯兰天文学论文、期刊及宗教部报告。使用前请在地图上核对地点。", tz_auto_set: "已根据位置自动将时区设为 UTC{tz}。", tz_device: "时区取自设备设置。", tz_estimate: "时区由坐标估算，请核对。",
                 height: "高于地平线的高度 (米)",
-                hz_title: "地平线修正（日出与昏礼）", hz_off: "关闭", hz_auto: "自动", hz_manual: "手动", hz_off_hint: "不做眼高差修正（天文地平线），与标准时间表相同。", hz_loading: "正在获取地形高程数据… {n}%", hz_fail: "无法获取地形高程数据。请检查网络后点击重新加载。在此之前按未修正地平线计算。", hz_elev: "地点高程（DEM）", hz_west: "西地平线", hz_east: "东地平线", hz_blocked: "被遮挡，不修正", hz_extra: "观测者离地高度 (米)", hz_reload: "重新加载", hz_pending: "自动地平线修正尚不可用。", hz_auto_hint: "根据当天日落/日出方向的地形高程剖面（Copernicus DEM 约90米，考虑地球曲率和大气折射）计算地平线角度。较低的地平线（海面、平原）会推迟昏礼并提前日出；被山遮挡的地平线不会提前昏礼。每个地点只需联网一次。",
+                hz_title: "地平线修正（日出与昏礼）", hz_goto: "在礼拜页设置", hz_active: "已开启", hz_why: "会改变本时间表、PDF 和 CSV 中的日出与昏礼时间。选择“自动”可计入海拔和周围地形。", hz_off: "关闭", hz_auto: "自动", hz_manual: "手动", hz_off_hint: "不做眼高差修正（天文地平线），与标准时间表相同。", hz_loading: "正在获取地形高程数据… {n}%", hz_fail: "无法获取地形高程数据。请检查网络后点击重新加载。在此之前按未修正地平线计算。", hz_elev: "地点高程（DEM）", hz_west: "西地平线", hz_east: "东地平线", hz_blocked: "被遮挡，不修正", hz_extra: "观测者离地高度 (米)", hz_reload: "重新加载", hz_pending: "自动地平线修正尚不可用。", hz_auto_hint: "根据当天日落/日出方向的地形高程剖面（Copernicus DEM 约90米，考虑地球曲率和大气折射）计算地平线角度。较低的地平线（海面、平原）会推迟昏礼并提前日出；被山遮挡的地平线不会提前昏礼。每个地点只需联网一次。",
                 height_hint: "请输入观测者相对周围地面/地平线的高度（塔楼、山顶、海边），而不是海拔。盆地城市请保持关闭。",
                 address: "地址", loading_addr: "正在加载地址…", addr_fail: "无法加载地址，请检查网络。", map_point: "A点（地图）",
                 date: "日期", time: "时间", ihtiyat: "预防时间（分钟）", realtime: "实时", manual: "手动", now_btn: "现在",
@@ -2411,7 +2411,70 @@
             ["Sulawesi Selatan", "Pantai Barombong, Makassar", -5.207194, 119.383431, null, "journal.uin-alauddin.ac.id"]
         ];
 
-        const LocationPanel = ({ location, setLocation, onGPS, onSearch, onSelectPlace, onFetchAddress, addrLoading, t, hzMode, setHzMode, hzState, onReloadHorizon, extraHeight, setExtraHeight, todayHorizon, tzInfo, onAutoTz, showToast }) => {
+        // Koreksi ufuk ditempatkan di menu SHALAT karena langsung mengubah waktu Terbit dan Maghrib.
+        const HorizonCard = ({ location, setLocation, t, hzMode, setHzMode, hzState, onReloadHorizon, extraHeight, setExtraHeight, todayHorizon }) => {
+            const [hStr, setHStr] = useState(String(location.height));
+            useEffect(() => { setHStr(String(location.height)); }, [location.height]);
+            const [exStr, setExStr] = useState(String(extraHeight));
+            useEffect(() => { setExStr(String(extraHeight)); }, [extraHeight]);
+            const commitEx = (v) => { setExStr(v); const n = parseFloat(v); if (!isNaN(n) && n >= 0 && n < 1000) setExtraHeight(n); };
+            const commitH = (v) => { setHStr(v); const n = parseFloat(v); if (!isNaN(n) && n >= 0 && n < 9000) setLocation(p => ({ ...p, height: n })); };
+            return (
+                    <div id="hz-card" className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100">
+                        <div className="flex items-center justify-between mb-1"><label className="text-xs font-bold text-slate-700">🌅 {t.hz_title}</label>{hzMode !== 'off' && <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">{t.hz_active}</span>}</div>
+                        <p className="text-[10px] text-slate-500 leading-snug mb-2">{t.hz_why}</p>
+                        <div className="flex rounded-lg overflow-hidden border border-slate-300">
+                            {[['off', t.hz_off], ['auto', t.hz_auto], ['manual', t.hz_manual]].map(([m, label]) => (
+                                <button key={m} onClick={() => setHzMode(m)} className={`flex-1 py-1.5 text-[11px] font-bold ${hzMode === m ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600'}`}>{label}</button>
+                            ))}
+                        </div>
+
+                        {hzMode === 'off' && <p className="text-[10px] text-slate-500 mt-2 leading-snug">ⓘ {t.hz_off_hint}</p>}
+
+                        {hzMode === 'auto' && (
+                            <div className="mt-2 space-y-2">
+                                <div className="bg-white border rounded p-2 text-[11px] text-slate-700 space-y-0.5 num">
+                                    {hzState.status === 'loading' && <div className="text-slate-500">⏳ {t.hz_loading.replace('{n}', hzState.progress || 0)}</div>}
+                                    {hzState.status === 'error' && <div className="text-red-600">⚠️ {t.hz_fail}</div>}
+                                    {hzState.status === 'ready' && todayHorizon && (
+                                        <>
+                                            <div className="flex justify-between"><span className="text-slate-500">{t.hz_elev}</span><span className="font-mono font-bold">{Math.round(todayHorizon.elev)} m</span></div>
+                                            {[['set', t.hz_west, todayHorizon.azSet, todayHorizon.angSet], ['rise', t.hz_east, todayHorizon.azRise, todayHorizon.angRise]].map(([k, label, az, ang]) => (
+                                                <div key={k} className="flex justify-between gap-2">
+                                                    <span className="text-slate-500">{label}{az !== null ? ` (${az.toFixed(0)}°)` : ''}</span>
+                                                    <span className="font-mono font-bold text-end">
+                                                        {az === null ? '-' : ang >= 0
+                                                            ? <span className="text-amber-700">+{ang.toFixed(2)}° · {t.hz_blocked}</span>
+                                                            : <span className="text-emerald-700">{ang.toFixed(2)}° · dip {(-ang * 60).toFixed(1)}′</span>}
+                                                    </span>
+                                                </div>
+                                            ))}
+                                        </>
+                                    )}
+                                </div>
+                                <div className="flex gap-2 items-end">
+                                    <div className="flex-1">
+                                        <label className="text-[10px] text-slate-500 mb-1 block">{t.hz_extra}</label>
+                                        <input type="number" min="0" inputMode="decimal" value={exStr} onChange={e => commitEx(e.target.value)} className="w-full p-2 text-sm border rounded num" />
+                                    </div>
+                                    <button onClick={onReloadHorizon} className="text-[11px] bg-slate-200 px-3 py-2 rounded font-bold active:bg-slate-300">↻ {t.hz_reload}</button>
+                                </div>
+                                <p className="text-[10px] text-slate-500 leading-snug">ⓘ {t.hz_auto_hint}</p>
+                            </div>
+                        )}
+
+                        {hzMode === 'manual' && (
+                            <div className="mt-2">
+                                <label className="text-[10px] text-slate-500 mb-1 block">{t.height}</label>
+                                <input type="number" min="0" inputMode="decimal" value={hStr} onChange={e => commitH(e.target.value)} className="w-1/2 p-2 text-sm border rounded num" />
+                                <p className="text-[10px] text-slate-500 mt-1 leading-snug">ⓘ {t.height_hint}</p>
+                            </div>
+                        )}
+                    </div>
+            );
+        };
+
+        const LocationPanel = ({ location, setLocation, onGPS, onSearch, onSelectPlace, onFetchAddress, addrLoading, t, hzMode, setHzMode, hzState, onReloadHorizon, extraHeight, setExtraHeight, todayHorizon, tzInfo, onOpenHorizon, onAutoTz, showToast }) => {
             const [tzStr, setTzStr] = useState(String(location.tz));
             const [hStr, setHStr] = useState(String(location.height));
             const [query, setQuery] = useState('');
@@ -2521,55 +2584,9 @@
                     </div>
                     {tzInfo && <p className="text-[10px] text-slate-500 mt-1">ⓘ {tzInfo === 'device' ? t.tz_device : tzInfo === 'zone' ? t.tz_search : t.tz_estimate}</p>}
 
-                    <div className="mt-4 pt-3 border-t border-slate-200">
-                        <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1">{t.hz_title}</label>
-                        <div className="flex rounded-lg overflow-hidden border border-slate-300">
-                            {[['off', t.hz_off], ['auto', t.hz_auto], ['manual', t.hz_manual]].map(([m, label]) => (
-                                <button key={m} onClick={() => setHzMode(m)} className={`flex-1 py-1.5 text-[11px] font-bold ${hzMode === m ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600'}`}>{label}</button>
-                            ))}
-                        </div>
-
-                        {hzMode === 'off' && <p className="text-[10px] text-slate-500 mt-2 leading-snug">ⓘ {t.hz_off_hint}</p>}
-
-                        {hzMode === 'auto' && (
-                            <div className="mt-2 space-y-2">
-                                <div className="bg-white border rounded p-2 text-[11px] text-slate-700 space-y-0.5 num">
-                                    {hzState.status === 'loading' && <div className="text-slate-500">⏳ {t.hz_loading.replace('{n}', hzState.progress || 0)}</div>}
-                                    {hzState.status === 'error' && <div className="text-red-600">⚠️ {t.hz_fail}</div>}
-                                    {hzState.status === 'ready' && todayHorizon && (
-                                        <>
-                                            <div className="flex justify-between"><span className="text-slate-500">{t.hz_elev}</span><span className="font-mono font-bold">{Math.round(todayHorizon.elev)} m</span></div>
-                                            {[['set', t.hz_west, todayHorizon.azSet, todayHorizon.angSet], ['rise', t.hz_east, todayHorizon.azRise, todayHorizon.angRise]].map(([k, label, az, ang]) => (
-                                                <div key={k} className="flex justify-between gap-2">
-                                                    <span className="text-slate-500">{label}{az !== null ? ` (${az.toFixed(0)}°)` : ''}</span>
-                                                    <span className="font-mono font-bold text-end">
-                                                        {az === null ? '-' : ang >= 0
-                                                            ? <span className="text-amber-700">+{ang.toFixed(2)}° · {t.hz_blocked}</span>
-                                                            : <span className="text-emerald-700">{ang.toFixed(2)}° · dip {(-ang * 60).toFixed(1)}′</span>}
-                                                    </span>
-                                                </div>
-                                            ))}
-                                        </>
-                                    )}
-                                </div>
-                                <div className="flex gap-2 items-end">
-                                    <div className="flex-1">
-                                        <label className="text-[10px] text-slate-500 mb-1 block">{t.hz_extra}</label>
-                                        <input type="number" min="0" inputMode="decimal" value={exStr} onChange={e => commitEx(e.target.value)} className="w-full p-2 text-sm border rounded num" />
-                                    </div>
-                                    <button onClick={onReloadHorizon} className="text-[11px] bg-slate-200 px-3 py-2 rounded font-bold active:bg-slate-300">↻ {t.hz_reload}</button>
-                                </div>
-                                <p className="text-[10px] text-slate-500 leading-snug">ⓘ {t.hz_auto_hint}</p>
-                            </div>
-                        )}
-
-                        {hzMode === 'manual' && (
-                            <div className="mt-2">
-                                <label className="text-[10px] text-slate-500 mb-1 block">{t.height}</label>
-                                <input type="number" min="0" inputMode="decimal" value={hStr} onChange={e => commitH(e.target.value)} className="w-1/2 p-2 text-sm border rounded num" />
-                                <p className="text-[10px] text-slate-500 mt-1 leading-snug">ⓘ {t.height_hint}</p>
-                            </div>
-                        )}
+                    <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                        <span className="text-[11px] text-slate-600"><b>{t.hz_title}:</b> {hzMode === 'auto' ? t.hz_auto : hzMode === 'manual' ? `${t.hz_manual} (${location.height || 0} m)` : t.hz_off}</span>
+                        {onOpenHorizon && <button onClick={onOpenHorizon} className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-lg shrink-0">{t.hz_goto}</button>}
                     </div>
                 </div>
             );
@@ -6520,7 +6537,7 @@
                         </button>
                         {locOpen && (
                             <div className="max-h-[55vh] overflow-y-auto border-t border-slate-100">
-                                <LocationPanel location={location} setLocation={setLocation} onGPS={handleGPS} onSearch={searchPlaces} onSelectPlace={selectPlace} onFetchAddress={fetchAddress} addrLoading={addrLoading} t={t} hzMode={hzMode} setHzMode={setHzMode} hzState={hzState} onReloadHorizon={() => setHzReload(n => n + 1)} extraHeight={extraHeight} setExtraHeight={setExtraHeight} todayHorizon={prayer.horizon} tzInfo={tzInfo} onAutoTz={handleAutoTz} showToast={showToast} />
+                                <LocationPanel location={location} setLocation={setLocation} onGPS={handleGPS} onSearch={searchPlaces} onSelectPlace={selectPlace} onFetchAddress={fetchAddress} addrLoading={addrLoading} t={t} hzMode={hzMode} setHzMode={setHzMode} hzState={hzState} onReloadHorizon={() => setHzReload(n => n + 1)} extraHeight={extraHeight} setExtraHeight={setExtraHeight} todayHorizon={prayer.horizon} tzInfo={tzInfo} onAutoTz={handleAutoTz} showToast={showToast} onOpenHorizon={() => { setLocOpen(false); setActiveTab('PRAYER'); setTimeout(() => { const el = document.getElementById('hz-card'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 250); }} />
                             </div>
                         )}
                     </div>
@@ -6544,6 +6561,7 @@
                                     <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider">{t.ihtiyat}</span>
                                     <input type="number" min="0" max="10" value={ihtiyat} onChange={(e) => { const n = parseInt(e.target.value, 10); if (!isNaN(n) && n >= 0 && n <= 10) setIhtiyat(n); }} className="w-16 p-1 border border-emerald-200 rounded text-center text-sm num" />
                                 </div>
+                                <HorizonCard location={location} setLocation={setLocation} t={t} hzMode={hzMode} setHzMode={setHzMode} hzState={hzState} onReloadHorizon={() => setHzReload(n => n + 1)} extraHeight={extraHeight} setExtraHeight={setExtraHeight} todayHorizon={prayer.horizon} />
                                 {renderCrit()}
                                 <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                                     <div className="bg-slate-50/80 p-3 border-b border-slate-100 flex items-center gap-2 font-bold text-slate-700"><IconPrayer /> {t.tab_prayer}</div>
