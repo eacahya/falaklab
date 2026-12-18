@@ -55,6 +55,14 @@
         .font-arabic { font-family: 'Amiri', serif; }
         .leaflet-container { z-index: 0; font-family: sans-serif; background: #e5e7eb; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
+        /* Versi Windows: layar lebar */
+        .desk-main > * { max-width: 1180px; margin-inline: auto; }
+        .desk-cols { column-count: 2; column-gap: 20px; }
+        .desk-cols > * { break-inside: avoid; margin-top: 0 !important; margin-bottom: 12px; }
+        .desk-narrow > * { max-width: 860px; margin-inline: auto; }
+        @media (max-width: 1100px) { .desk-cols { column-count: 1; } }
+        html.desk .no-scrollbar::-webkit-scrollbar { display: block; width: 10px; }
+        html.desk .no-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .num { font-variant-numeric: tabular-nums; }
         /* Mode malam merah (rukyat): antarmuka gelap-merah; kamera, kanvas, dan gambar tidak dibalik warnanya */
@@ -1441,6 +1449,8 @@
         const F = window.Falak;
         const PRAYER_KEYS = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'];
         const APP_VERSION = '2.19';
+        // Versi Windows (Electron) memasang window.KAFFAH_PLATFORM = 'windows' sebelum halaman dimuat.
+        const IS_WIN = window.KAFFAH_PLATFORM === 'windows';
         const LANGS = [['id', 'ID'], ['en', 'EN'], ['ar', 'عربي'], ['ja', '日本語'], ['zh', '中文']];
 
         // --- TERJEMAHAN (kunci yang tidak ada akan jatuh ke bahasa Inggris) ---
@@ -1449,7 +1459,7 @@
                 app_title: "KAFFAH MR PRO", app_subtitle: "Instrumen Falak Presisi: Sholat, Kiblat, Rukyat, dan Hisab",
                 app_desc: "KAFFAH MR PRO adalah instrumen falak digital yang dikembangkan oleh Komunitas Astronomi dan Falak Fakultas Tarbiyah (KAFFAH) UIN Sunan Gunung Djati Bandung. Aplikasi ini memiliki empat menu:\n\n• SHALAT: jadwal sholat kriteria Kemenag, dengan koreksi ufuk manual atau otomatis dari data ketinggian medan, dan unduhan jadwal sebulan atau setahun, menurut kalender Masehi maupun Hijriah.\n• KIBLAT: arah kiblat dengan trigonometri bola, Rashdul Qibla harian, teodolit HP (bidik Matahari lalu putar ke kiblat), kompas yang dikoreksi bayangan Matahari, dan cek arah bangunan dari citra satelit.\n• RUKYAT: perkiraan letak hilal pada sketsa ufuk dan kamera HP, dengan posisi Matahari sebagai kontrol, atau kalibrasi dua posisi Matahari dengan HP di tripod.\n• HISAB: kalender urfi, data hilal awal bulan dengan empat kriteria (Neo-MABIMS, Wujudul Hilal, Imkanur Rukyat 2-3-8, KHGT), dan gerhana Matahari serta Bulan.\n\nPosisi Matahari untuk jadwal sholat memakai algoritma Jean Meeus yang diperhalus secara iteratif. Posisi Bulan memakai pustaka Astronomy Engine (Don Cross, lisensi MIT). Hasil diuji terhadap efemeris NASA JPL, jadwal Kemenag, penetapan awal bulan resmi, dan katalog gerhana NASA.\n\nDirancang untuk akademisi, praktisi falak, dan DKM masjid.",
                 menu_tutorial: "Panduan Penggunaan", menu_about: "Tentang Aplikasi", menu_lang: "Bahasa",
-                tab_prayer: "SHALAT", tab_compass: "RASHDU", tab_theo: "TEODOLIT", tab_ruler: "PENGGARIS", tab_calibration: "KALIBRASI", tab_building: "SATELIT", tab_hisab: "HISAB", tab_qibla: "KIBLAT", tab_rukyat: "RUKYAT",
+                tab_prayer: "SHALAT", tab_compass: "RASHDU", tab_theo: "TEODOLIT", tab_ruler: "PENGGARIS", desk_menu: "Menu: bahasa, tutorial, tentang", tab_calibration: "KALIBRASI", tab_building: "SATELIT", tab_hisab: "HISAB", tab_qibla: "KIBLAT", tab_rukyat: "RUKYAT",
                 search_placeholder: "Cari masjid, tempat, kota, atau alamat…", search_btn: "Cari", searching: "Mencari…", search_none: "Lokasi tidak ditemukan. Coba kata lain, tambahkan nama kota, atau ketik koordinat, mis. -6.9385, 107.7052.", search_fail: "Gagal mencari lokasi. Periksa koneksi internet.", search_ok: "Lokasi dipilih: {name}", search_hint: "Tips: ketik nama masjid + kota (mis. \"Masjid Pusdai Bandung\") atau koordinat \"lintang, bujur\".", tz_search: "Zona waktu diambil dari basis data zona waktu untuk lokasi ini.", coord_result: "Koordinat yang diketik", loc_title: "LOKASI & KOORDINAT", gps_btn: "Ambil GPS", addr_btn: "Cek Alamat", auto: "Auto",
                 lat: "Lintang", lon: "Bujur", tz: "Zona Waktu (UTC±)",
                 rk_btn: "Lokasi rukyat", rk_filter: "Saring nama lokasi atau provinsi…", rk_src: "sumber", rk_note: "Koordinat dari skripsi, jurnal ilmu falak, dan berita Kemenag. Periksa titiknya di peta sebelum dipakai; lokasi lain bisa dicari lewat kolom pencarian atau koordinat.", tz_auto_set: "Zona waktu otomatis disesuaikan ke UTC{tz} sesuai lokasi.", tz_device: "Zona waktu diambil dari pengaturan perangkat.", tz_estimate: "Zona waktu diperkirakan dari koordinat. Mohon periksa kembali.",
@@ -1513,7 +1523,7 @@
                 app_title: "KAFFAH MR PRO", app_subtitle: "Precision Falak Instrument: Prayer, Qibla, Moon Sighting and Hisab",
                 app_desc: "KAFFAH MR PRO is a digital astronomy (falak) instrument developed by the Astronomy and Falak Community (KAFFAH), Faculty of Tarbiyah, UIN Sunan Gunung Djati Bandung. It has four menus:\n\n• PRAYER: prayer times using Indonesia's Ministry of Religious Affairs criteria, with manual or automatic (terrain-based) horizon correction, and monthly or yearly downloads by the Gregorian or Hijri calendar.\n• QIBLA: Qibla direction by spherical trigonometry, daily Rashdul Qibla, a phone theodolite (sight the Sun, then turn to the Qibla), a compass corrected by the Sun's shadow, and a building-direction check on satellite imagery.\n• SIGHTING: the predicted position of the new crescent on a horizon sketch and on the phone camera, using the Sun as the reference, or a two-position Sun calibration with the phone on a tripod.\n• HISAB: the tabular (urfi) calendar, new-crescent data with four criteria (Neo-MABIMS, Wujudul Hilal, Imkanur Rukyat 2-3-8, KHGT), and solar and lunar eclipses.\n\nThe Sun's position for prayer times uses Jean Meeus' algorithms refined iteratively. Lunar positions use the Astronomy Engine library (Don Cross, MIT license). Results were checked against NASA JPL ephemerides, official prayer schedules, official new-month decisions, and NASA eclipse catalogues.\n\nDesigned for academics, falak practitioners and mosque administrators (DKM).",
                 menu_tutorial: "User Guide", menu_about: "About App", menu_lang: "Language",
-                tab_prayer: "PRAYER", tab_compass: "RASHDU", tab_theo: "THEODOLITE", tab_ruler: "RULER", tab_calibration: "CALIBRATE", tab_building: "SATELLITE", tab_hisab: "HISAB", tab_qibla: "QIBLA", tab_rukyat: "SIGHTING",
+                tab_prayer: "PRAYER", tab_compass: "RASHDU", tab_theo: "THEODOLITE", tab_ruler: "RULER", desk_menu: "Menu: language, tutorial, about", tab_calibration: "CALIBRATE", tab_building: "SATELLITE", tab_hisab: "HISAB", tab_qibla: "QIBLA", tab_rukyat: "SIGHTING",
                 search_placeholder: "Search a mosque, place, city, or address…", search_btn: "Search", searching: "Searching…", search_none: "No location found. Try other words, add the city name, or type coordinates, e.g. -6.9385, 107.7052.", search_fail: "Location search failed. Check your internet connection.", search_ok: "Location selected: {name}", search_hint: "Tip: type a mosque name + city (e.g. \"Pusdai Mosque Bandung\") or coordinates \"latitude, longitude\".", tz_search: "Time zone taken from the time-zone database for this location.", coord_result: "Typed coordinates", loc_title: "LOCATION & COORDINATES", gps_btn: "Get GPS", addr_btn: "Check Address", auto: "Auto",
                 lat: "Latitude", lon: "Longitude", tz: "Time Zone (UTC±)",
                 rk_btn: "Rukyat sites", rk_filter: "Filter by site or province…", rk_src: "source", rk_note: "Coordinates from Islamic-astronomy theses, journals and Ministry of Religious Affairs reports. Check the point on the map before use; other sites can be found with the search box or coordinates.", tz_auto_set: "Time zone set automatically to UTC{tz} for this location.", tz_device: "Time zone taken from the device settings.", tz_estimate: "Time zone estimated from coordinates. Please verify.",
@@ -1577,7 +1587,7 @@
                 app_subtitle: "أداة فلكية دقيقة: الصلاة والقبلة ورؤية الهلال والحساب",
                 app_desc: "KAFFAH MR PRO أداة فلكية رقمية طوّرها مجتمع علم الفلك (KAFFAH) بكلية التربية في جامعة سونان غونونغ جاتي الإسلامية الحكومية باندونغ. يضم التطبيق أربع قوائم:\n\n• الصلاة: مواقيت الصلاة وفق معايير وزارة الشؤون الدينية الإندونيسية، مع تصحيح الأفق يدويًا أو تلقائيًا من بيانات التضاريس، وتحميل جدول الشهر أو السنة.\n• القبلة: اتجاه القبلة بالمثلثات الكروية، ورصد القبلة اليومي، ومزواة الهاتف (تصويب الشمس ثم الدوران إلى القبلة)، وبوصلة مصححة بظل الشمس، وفحص اتجاه المبنى على صور الأقمار الصناعية.\n• الرؤية: الموقع المتوقع للهلال على مخطط الأفق وعلى كاميرا الهاتف، باستخدام الشمس مرجعًا.\n• الحساب: التقويم العرفي، وبيانات الهلال لبداية الشهر وفق أربعة معايير (نيو مابيمس، وجود الهلال، إمكان الرؤية 2-3-8، التقويم الهجري العالمي الموحد)، وكسوف الشمس وخسوف القمر.\n\nيُحسب موقع الشمس بخوارزميات جان ميوس، وموقع القمر بمكتبة Astronomy Engine (دون كروس، رخصة MIT). وقد قورنت النتائج بتقاويم NASA JPL والمواقيت الرسمية وقرارات بداية الشهر وفهارس الكسوف لدى NASA.\n\nمصمم للأكاديميين وممارسي علم الفلك وإداريي المساجد.",
                 menu_tutorial: "دليل المستخدم", menu_about: "حول التطبيق", menu_lang: "اللغة",
-                tab_prayer: "صلاة", tab_compass: "رصد", tab_theo: "مزواة", tab_ruler: "مسطرة", tab_calibration: "معايرة", tab_building: "قمر صناعي", tab_hisab: "حساب", tab_qibla: "القبلة", tab_rukyat: "رؤية",
+                tab_prayer: "صلاة", tab_compass: "رصد", tab_theo: "مزواة", tab_ruler: "مسطرة", desk_menu: "القائمة", tab_calibration: "معايرة", tab_building: "قمر صناعي", tab_hisab: "حساب", tab_qibla: "القبلة", tab_rukyat: "رؤية",
                 search_placeholder: "ابحث عن مسجد أو مكان أو مدينة أو عنوان…", search_btn: "بحث", searching: "جارٍ البحث…", search_none: "لم يُعثر على الموقع. جرّب كلمات أخرى أو أضف اسم المدينة أو اكتب الإحداثيات مثل -6.9385, 107.7052.", search_fail: "تعذّر البحث عن الموقع. تحقق من الاتصال بالإنترنت.", search_ok: "تم اختيار الموقع: {name}", search_hint: "نصيحة: اكتب اسم المسجد مع المدينة أو الإحداثيات \"خط العرض، خط الطول\".", tz_search: "المنطقة الزمنية مأخوذة من قاعدة بيانات المناطق الزمنية لهذا الموقع.", coord_result: "الإحداثيات المكتوبة", loc_title: "الموقع والإحداثيات", gps_btn: "تحديد GPS", addr_btn: "تحقق العنوان", auto: "تلقائي",
                 lat: "دائرة العرض", lon: "خط الطول", tz: "المنطقة الزمنية (UTC±)",
                 rk_btn: "مواقع رصد الهلال", rk_filter: "تصفية حسب الموقع أو المحافظة…", rk_src: "المصدر", rk_note: "الإحداثيات من رسائل ومجلات علم الفلك وتقارير وزارة الشؤون الدينية. تحقق من النقطة على الخريطة قبل الاستخدام.", tz_auto_set: "ضُبطت المنطقة الزمنية تلقائيًا على UTC{tz} حسب الموقع.", tz_device: "المنطقة الزمنية مأخوذة من إعدادات الجهاز.", tz_estimate: "المنطقة الزمنية تقديرية من الإحداثيات. يرجى التحقق.",
@@ -1640,7 +1650,7 @@
                 app_subtitle: "精密天文ツール：礼拝時刻・キブラ・新月観測・暦計算",
                 app_desc: "KAFFAH MR PROは、UINスナン・グヌン・ジャティ・バンドン教育学部の天文学・ファラクコミュニティ（KAFFAH）が開発したデジタル天文計測ツールです。4つのメニューがあります。\n\n• 礼拝：インドネシア宗教省の基準による礼拝時刻。地平線補正（手動、または地形データから自動）と月間・年間のダウンロードに対応。\n• キブラ：球面三角法によるキブラ方位、毎日のラシュドゥル・キブラ、スマホ経緯儀（太陽を視準してキブラへ回転）、太陽の影で補正するコンパス、衛星画像による建物方位の確認。\n• 新月観測：太陽を基準として、地平線スケッチとスマートフォンのカメラ上に新月（ヒラール）の予測位置を表示。\n• 暦計算：ウルフィ暦、4つの基準（Neo-MABIMS、ウジュドゥル・ヒラール、IR 2-3-8、KHGT）による月初めのデータ、日食と月食。\n\n礼拝時刻の太陽位置はJean Meeusのアルゴリズムを反復補正して計算し、月の位置はAstronomy Engine（Don Cross、MITライセンス）を使用しています。結果はNASA JPL暦、公式礼拝時刻表、公式の月初め決定、NASA日食カタログと照合済みです。\n\n研究者、ファラク実践者、モスク管理者（DKM）向けに設計されています。",
                 menu_tutorial: "使い方", menu_about: "アプリについて", menu_lang: "言語",
-                tab_prayer: "礼拝", tab_compass: "ラシュド", tab_theo: "経緯儀", tab_ruler: "定規", tab_calibration: "校正", tab_building: "衛星", tab_hisab: "暦計算", tab_qibla: "キブラ", tab_rukyat: "新月観測",
+                tab_prayer: "礼拝", tab_compass: "ラシュド", tab_theo: "経緯儀", tab_ruler: "定規", desk_menu: "メニュー", tab_calibration: "校正", tab_building: "衛星", tab_hisab: "暦計算", tab_qibla: "キブラ", tab_rukyat: "新月観測",
                 search_placeholder: "モスク、場所、都市、住所を検索…", search_btn: "検索", searching: "検索中…", search_none: "場所が見つかりません。別の語や都市名を追加するか、座標（例: -6.9385, 107.7052）を入力してください。", search_fail: "場所を検索できませんでした。インターネット接続を確認してください。", search_ok: "選択した場所: {name}", search_hint: "ヒント: モスク名＋都市名、または「緯度, 経度」を入力します。", tz_search: "この場所のタイムゾーンをタイムゾーンデータベースから取得しました。", coord_result: "入力した座標", loc_title: "位置と座標", gps_btn: "GPS取得", addr_btn: "住所確認", auto: "自動",
                 lat: "緯度", lon: "経度", tz: "タイムゾーン (UTC±)",
                 rk_btn: "ルクヤト観測地", rk_filter: "観測地名や州で絞り込み…", rk_src: "出典", rk_note: "座標はイスラム天文学の論文・学術誌・宗教省の報告によるものです。使用前に地図で地点を確認してください。", tz_auto_set: "場所に合わせてタイムゾーンを UTC{tz} に自動設定しました。", tz_device: "タイムゾーンは端末の設定から取得しました。", tz_estimate: "タイムゾーンは座標からの推定です。確認してください。",
@@ -1703,7 +1713,7 @@
                 app_subtitle: "精密天文工具：礼拜时刻、朝向、观月与历算",
                 app_desc: "KAFFAH MR PRO 是由万隆 UIN Sunan Gunung Djati 教育学院天文与法拉克社区（KAFFAH）开发的数字天文仪器，共有四个菜单：\n\n• 礼拜：采用印尼宗教部标准的礼拜时刻，支持手动或基于地形数据的自动地平线修正，可下载月表或年表。\n• 朝向：用球面三角计算吉布拉方向，提供每日拉什杜·吉布拉、手机经纬仪（瞄准太阳后转向朝向）、以太阳影子校正的指南针，以及基于卫星影像的建筑朝向检查。\n• 观月：以太阳为参照，在地平线示意图和手机相机画面上显示新月（希拉勒）的预测位置。\n• 历算：乌尔菲历、四种标准（Neo-MABIMS、Wujudul Hilal、IR 2-3-8、KHGT）的月初数据，以及日食和月食。\n\n礼拜时刻的太阳位置采用 Jean Meeus 算法并迭代修正，月球位置采用 Astronomy Engine 库（Don Cross，MIT 许可）。结果已与 NASA JPL 星历、官方礼拜时刻表、官方月初决定和 NASA 食相目录比对。\n\n专为学者、法拉克实践者和清真寺管理人员（DKM）设计。",
                 menu_tutorial: "使用指南", menu_about: "关于应用", menu_lang: "语言",
-                tab_prayer: "礼拜", tab_compass: "拉什杜", tab_theo: "经纬仪", tab_ruler: "直尺", tab_calibration: "校准", tab_building: "卫星", tab_hisab: "历算", tab_qibla: "朝向", tab_rukyat: "观月",
+                tab_prayer: "礼拜", tab_compass: "拉什杜", tab_theo: "经纬仪", tab_ruler: "直尺", desk_menu: "菜单", tab_calibration: "校准", tab_building: "卫星", tab_hisab: "历算", tab_qibla: "朝向", tab_rukyat: "观月",
                 search_placeholder: "搜索清真寺、地点、城市或地址…", search_btn: "搜索", searching: "正在搜索…", search_none: "未找到位置。请换个词、加上城市名，或输入坐标，例如 -6.9385, 107.7052。", search_fail: "搜索位置失败，请检查网络连接。", search_ok: "已选择位置：{name}", search_hint: "提示：输入清真寺名称加城市，或输入“纬度, 经度”。", tz_search: "时区取自该位置的时区数据库。", coord_result: "输入的坐标", loc_title: "位置与坐标", gps_btn: "获取GPS", addr_btn: "查询地址", auto: "自动",
                 lat: "纬度", lon: "经度", tz: "时区 (UTC±)",
                 rk_btn: "观月地点", rk_filter: "按地点或省份筛选…", rk_src: "来源", rk_note: "坐标来自伊斯兰天文学论文、期刊及宗教部报告。使用前请在地图上核对地点。", tz_auto_set: "已根据位置自动将时区设为 UTC{tz}。", tz_device: "时区取自设备设置。", tz_estimate: "时区由坐标估算，请核对。",
@@ -3135,7 +3145,7 @@
                     </div>
                     <div className="bg-orange-50 border-l-4 border-orange-400 p-3 text-xs text-orange-800 space-y-0.5"><p className="font-bold">{t.build_instr}</p><p>{t.build_step1}</p><p>{t.build_step2}</p><p>{t.build_step3}</p>{showBld && <p>{t.build_step4}</p>}</div>
                     <div className="relative">
-                        <div ref={mapEl} className="w-full h-80 rounded-lg shadow-inner border border-slate-300 z-0" />
+                        <div ref={mapEl} className={`w-full ${IS_WIN ? 'h-[62vh]' : 'h-80'} rounded-lg shadow-inner border border-slate-300 z-0`} />
                         {(layer === 'google' || layer === 'groad') && <img src={layer === 'google' ? "google_logo_dark_outline.svg" : "google_logo_light_outline.svg"} alt="Google Maps" aria-label="Google Maps" className="absolute bottom-6 left-[10px] z-[400] h-[18px] w-auto pointer-events-none" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
                         <button onClick={locate} className="absolute top-2 right-2 z-[400] bg-white px-2 py-1.5 rounded shadow border border-slate-300 text-xs font-bold">📍 {t.btn_map_gps}</button>
                         {imgDate && <div className="absolute top-2 left-12 z-[400] bg-black/60 text-white text-[10px] px-2 py-1 rounded num">📷 {t.img_date} {imgDate.date}</div>}
@@ -3170,7 +3180,7 @@
                             </p>
                             {geom.dist < 5 && <p className="mt-2 text-xs text-amber-700">⚠️ {t.res_short}</p>}
                             <p className="mt-2 text-[11px] text-slate-500">ⓘ {t.res_note}{bldRef.current.selected ? ' ' + t.bld_note : ''}</p>
-                            <button onClick={() => onOpenProtractor(analysis.rotation, wallType)} className="mt-3 w-full bg-blue-600 active:bg-blue-700 text-white font-bold py-2 px-4 rounded shadow-sm">{t.btn_protractor}</button>
+                            {!IS_WIN && <button onClick={() => onOpenProtractor(analysis.rotation, wallType)} className="mt-3 w-full bg-blue-600 active:bg-blue-700 text-white font-bold py-2 px-4 rounded shadow-sm">{t.btn_protractor}</button>}
                         </div>
                     )}
                 </div>
@@ -5079,11 +5089,11 @@
                         <input type="date" value={dateStr} onChange={e => e.target.value && setDateStr(e.target.value)} className="flex-1 min-w-0 p-2 border border-slate-200 rounded-lg bg-slate-50 text-sm font-bold text-slate-700" />
                         {dateStr !== todayStr && <button onClick={() => setDateStr(todayStr)} className="text-[11px] font-bold px-2 py-2 rounded-lg bg-slate-200">{r.today}</button>}
                     </div>
-                    <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+                    {!IS_WIN && <div className="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
                         {[['sketch', r.mode_sketch], ['cam', r.mode_cam]].map(([k, label]) => (
                             <button key={k} onClick={() => setMode(k)} className={`py-2 text-xs font-bold rounded-lg ${mode === k ? 'bg-white text-emerald-700 shadow' : 'text-slate-500'}`}>{label}</button>
                         ))}
-                    </div>
+                    </div>}
 
                     {!full && skyBox}
                     {full && ReactDOM.createPortal(
@@ -6501,12 +6511,33 @@
             // Menu utama; KIBLAT berisi sub-menu Rashdu, Kalibrasi, dan Satelit
             const QIBLA_TABS = ['COMPASS', 'THEO', 'CALIBRATION', 'BUILDING', 'RULER'];
             const navItems = [['PRAYER', <IconPrayer />, t.tab_prayer], ['QIBLA', <IconKaaba />, t.tab_qibla], ['RUKYAT', <IconTelescope />, t.tab_rukyat], ['HISAB', <IconMoon />, t.tab_hisab]];
+            useEffect(() => { if (IS_WIN) { document.documentElement.classList.add('desk'); if (activeTab === 'THEO' || activeTab === 'CALIBRATION') setActiveTab('COMPASS'); } }, [activeTab]);
             const navActive = (key) => key === 'QIBLA' ? QIBLA_TABS.includes(activeTab) : activeTab === key;
             const goNav = (key) => setActiveTab(key === 'QIBLA' ? (QIBLA_TABS.includes(activeTab) ? activeTab : lastQiblaRef.current) : key);
             if (QIBLA_TABS.includes(activeTab)) lastQiblaRef.current = activeTab;
 
             return (
-                <div className="w-full md:max-w-md h-full bg-white md:shadow-2xl overflow-hidden flex flex-col relative">
+                <div className={IS_WIN ? 'w-full h-full flex bg-slate-100 overflow-hidden' : 'w-full md:max-w-md h-full bg-white md:shadow-2xl overflow-hidden flex flex-col relative'}>
+                    {IS_WIN && (
+                        <aside className="w-60 shrink-0 h-full bg-gradient-to-b from-emerald-900 via-teal-900 to-emerald-950 text-white flex flex-col shadow-xl z-30">
+                            <div className="px-5 pt-6 pb-4 border-b border-white/10">
+                                <h1 className="text-2xl font-black tracking-tight font-arabic leading-tight">{t.app_title}</h1>
+                                <p className="text-emerald-100/80 text-[10px] mt-1 uppercase tracking-wide leading-snug">{t.app_subtitle}</p>
+                            </div>
+                            <nav className="flex-1 p-3 space-y-1.5 overflow-y-auto">
+                                {navItems.map(([key, icon, label]) => (
+                                    <button key={key} onClick={() => goNav(key)} className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-colors ${navActive(key) ? 'bg-white text-emerald-800 shadow-lg' : 'text-emerald-50 hover:bg-white/10'}`}>
+                                        <span className="w-6 h-6 flex items-center justify-center">{icon}</span><span className="uppercase tracking-wide">{label}</span>
+                                    </button>
+                                ))}
+                            </nav>
+                            <div className="p-3 border-t border-white/10 space-y-2">
+                                <button onClick={() => setMenuOpen(true)} className="w-full text-start px-3.5 py-2.5 rounded-xl text-xs font-bold text-emerald-50 hover:bg-white/10">☰ {t.desk_menu}</button>
+                                <p className="px-3.5 text-[10px] text-emerald-200/70">v{APP_VERSION} · Windows</p>
+                            </div>
+                        </aside>
+                    )}
+                    <div className={IS_WIN ? 'flex-1 min-w-0 h-full bg-white flex flex-col relative overflow-hidden' : 'contents'}>
                     <Sidebar isOpen={menuOpen} onClose={() => setMenuOpen(false)} setLang={setLang} onTutorial={() => setModal('tutorial')} onAbout={() => setModal('about')} t={t} lang={lang} />
                     {modal === 'tutorial' && <TutorialModal onClose={() => setModal(null)} t={t} />}
                     {modal === 'about' && <AboutModal onClose={() => setModal(null)} t={t} />}
@@ -6517,11 +6548,11 @@
                     <Toast toast={toast} />
 
                     {/* HEADER */}
-                    <header className="shrink-0 bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-900 text-white px-6 pb-4 text-center relative shadow-xl rounded-b-[1.5rem] border-b-4 border-yellow-500/30 z-20 pt-safe">
+                    {!IS_WIN && <header className="shrink-0 bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-900 text-white px-6 pb-4 text-center relative shadow-xl rounded-b-[1.5rem] border-b-4 border-yellow-500/30 z-20 pt-safe">
                         <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); setMenuOpen(true); }} className="absolute top-3 start-3 text-white p-2 rounded-full active:bg-white/10 z-50" style={{ marginTop: 'env(safe-area-inset-top, 0px)' }} aria-label="Menu"><IconMenu /></button>
                         <h1 className="text-2xl font-black tracking-tight drop-shadow-md font-arabic pt-4">{t.app_title}</h1>
                         <p className="text-emerald-100 text-[10px] mt-1 font-light tracking-wide px-4 leading-relaxed opacity-90 uppercase border-t border-emerald-700/50 pt-1 inline-block">{t.app_subtitle}</p>
-                    </header>
+                    </header>}
 
                     {/* LOKASI */}
                     <div className="shrink-0 bg-slate-50 border-b border-slate-200 shadow-sm z-10">
@@ -6543,10 +6574,10 @@
                     </div>
 
                     {/* ISI */}
-                    <main className="flex-1 min-h-0 px-4 py-4 overflow-y-auto bg-slate-50/30 no-scrollbar">
+                    <main className={IS_WIN ? `flex-1 min-h-0 px-8 py-6 overflow-y-auto bg-slate-50/60 no-scrollbar desk-main${activeTab === 'RUKYAT' || activeTab === 'HISAB' ? ' desk-narrow' : ''}` : 'flex-1 min-h-0 px-4 py-4 overflow-y-auto bg-slate-50/30 no-scrollbar'}>
                         {QIBLA_TABS.includes(activeTab) && (
-                            <div className="grid grid-cols-5 gap-1 bg-slate-100 p-1 rounded-xl mb-3">
-                                {[['COMPASS', t.tab_compass], ['THEO', t.tab_theo], ['CALIBRATION', t.tab_calibration], ['BUILDING', t.tab_building], ['RULER', t.tab_ruler]].map(([k, label]) => (
+                            <div className={`grid ${IS_WIN ? 'grid-cols-3' : 'grid-cols-5'} gap-1 bg-slate-100 p-1 rounded-xl mb-3`}>
+                                {[['COMPASS', t.tab_compass], ['THEO', t.tab_theo], ['CALIBRATION', t.tab_calibration], ['BUILDING', t.tab_building], ['RULER', t.tab_ruler]].filter(([k]) => !(IS_WIN && (k === 'THEO' || k === 'CALIBRATION'))).map(([k, label]) => (
                                     <button key={k} onClick={() => setActiveTab(k)} className={`py-2 px-0.5 text-[10px] leading-tight font-bold rounded-lg ${activeTab === k ? 'bg-white text-emerald-700 shadow' : 'text-slate-500'}`}>{label}</button>
                                 ))}
                             </div>
@@ -6555,7 +6586,7 @@
                             ? <RukyatPanel location={location} lang={lang} nowMs={ms} showToast={showToast} night={nightRed} setNight={setNightRed} />
                             : <div className="text-sm text-red-600 p-4">Pustaka Astronomy Engine belum termuat.</div>)}
                         {activeTab === 'PRAYER' && (
-                            <div className="space-y-3 animate-fade-in">
+                            <div className={`space-y-3 animate-fade-in${IS_WIN ? ' desk-cols' : ''}`}>
                                 {renderTimeControls()}
                                 <div className="bg-emerald-50 p-3 rounded-lg border border-emerald-100 flex justify-between items-center shadow-sm">
                                     <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider">{t.ihtiyat}</span>
@@ -6609,7 +6640,7 @@
                         )}
 
                         {activeTab === 'COMPASS' && (
-                            <div className="space-y-3 animate-fade-in">
+                            <div className={`space-y-3 animate-fade-in${IS_WIN ? ' desk-cols' : ''}`}>
                                 {renderTimeControls()}
                                 <ClockCheck lang={lang} />
                                 {renderQiblaSteps()}
@@ -6633,7 +6664,7 @@
                         )}
 
                         {activeTab === 'THEO' && <div className="space-y-3"><TheodolitePanel location={location} lang={lang} showToast={showToast} qibla={sunData.qibla} /><QiblaReport location={location} lang={lang} showToast={showToast} bld={bldA} defMethod="theo" hijriLabel={hijriLabel} /></div>}
-                        {activeTab === 'RULER' && <div className="space-y-3"><RulerPanel location={location} lang={lang} qibla={sunData.qibla} /><QiblaReport location={location} lang={lang} showToast={showToast} bld={bldA} defMethod="maraqi" hijriLabel={hijriLabel} /></div>}
+                        {activeTab === 'RULER' && <div className={`space-y-3${IS_WIN ? ' desk-cols' : ''}`}><RulerPanel location={location} lang={lang} qibla={sunData.qibla} /><QiblaReport location={location} lang={lang} showToast={showToast} bld={bldA} defMethod="maraqi" hijriLabel={hijriLabel} /></div>}
                         {activeTab === 'CALIBRATION' && (
                             <div className="flex flex-col items-center animate-fade-in">
                                 <button onClick={() => setModal('calib')} className="text-[11px] bg-slate-200 px-3 py-1 rounded-full mb-2 active:bg-slate-300">{t.calib_open}</button>
@@ -6681,7 +6712,7 @@
                     </main>
 
                     {/* NAVIGASI BAWAH */}
-                    <nav className="shrink-0 z-40 pb-safe bg-white/95 border-t border-slate-200 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
+                    {!IS_WIN && <nav className="shrink-0 z-40 pb-safe bg-white/95 border-t border-slate-200 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
                         <div className="flex justify-around items-center">
                             {navItems.map(([key, icon, label]) => (
                                 <button key={key} onClick={() => goNav(key)} className={`flex-1 py-2.5 flex flex-col items-center gap-1 active:scale-95 ${navActive(key) ? 'text-emerald-700' : 'text-slate-400'}`}>
@@ -6689,7 +6720,8 @@
                                 </button>
                             ))}
                         </div>
-                    </nav>
+                    </nav>}
+                    </div>
                 </div>
             );
         };
