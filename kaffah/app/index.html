@@ -1492,7 +1492,7 @@
         const { useState, useEffect, useRef, useMemo, useCallback } = React;
         const F = window.Falak;
         const PRAYER_KEYS = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'];
-        const APP_VERSION = '2.21';
+        const APP_VERSION = '2.22';
         // Versi Windows (Electron) memasang window.KAFFAH_PLATFORM = 'windows' sebelum halaman dimuat.
         const IS_WIN = window.KAFFAH_PLATFORM === 'windows';
         const LANGS = [['id', 'ID'], ['en', 'EN'], ['ar', 'عربي'], ['ja', '日本語'], ['zh', '中文']];
@@ -1898,27 +1898,27 @@
 
         // --- LANGKAH HITUNG & KRITERIA RISET ---
         const STXT = {
-            id: { pr_title: '📄 Jadwal PDF & 🖥 jam masjid', pr_name: 'Nama masjid / instansi', pr_addr: 'Alamat (opsional)', pr_imsak: '⬇ Imsakiyah Ramadan (PDF)', pr_month: '⬇ Jadwal bulan ini (PDF)', pr_year: 'Ramadan tahun', pr_crit: 'Awal Ramadan menurut', pr_busy: 'Menyiapkan jadwal…', pr_head_im: 'JADWAL IMSAKIYAH RAMADAN', pr_head_m: 'JADWAL WAKTU SHOLAT', pr_day: 'Hari', pr_date: 'Tanggal', pr_foot: 'Dihitung dengan KAFFAH MR PRO. Kriteria: Subuh {s}°, Isya {i}°, Dhuha 4,5°, Ashar {a}; ihtiyat {ih} menit; Imsak 10 menit sebelum Subuh.', pr_note_crit: 'Awal Ramadan menurut {c}; keputusan resmi mengikuti sidang isbat.',
+            id: { pk_kind: 'Jenis jadwal', pk_gmonth: 'Bulan Masehi', pk_gyear: 'Setahun Masehi (per bulan)', pk_hmonth: 'Bulan Hijriah', pk_hyear: 'Setahun Hijriah (per bulan)', pk_imsak: 'Imsakiyah Ramadan', pk_m: 'Bulan', pk_y: 'Tahun', pk_hy: 'Tahun Hijriah', pk_crit: 'Awal bulan menurut', pk_dl: '⬇ Unduh PDF', pk_csv: 'Unduh sebagai tabel CSV', pk_note: 'Nama dan alamat masjid dicetak sebagai kop. Jadwal setahun disusun per bulan, satu bulan satu halaman.', pk_masjid: 'Kop jadwal (opsional)', pr_title: '📄 Unduh jadwal sholat & 🖥 jam masjid', pr_name: 'Nama masjid / instansi', pr_addr: 'Alamat (opsional)', pr_imsak: '⬇ Imsakiyah Ramadan (PDF)', pr_month: '⬇ Jadwal bulan ini (PDF)', pr_year: 'Ramadan tahun', pr_crit: 'Awal Ramadan menurut', pr_busy: 'Menyiapkan jadwal…', pr_head_im: 'JADWAL IMSAKIYAH RAMADAN', pr_head_m: 'JADWAL WAKTU SHOLAT', pr_day: 'Hari', pr_date: 'Tanggal', pr_foot: 'Dihitung dengan KAFFAH MR PRO. Kriteria: Subuh {s}°, Isya {i}°, Dhuha 4,5°, Ashar {a}; ihtiyat {ih} menit; Imsak 10 menit sebelum Subuh.', pr_note_crit: 'Awal Ramadan menurut {c}; keputusan resmi mengikuti sidang isbat.',
                   mc_btn: '🖥 Buka mode jam masjid (layar penuh)', mc_iq: 'Iqamah (menit)', mc_iqamah: 'IQAMAH', mc_sholat: 'SHOLAT BERJAMAAH', mc_sholat2: 'Luruskan dan rapatkan shaf · Matikan HP', mc_next: 'Menuju', mc_khutbah: 'KHUTBAH JUMAT', mc_close: 'Keluar', mc_note: 'Cocok untuk TV/monitor di masjid lewat HP atau laptop. Layar dibuat tetap menyala.', mc_dur: 'Lama sholat (menit)', 
                   hl_title: 'Lintang tinggi (Subuh & Isya)', hl_auto: 'Otomatis (di atas 48°, sudut/60 malam)', hl_angle: 'Sudut/60 malam (selalu)', hl_seventh: 'Sepertujuh malam', hl_middle: 'Pertengahan malam', hl_off: 'Mati', hl_note: 'Sebagian waktu disesuaikan dengan aturan lintang tinggi', hl_near: 'Matahari tidak terbit/terbenam: waktu diambil dari lintang 48,5° (aqrab al-bilād)', crit_title: '⚙ Kriteria sudut (untuk riset/perbandingan)', subuh: 'Sudut Subuh', isya: 'Sudut Isya', ashar: 'Ashar', syafii: "Syafi'i (bayangan = 1× + bayangan zawal)", hanafi: 'Hanafi (2×)', kemenag: 'Kemenag RI', research: 'Kriteria riset aktif (bukan standar Kemenag)', reset: 'Kembalikan ke Kemenag',
                   q_title: '📐 Langkah hitung arah kiblat', q_data: 'Data', q_loc: 'Lokasi', q_kaaba: "Ka'bah", q_dl: 'Selisih bujur Δλ = λK − λ', q_formula: 'Rumus: tan B = sin Δλ / (cos φ · tan φK − sin φ · cos Δλ)', q_num: 'Pembilang sin Δλ', q_den: 'Penyebut', q_B: 'Sudut B (dari arah utara/selatan)', q_az: 'Azimut kiblat (dari utara sejati, searah jarum jam)', q_dist: "Jarak ke Ka'bah (lingkaran besar)", q_ub: 'Notasi U–B',
                   p_title: '📐 Langkah hitung waktu sholat', p_intro: 'Untuk tiap waktu: deklinasi δ dan perata waktu e diambil pada saat kejadian (iterasi), lalu', p_f1: 'Transit (zawal) = 12 − e + (λ_zona − λ)/15', p_f2: 'cos t = (sin h − sin φ · sin δ) / (cos φ · cos δ)', p_f3: 'Waktu = transit ∓ t/15 + ihtiyat, lalu dibulatkan', p_h: 'h', p_t: 't', p_raw: 'sebelum pembulatan', p_res: 'hasil', p_cmp: 'Perbandingan sudut Subuh', p_ashar_h: 'cot h = k + tan|φ − δ|', p_horizon: 'Terbit/Maghrib: h = −(refraksi 34′ + semidiameter 16′ + kerendahan ufuk)' },
-            en: { pr_title: '📄 PDF schedules & 🖥 mosque clock', pr_name: 'Mosque / institution name', pr_addr: 'Address (optional)', pr_imsak: '⬇ Ramadan Imsakiyah (PDF)', pr_month: '⬇ This month (PDF)', pr_year: 'Ramadan year', pr_crit: 'Ramadan start by', pr_busy: 'Preparing schedule…', pr_head_im: 'RAMADAN IMSAKIYAH SCHEDULE', pr_head_m: 'PRAYER TIME SCHEDULE', pr_day: 'Day', pr_date: 'Date', pr_foot: 'Computed with KAFFAH MR PRO. Criteria: Fajr {s}°, Isha {i}°, Dhuha 4.5°, Asr {a}; ihtiyat {ih} min; Imsak 10 min before Fajr.', pr_note_crit: 'Ramadan start by {c}; the official decision follows the government announcement.',
+            en: { pk_kind: 'Schedule type', pk_gmonth: 'Gregorian month', pk_gyear: 'Gregorian year (by month)', pk_hmonth: 'Hijri month', pk_hyear: 'Hijri year (by month)', pk_imsak: 'Ramadan imsakiyah', pk_m: 'Month', pk_y: 'Year', pk_hy: 'Hijri year', pk_crit: 'Month start by', pk_dl: '⬇ Download PDF', pk_csv: 'Download as CSV table', pk_note: 'The mosque name and address are printed as the letterhead. A yearly schedule has one month per page.', pk_masjid: 'Letterhead (optional)', pr_title: '📄 Download schedules & 🖥 mosque clock', pr_name: 'Mosque / institution name', pr_addr: 'Address (optional)', pr_imsak: '⬇ Ramadan Imsakiyah (PDF)', pr_month: '⬇ This month (PDF)', pr_year: 'Ramadan year', pr_crit: 'Ramadan start by', pr_busy: 'Preparing schedule…', pr_head_im: 'RAMADAN IMSAKIYAH SCHEDULE', pr_head_m: 'PRAYER TIME SCHEDULE', pr_day: 'Day', pr_date: 'Date', pr_foot: 'Computed with KAFFAH MR PRO. Criteria: Fajr {s}°, Isha {i}°, Dhuha 4.5°, Asr {a}; ihtiyat {ih} min; Imsak 10 min before Fajr.', pr_note_crit: 'Ramadan start by {c}; the official decision follows the government announcement.',
                   mc_btn: '🖥 Open mosque clock mode (full screen)', mc_iq: 'Iqamah (min)', mc_iqamah: 'IQAMAH', mc_sholat: 'CONGREGATIONAL PRAYER', mc_sholat2: 'Straighten the rows · Silence your phone', mc_next: 'Next', mc_khutbah: 'FRIDAY SERMON', mc_close: 'Exit', mc_note: 'For a TV/monitor in the mosque via a phone or laptop. The screen stays on.', mc_dur: 'Prayer duration (min)', 
                   hl_title: 'High latitude (Fajr & Isha)', hl_auto: 'Automatic (above 48°, angle/60 of night)', hl_angle: 'Angle/60 of night (always)', hl_seventh: 'One-seventh of night', hl_middle: 'Middle of night', hl_off: 'Off', hl_note: 'Some times adjusted by the high-latitude rule', hl_near: 'The Sun does not rise/set: times taken from latitude 48.5° (nearest location)', crit_title: '⚙ Angle criteria (research/comparison)', subuh: 'Fajr angle', isya: 'Isha angle', ashar: 'Asr', syafii: "Shafi'i (shadow = 1× + noon shadow)", hanafi: 'Hanafi (2×)', kemenag: 'Indonesia (Kemenag)', research: 'Research criteria active (not the Kemenag standard)', reset: 'Reset to Kemenag',
                   q_title: '📐 Qibla calculation steps', q_data: 'Data', q_loc: 'Location', q_kaaba: 'Kaaba', q_dl: 'Longitude difference Δλ = λK − λ', q_formula: 'Formula: tan B = sin Δλ / (cos φ · tan φK − sin φ · cos Δλ)', q_num: 'Numerator sin Δλ', q_den: 'Denominator', q_B: 'Angle B (from north/south)', q_az: 'Qibla azimuth (from true north, clockwise)', q_dist: 'Distance to the Kaaba (great circle)', q_ub: 'N–W notation',
                   p_title: '📐 Prayer time calculation steps', p_intro: 'For each time: the declination δ and equation of time e are taken at the moment of the event (iterated), then', p_f1: 'Transit (noon) = 12 − e + (λ_zone − λ)/15', p_f2: 'cos t = (sin h − sin φ · sin δ) / (cos φ · cos δ)', p_f3: 'Time = transit ∓ t/15 + ihtiyat, then rounded', p_h: 'h', p_t: 't', p_raw: 'before rounding', p_res: 'result', p_cmp: 'Fajr angle comparison', p_ashar_h: 'cot h = k + tan|φ − δ|', p_horizon: 'Sunrise/Maghrib: h = −(refraction 34′ + semidiameter 16′ + horizon dip)' },
-            ar: { pr_title: '🖨 طباعة الجدول و🖥 ساعة المسجد', pr_name: 'اسم المسجد / المؤسسة', pr_addr: 'العنوان (اختياري)', pr_imsak: '⬇ إمساكية رمضان (PDF)', pr_month: '⬇ جدول هذا الشهر (PDF)', pr_year: 'رمضان لسنة', pr_crit: 'بداية رمضان حسب', pr_busy: 'جارٍ إعداد الجدول…', pr_head_im: 'إمساكية شهر رمضان', pr_head_m: 'جدول مواقيت الصلاة', pr_day: 'اليوم', pr_date: 'التاريخ', pr_foot: 'حُسب بواسطة KAFFAH MR PRO. المعايير: الفجر {s}°، العشاء {i}°، الضحى 4.5°، العصر {a}؛ الاحتياط {ih} دقيقة؛ الإمساك قبل الفجر بعشر دقائق.', pr_note_crit: 'بداية رمضان حسب {c}؛ القرار الرسمي يتبع إعلان الجهات المختصة.',
+            ar: { pk_kind: 'نوع الجدول', pk_gmonth: 'شهر ميلادي', pk_gyear: 'سنة ميلادية (حسب الشهر)', pk_hmonth: 'شهر هجري', pk_hyear: 'سنة هجرية (حسب الشهر)', pk_imsak: 'إمساكية رمضان', pk_m: 'الشهر', pk_y: 'السنة', pk_hy: 'السنة الهجرية', pk_crit: 'بداية الشهر حسب', pk_dl: '⬇ تنزيل PDF', pk_csv: 'تنزيل جدول CSV', pk_note: 'يُطبع اسم المسجد وعنوانه في الترويسة. الجدول السنوي: كل شهر في صفحة.', pk_masjid: 'الترويسة (اختياري)', pr_title: '🖨 طباعة الجدول و🖥 ساعة المسجد', pr_name: 'اسم المسجد / المؤسسة', pr_addr: 'العنوان (اختياري)', pr_imsak: '⬇ إمساكية رمضان (PDF)', pr_month: '⬇ جدول هذا الشهر (PDF)', pr_year: 'رمضان لسنة', pr_crit: 'بداية رمضان حسب', pr_busy: 'جارٍ إعداد الجدول…', pr_head_im: 'إمساكية شهر رمضان', pr_head_m: 'جدول مواقيت الصلاة', pr_day: 'اليوم', pr_date: 'التاريخ', pr_foot: 'حُسب بواسطة KAFFAH MR PRO. المعايير: الفجر {s}°، العشاء {i}°، الضحى 4.5°، العصر {a}؛ الاحتياط {ih} دقيقة؛ الإمساك قبل الفجر بعشر دقائق.', pr_note_crit: 'بداية رمضان حسب {c}؛ القرار الرسمي يتبع إعلان الجهات المختصة.',
                   mc_btn: '🖥 فتح وضع ساعة المسجد (ملء الشاشة)', mc_iq: 'الإقامة (دقيقة)', mc_iqamah: 'الإقامة', mc_sholat: 'صلاة الجماعة', mc_sholat2: 'سوّوا الصفوف · أغلقوا الهواتف', mc_next: 'التالي', mc_khutbah: 'خطبة الجمعة', mc_close: 'خروج', mc_note: 'مناسب لشاشة في المسجد عبر هاتف أو حاسوب. تبقى الشاشة مضاءة.', mc_dur: 'مدة الصلاة (دقيقة)', 
                   hl_title: 'العروض العليا (الفجر والعشاء)', hl_auto: 'تلقائي (فوق 48°، الزاوية/60 من الليل)', hl_angle: 'الزاوية/60 من الليل (دائمًا)', hl_seventh: 'سُبع الليل', hl_middle: 'منتصف الليل', hl_off: 'إيقاف', hl_note: 'بعض الأوقات معدّلة بقاعدة العروض العليا', hl_near: 'الشمس لا تشرق/تغرب: الأوقات من خط عرض 48.5° (أقرب البلاد)', crit_title: '⚙ معايير الزوايا (للبحث/المقارنة)', subuh: 'زاوية الفجر', isya: 'زاوية العشاء', ashar: 'العصر', syafii: 'الشافعي (الظل = 1× + ظل الزوال)', hanafi: 'الحنفي (2×)', kemenag: 'وزارة الشؤون الدينية', research: 'معايير بحثية مفعّلة (ليست معيار الوزارة)', reset: 'العودة إلى معيار الوزارة',
                   q_title: '📐 خطوات حساب اتجاه القبلة', q_data: 'البيانات', q_loc: 'الموقع', q_kaaba: 'الكعبة', q_dl: 'فرق خط الطول Δλ = λK − λ', q_formula: 'الصيغة: tan B = sin Δλ / (cos φ · tan φK − sin φ · cos Δλ)', q_num: 'البسط sin Δλ', q_den: 'المقام', q_B: 'الزاوية B (من الشمال/الجنوب)', q_az: 'سمت القبلة (من الشمال الحقيقي مع عقارب الساعة)', q_dist: 'المسافة إلى الكعبة (دائرة عظمى)', q_ub: 'ترميز ش–غ',
                   p_title: '📐 خطوات حساب أوقات الصلاة', p_intro: 'لكل وقت: يؤخذ الميل δ ومعادلة الزمن e عند لحظة الحدث (بالتكرار)، ثم', p_f1: 'الزوال = 12 − e + (λ_المنطقة − λ)/15', p_f2: 'cos t = (sin h − sin φ · sin δ) / (cos φ · cos δ)', p_f3: 'الوقت = الزوال ∓ t/15 + الاحتياط ثم التقريب', p_h: 'h', p_t: 't', p_raw: 'قبل التقريب', p_res: 'النتيجة', p_cmp: 'مقارنة زاوية الفجر', p_ashar_h: 'cot h = k + tan|φ − δ|', p_horizon: 'الشروق/المغرب: h = −(انكسار 34′ + نصف القطر 16′ + انخفاض الأفق)' },
-            ja: { pr_title: '🖨 時刻表の印刷と🖥モスク時計', pr_name: 'モスク / 団体名', pr_addr: '住所（任意）', pr_imsak: '⬇ ラマダン・イムサーキーヤ（PDF）', pr_month: '⬇ 今月の時刻表（PDF）', pr_year: 'ラマダンの年', pr_crit: 'ラマダン開始の基準', pr_busy: '時刻表を準備中…', pr_head_im: 'ラマダン・イムサーキーヤ', pr_head_m: '礼拝時刻表', pr_day: '日', pr_date: '日付', pr_foot: 'KAFFAH MR PROで計算。基準：ファジュル{s}°、イシャー{i}°、ドゥハー4.5°、アスル{a}、イフティヤート{ih}分、イムサークはファジュルの10分前。', pr_note_crit: 'ラマダン開始は{c}による。公式決定は当局の発表に従います。',
+            ja: { pk_kind: '時刻表の種類', pk_gmonth: '西暦の月', pk_gyear: '西暦の1年（月ごと）', pk_hmonth: 'ヒジュラ暦の月', pk_hyear: 'ヒジュラ暦の1年（月ごと）', pk_imsak: 'ラマダン・イムサキーヤ', pk_m: '月', pk_y: '年', pk_hy: 'ヒジュラ暦年', pk_crit: '月初めの基準', pk_dl: '⬇ PDFをダウンロード', pk_csv: 'CSV表でダウンロード', pk_note: 'モスク名と住所はレターヘッドに印刷されます。1年分は1か月1ページです。', pk_masjid: 'レターヘッド（任意）', pr_title: '🖨 時刻表の印刷と🖥モスク時計', pr_name: 'モスク / 団体名', pr_addr: '住所（任意）', pr_imsak: '⬇ ラマダン・イムサーキーヤ（PDF）', pr_month: '⬇ 今月の時刻表（PDF）', pr_year: 'ラマダンの年', pr_crit: 'ラマダン開始の基準', pr_busy: '時刻表を準備中…', pr_head_im: 'ラマダン・イムサーキーヤ', pr_head_m: '礼拝時刻表', pr_day: '日', pr_date: '日付', pr_foot: 'KAFFAH MR PROで計算。基準：ファジュル{s}°、イシャー{i}°、ドゥハー4.5°、アスル{a}、イフティヤート{ih}分、イムサークはファジュルの10分前。', pr_note_crit: 'ラマダン開始は{c}による。公式決定は当局の発表に従います。',
                   mc_btn: '🖥 モスク時計モードを開く（全画面）', mc_iq: 'イカーマ（分）', mc_iqamah: 'イカーマ', mc_sholat: '集団礼拝', mc_sholat2: '列を整えてください · スマホは消音に', mc_next: '次', mc_khutbah: '金曜説教', mc_close: '終了', mc_note: 'スマホやノートPCからモスクのテレビ/モニターに表示できます。画面は点灯したままです。', mc_dur: '礼拝時間（分）', 
                   hl_title: '高緯度（ファジュルとイシャー）', hl_auto: '自動（48°以上、夜の角度/60）', hl_angle: '夜の角度/60（常に）', hl_seventh: '夜の7分の1', hl_middle: '夜の中間', hl_off: 'オフ', hl_note: '一部の時刻は高緯度ルールで調整されています', hl_near: '太陽が昇らない/沈まない：緯度48.5°の時刻を使用', crit_title: '⚙ 角度基準（研究・比較用）', subuh: 'ファジュルの角度', isya: 'イシャーの角度', ashar: 'アスル', syafii: 'シャーフィイー（影＝1倍＋南中時の影）', hanafi: 'ハナフィー（2倍）', kemenag: 'インドネシア宗教省', research: '研究用基準を使用中（宗教省の標準ではありません）', reset: '宗教省基準に戻す',
                   q_title: '📐 キブラ方位の計算手順', q_data: 'データ', q_loc: '地点', q_kaaba: 'カアバ', q_dl: '経度差 Δλ = λK − λ', q_formula: '式：tan B = sin Δλ / (cos φ · tan φK − sin φ · cos Δλ)', q_num: '分子 sin Δλ', q_den: '分母', q_B: '角B（北/南から）', q_az: 'キブラ方位（真北から時計回り）', q_dist: 'カアバまでの距離（大円）', q_ub: '北–西表記',
                   p_title: '📐 礼拝時刻の計算手順', p_intro: '各時刻について、赤緯δと均時差eを現象の時刻で（反復して）求め、', p_f1: '南中 = 12 − e + (λ_標準 − λ)/15', p_f2: 'cos t = (sin h − sin φ · sin δ) / (cos φ · cos δ)', p_f3: '時刻 = 南中 ∓ t/15 + イフティヤート、その後丸め', p_h: 'h', p_t: 't', p_raw: '丸め前', p_res: '結果', p_cmp: 'ファジュル角度の比較', p_ashar_h: 'cot h = k + tan|φ − δ|', p_horizon: '日の出/マグリブ：h = −(大気差34′ + 視半径16′ + 地平線の伏角)' },
-            zh: { pr_title: '🖨 打印时间表与 🖥 清真寺时钟', pr_name: '清真寺 / 机构名称', pr_addr: '地址（可选）', pr_imsak: '⬇ 斋月封斋时间表（PDF）', pr_month: '⬇ 本月时间表（PDF）', pr_year: '斋月年份', pr_crit: '斋月开始依据', pr_busy: '正在准备时间表…', pr_head_im: '斋月封斋时间表', pr_head_m: '礼拜时间表', pr_day: '日', pr_date: '日期', pr_foot: '由 KAFFAH MR PRO 计算。标准：晨礼 {s}°、宵礼 {i}°、上午礼 4.5°、晡礼 {a}；预防时间 {ih} 分钟；封斋时间为晨礼前 10 分钟。', pr_note_crit: '斋月开始依据 {c}；正式决定以主管部门宣布为准。',
+            zh: { pk_kind: '时间表类型', pk_gmonth: '公历月', pk_gyear: '公历全年（按月）', pk_hmonth: '伊斯兰历月', pk_hyear: '伊斯兰历全年（按月）', pk_imsak: '斋月封斋表', pk_m: '月', pk_y: '年', pk_hy: '伊斯兰历年', pk_crit: '月初依据', pk_dl: '⬇ 下载 PDF', pk_csv: '下载 CSV 表格', pk_note: '清真寺名称和地址印在页眉。全年时间表每月一页。', pk_masjid: '页眉（可选）', pr_title: '🖨 打印时间表与 🖥 清真寺时钟', pr_name: '清真寺 / 机构名称', pr_addr: '地址（可选）', pr_imsak: '⬇ 斋月封斋时间表（PDF）', pr_month: '⬇ 本月时间表（PDF）', pr_year: '斋月年份', pr_crit: '斋月开始依据', pr_busy: '正在准备时间表…', pr_head_im: '斋月封斋时间表', pr_head_m: '礼拜时间表', pr_day: '日', pr_date: '日期', pr_foot: '由 KAFFAH MR PRO 计算。标准：晨礼 {s}°、宵礼 {i}°、上午礼 4.5°、晡礼 {a}；预防时间 {ih} 分钟；封斋时间为晨礼前 10 分钟。', pr_note_crit: '斋月开始依据 {c}；正式决定以主管部门宣布为准。',
                   mc_btn: '🖥 打开清真寺时钟模式（全屏）', mc_iq: '成拜（分钟）', mc_iqamah: '成拜', mc_sholat: '集体礼拜', mc_sholat2: '请站齐班次 · 手机静音', mc_next: '下一个', mc_khutbah: '主麻演讲', mc_close: '退出', mc_note: '可通过手机或笔记本显示在清真寺的电视/显示器上。屏幕保持常亮。', mc_dur: '礼拜时长（分钟）', 
                   hl_title: '高纬度（晨礼与宵礼）', hl_auto: '自动（48°以上，夜长的角度/60）', hl_angle: '夜长的角度/60（始终）', hl_seventh: '夜长的七分之一', hl_middle: '午夜', hl_off: '关闭', hl_note: '部分时间已按高纬度规则调整', hl_near: '太阳不升/不落：采用纬度48.5°的时间（最近地区）', crit_title: '⚙ 角度标准（研究/比较用）', subuh: '晨礼角度', isya: '宵礼角度', ashar: '晡礼', syafii: '沙斐仪（影长 = 1 倍 + 正午影长）', hanafi: '哈乃斐（2 倍）', kemenag: '印尼宗教部', research: '正在使用研究标准（非宗教部标准）', reset: '恢复宗教部标准',
                   q_title: '📐 朝向计算步骤', q_data: '数据', q_loc: '地点', q_kaaba: '天房', q_dl: '经度差 Δλ = λK − λ', q_formula: '公式：tan B = sin Δλ / (cos φ · tan φK − sin φ · cos Δλ)', q_num: '分子 sin Δλ', q_den: '分母', q_B: '角 B（自北/南起）', q_az: '朝向方位角（自真北顺时针）', q_dist: '到天房距离（大圆）', q_ub: '北–西记法',
@@ -6573,7 +6573,7 @@
             const hjCritName = (k) => k === 'urfi' ? t.hj_urfi : ((window.Hisab.CRITERIA[k] && window.Hisab.CRITERIA[k].short) || k);
             const openCsv = (mode) => {
                 const HM = hMonths(lang);
-                const nm = mode === 'month' ? `${lp.Y}-${F.pad2(lp.M)}` : mode === 'year' ? `${lp.Y}`
+                const nm = mode === 'month' ? `${prG.y}-${F.pad2(prG.m)}` : mode === 'year' ? `${prG.y}`
                     : mode === 'hmonth' ? `${F.pad2(hjSel.m)}_${(window.Hisab.MONTHS[hjSel.m - 1] || '').replace(/[^A-Za-z]+/g, '')}_${hjSel.y}H` : `${hjSel.y}H`;
                 setCsvMode(mode); setCsvName(`Jadwal_Sholat_${nm}`);
             };
@@ -6621,12 +6621,12 @@
                     });
                     return '\uFEFF' + rows.join('\r\n');
                 }
-                const [m0, m1] = mode === 'month' ? [lp.M, lp.M] : [1, 12];
+                const GY = prG.y, [m0, m1] = mode === 'month' ? [prG.m, prG.m] : [1, 12];
                 for (let m = m0; m <= m1; m++) {
-                    const days = new Date(Date.UTC(lp.Y, m, 0)).getUTCDate();
+                    const days = new Date(Date.UTC(GY, m, 0)).getUTCDate();
                     for (let d = 1; d <= days; d++) {
-                        const p = F.prayerTimes(lp.Y, m, d, location, opts);
-                        rows.push([`${lp.Y}-${F.pad2(m)}-${F.pad2(d)}`, ...PRAYER_KEYS.map(k => p.text[k])].join(','));
+                        const p = F.prayerTimes(GY, m, d, location, opts);
+                        rows.push([`${GY}-${F.pad2(m)}-${F.pad2(d)}`, ...PRAYER_KEYS.map(k => p.text[k])].join(','));
                     }
                 }
                 return '\uFEFF' + rows.join('\r\n');
@@ -6653,6 +6653,8 @@
             const [clockOn, setClockOn] = useState(false);
             const ramYear = (() => { try { const u = window.Hisab.jdToUrfi(window.Hisab.ymdToJD(lp.Y, lp.M, lp.D)); return u.m <= 9 ? u.y : u.y + 1; } catch (e) { return 1448; } })();
             const [prYear, setPrYear] = useState(null);
+            const [prKind, setPrKind] = useState('gmonth');
+            const [prG, setPrG] = useState(() => ({ y: lp.Y, m: lp.M }));
             const [prShare, setPrShare] = useState(false);
             const PNAMES = { id: { imsak: 'Imsak', subuh: 'Subuh', terbit: 'Terbit', dhuha: 'Dhuha', dzuhur: 'Dzuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: 'Isya' }, en: { imsak: 'Imsak', subuh: 'Fajr', terbit: 'Sunrise', dhuha: 'Dhuha', dzuhur: 'Dhuhr', ashar: 'Asr', maghrib: 'Maghrib', isya: 'Isha' } };
             const locInfoRows = (L) => {
@@ -6670,52 +6672,73 @@
                 if (!pdfReady()) { showToast(PM.nolib, 'error'); return; }
                 setPrBusy(true); await new Promise(r => setTimeout(r, 30));
                 try {
-                    const HsX = window.Hisab, L = pdfLang(lang), T = PDFT[L], HMn = hMonths(L), gd = GDAYS[L], gmf = GMONTHS_FULL[L], days = [];
+                    const HsX = window.Hisab, L = pdfLang(lang), T = PDFT[L], HMn = hMonths(L), gd = GDAYS[L], gmf = GMONTHS_FULL[L], ID = L === 'id';
                     const fmtG = (g) => `${gd[new Date(Date.UTC(g.Y, g.M - 1, g.D)).getUTCDay()]}, ${g.D} ${gmf[g.M - 1]} ${g.Y}`;
-                    let title, sub, extra = [], fname;
+                    const crit = hjSel.crit, critNm = crit === 'urfi' ? 'Urfi' : HsX.CRITERIA[crit].name;
+                    const conjRows = (y, m) => {
+                        if (crit === 'urfi') return [];
+                        const r = hisabCache[`${y}-${m}-${location.lat.toFixed(3)},${location.lon.toFixed(3)},${location.tz}`];
+                        if (!r || r === 'err') return [];
+                        const pc = F.localParts(r.conj, location.tz), out = [[T.conj, `${pc.D}/${pc.M}/${pc.Y} ${F.pad2(pc.h)}:${F.pad2(pc.m)}:${F.pad2(pc.s)} ${tzName(location.tz)}`]];
+                        if (r.hilal) out.push([T.hilal, `${r.evening ? `${r.evening.D}/${r.evening.M}/${r.evening.Y}: ` : ''}${T.alt} ${fmtDMS(r.hilal.altMarI, 0)}, ${T.elong} ${fmtDMS(r.hilal.elongGeo, 0)}`]);
+                        return out;
+                    };
+                    // daftar hari satu bulan Hijriah y-m menurut kriteria terpilih
+                    const hMonthDays = async (y, m) => {
+                        const a = hijriDay1(y, m, crit); await new Promise(r => setTimeout(r, 0));
+                        const b = hijriDay1(m === 12 ? y + 1 : y, m === 12 ? 1 : m + 1, crit); await new Promise(r => setTimeout(r, 0));
+                        const ja = HsX.ymdToJD(a.Y, a.M, a.D), jb = HsX.ymdToJD(b.Y, b.M, b.D), days = [];
+                        for (let jd = ja, n = 1; jd < jb; jd++, n++) days.push({ g: HsX.jdToYMD(jd), h: { y, m, d: n } });
+                        return { days, a, b };
+                    };
+                    const gMonthDays = (Y, M) => { const n = new Date(Date.UTC(Y, M, 0)).getUTCDate(), days = []; for (let d = 1; d <= n; d++) days.push({ g: { Y, M, D: d }, h: hijriNeo(HsX.ymdToJD(Y, M, d)) }); return days; };
+                    const sections = []; let fname, hijNote = false;
+                    const ttl = ID ? 'JADWAL WAKTU SHOLAT' : 'PRAYER TIME SCHEDULE';
                     if (kind === 'imsak') {
-                        const y = prYear || ramYear, a = hijriDay1(y, 9, prc.crit), b = hijriDay1(y, 10, prc.crit);
-                        const ja = HsX.ymdToJD(a.Y, a.M, a.D), jb = HsX.ymdToJD(b.Y, b.M, b.D);
-                        for (let jd = ja, n = 1; jd < jb; jd++, n++) days.push({ g: HsX.jdToYMD(jd), h: { y, m: 9, d: n } });
-                        title = `${L === 'id' ? 'JADWAL IMSAKIYAH RAMADAN' : 'RAMADAN IMSAKIYAH SCHEDULE'} ${y} H`;
-                        sub = `${fmtG(a)} - ${fmtG(days[days.length - 1].g)} (${days.length} ${L === 'id' ? 'hari' : 'days'})`;
-                        extra.push([T.crit_ram, prc.crit === 'urfi' ? 'Urfi' : HsX.CRITERIA[prc.crit].name], [T.ram1, fmtG(a)], [T.fitri, fmtG(b)]);
-                        if (prc.crit !== 'urfi') {
-                            const r = hisabCache[`${y}-9-${location.lat.toFixed(3)},${location.lon.toFixed(3)},${location.tz}`];
-                            if (r && r !== 'err') {
-                                const pc = F.localParts(r.conj, location.tz);
-                                extra.push([T.conj, `${pc.D}/${pc.M}/${pc.Y} ${F.pad2(pc.h)}:${F.pad2(pc.m)}:${F.pad2(pc.s)} ${tzName(location.tz)}`]);
-                                if (r.hilal) extra.push([T.hilal, `${r.evening ? `${r.evening.D}/${r.evening.M}/${r.evening.Y}: ` : ''}${T.alt} ${fmtDMS(r.hilal.altMarI, 0)}, ${T.elong} ${fmtDMS(r.hilal.elongGeo, 0)}`]);
-                            }
-                        }
+                        const y = hjSel.y, { days, a, b } = await hMonthDays(y, 9);
+                        sections.push({ hijri: true, ram: true, days, title: `${ID ? 'JADWAL IMSAKIYAH RAMADAN' : 'RAMADAN IMSAKIYAH SCHEDULE'} ${y} H`, sub: `${fmtG(a)} - ${fmtG(days[days.length - 1].g)} (${days.length} ${ID ? 'hari' : 'days'})`, extra: [[T.crit_ram, critNm], [T.ram1, fmtG(a)], [T.fitri, fmtG(b)], ...conjRows(y, 9)] });
                         fname = `Imsakiyah_Ramadan_${y}H`;
+                    } else if (kind === 'hmonth' || kind === 'hyear') {
+                        const y = hjSel.y, ms = kind === 'hmonth' ? [hjSel.m] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+                        for (const m of ms) {
+                            const { days, a } = await hMonthDays(y, m), z = days[days.length - 1].g;
+                            sections.push({ hijri: true, days, title: `${ttl} - ${HMn[m - 1].toUpperCase()} ${y} H`, sub: `${fmtG(a)} - ${fmtG(z)} (${days.length} ${ID ? 'hari' : 'days'})`, extra: [[ID ? 'Awal bulan menurut' : 'Month start by', critNm], ...conjRows(y, m)] });
+                        }
+                        fname = kind === 'hmonth' ? `Jadwal_Sholat_${F.pad2(hjSel.m)}_${(HsX.MONTHS[hjSel.m - 1] || '').replace(/[^A-Za-z]+/g, '')}_${y}H` : `Jadwal_Sholat_${y}H`;
                     } else {
-                        const n = new Date(Date.UTC(lp.Y, lp.M, 0)).getUTCDate();
-                        for (let d = 1; d <= n; d++) { const jd = HsX.ymdToJD(lp.Y, lp.M, d); days.push({ g: { Y: lp.Y, M: lp.M, D: d }, h: hijriNeo(jd) }); }
-                        const h0 = days[0].h, h1 = days[days.length - 1].h;
-                        title = `${L === 'id' ? 'JADWAL WAKTU SHOLAT' : 'PRAYER TIME SCHEDULE'} - ${gmf[lp.M - 1].toUpperCase()} ${lp.Y}`;
-                        sub = `${HMn[h0.m - 1]} ${h0.y} H${h0.m !== h1.m ? ` - ${HMn[h1.m - 1]} ${h1.y} H` : ''} (${L === 'id' ? 'tanggal Hijriah menurut Neo-MABIMS' : 'Hijri dates by Neo-MABIMS'})`;
-                        fname = `Jadwal_Sholat_${lp.Y}_${F.pad2(lp.M)}`;
+                        const Y = prG.y, ms = kind === 'gmonth' ? [prG.m] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+                        for (const M of ms) {
+                            const days = gMonthDays(Y, M), h0 = days[0].h, h1 = days[days.length - 1].h;
+                            sections.push({ hijri: false, days, title: `${ttl} - ${gmf[M - 1].toUpperCase()} ${Y}`, sub: `${HMn[h0.m - 1]} ${h0.y} H${h0.m !== h1.m ? ` - ${HMn[h1.m - 1]} ${h1.y} H` : ''}`, extra: [] });
+                            await new Promise(r => setTimeout(r, 0));
+                        }
+                        hijNote = true;
+                        fname = kind === 'gmonth' ? `Jadwal_Sholat_${Y}_${F.pad2(prG.m)}` : `Jadwal_Sholat_${Y}`;
                     }
                     const doc = newPdf();
-                    let yy = pdfHeader(doc, { kop: prc.name || '', addr: prc.addr || '', title, sub });
-                    yy = pdfInfo(doc, yy, locInfoRows(L).concat(extra), { fs: 8 });
-                    const K = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'], PN = PNAMES[L], fri = [];
-                    const body = days.map((dd, i) => {
-                        const pr = F.prayerTimes(dd.g.Y, dd.g.M, dd.g.D, location, prayerOpts), wd = new Date(Date.UTC(dd.g.Y, dd.g.M - 1, dd.g.D)).getUTCDay();
-                        fri.push(wd === 5);
-                        return [kind === 'imsak' ? dd.h.d : dd.g.D, gd[wd], kind === 'imsak' ? `${dd.g.D}/${dd.g.M}/${dd.g.Y}` : `${dd.g.D}/${dd.g.M}`, kind === 'imsak' ? `${dd.h.d} Ram` : `${dd.h.d} ${HMn[dd.h.m - 1].slice(0, 6)}`, ...K.map(k => pr.text[k])];
+                    const K = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'], PN = PNAMES[L];
+                    sections.forEach((sec, si) => {
+                        if (si > 0) doc.addPage();
+                        let yy = pdfHeader(doc, { kop: prc.name || '', addr: prc.addr || '', title: sec.title, sub: sec.sub });
+                        yy = pdfInfo(doc, yy, locInfoRows(L).concat(sec.extra), { fs: sections.length > 1 ? 7.4 : 8 });
+                        const fri = [];
+                        const body = sec.days.map((dd) => {
+                            const pr = F.prayerTimes(dd.g.Y, dd.g.M, dd.g.D, location, prayerOpts), wd = new Date(Date.UTC(dd.g.Y, dd.g.M - 1, dd.g.D)).getUTCDay();
+                            fri.push(wd === 5);
+                            return [sec.hijri ? dd.h.d : dd.g.D, gd[wd], sec.hijri ? `${dd.g.D}/${dd.g.M}/${dd.g.Y}` : `${dd.g.D}/${dd.g.M}`, sec.ram ? `${dd.h.d} Ram` : `${dd.h.d} ${HMn[dd.h.m - 1].slice(0, 6)}`, ...K.map(k => pr.text[k])];
+                        });
+                        doc.autoTable({
+                            startY: yy, head: [[sec.ram ? 'Ram' : T.no, T.day, T.date, T.hij, ...K.map(k => PN[k])].map(pS)], body: body.map(r => r.map(pS)), theme: 'grid', margin: { left: 10, right: 10 },
+                            styles: { fontSize: sections.length > 1 ? 7.6 : 8, halign: 'center', cellPadding: sections.length > 1 ? 0.9 : 1.05, lineColor: [226, 232, 240], lineWidth: 0.15, textColor: [15, 23, 42] },
+                            headStyles: { fillColor: [6, 78, 59], textColor: 255, fontStyle: 'bold' },
+                            columnStyles: { 1: { halign: 'left' }, 4: { fontStyle: 'bold', textColor: [6, 95, 70] }, 10: { fontStyle: 'bold', textColor: [6, 95, 70] } },
+                            didParseCell: (d) => { if (d.section === 'body' && fri[d.row.index]) d.cell.styles.fillColor = [236, 253, 245]; },
+                        });
+                        let y2 = doc.lastAutoTable.finalY + 3.5;
+                        doc.setFontSize(7.6); doc.setTextColor(71, 85, 105);
+                        const note = `${T.fri} ${sec.ram ? T.official : ''} ${hijNote ? (ID ? 'Tanggal Hijriah menurut Neo-MABIMS.' : 'Hijri dates by Neo-MABIMS.') : ''} ${ID ? 'Waktu berlaku untuk koordinat di atas; untuk tempat lain hitung ulang dengan lokasinya.' : 'Times apply to the coordinates above; recompute for other places.'}`;
+                        doc.splitTextToSize(pS(note.replace(/\s+/g, ' ')), 190).forEach(l => { if (y2 < 284) { doc.text(l, 10, y2); y2 += 3.4; } });
                     });
-                    doc.autoTable({
-                        startY: yy, head: [[kind === 'imsak' ? 'Ram' : T.no, T.day, T.date, T.hij, ...K.map(k => PN[k])].map(pS)], body: body.map(r => r.map(pS)), theme: 'grid', margin: { left: 10, right: 10 },
-                        styles: { fontSize: 8, halign: 'center', cellPadding: 1.05, lineColor: [226, 232, 240], lineWidth: 0.15, textColor: [15, 23, 42] },
-                        headStyles: { fillColor: [6, 78, 59], textColor: 255, fontStyle: 'bold' },
-                        columnStyles: { 1: { halign: 'left' }, 4: { fontStyle: 'bold', textColor: [6, 95, 70] }, 10: { fontStyle: 'bold', textColor: [6, 95, 70] } },
-                        didParseCell: (d) => { if (d.section === 'body' && fri[d.row.index]) d.cell.styles.fillColor = [236, 253, 245]; },
-                    });
-                    yy = doc.lastAutoTable.finalY + 4;
-                    doc.setFontSize(7.8); doc.setTextColor(71, 85, 105);
-                    doc.splitTextToSize(pS(`${T.fri} ${kind === 'imsak' ? T.official : ''} ${L === 'id' ? 'Waktu berlaku untuk koordinat di atas; untuk tempat lain hitung ulang dengan lokasinya.' : 'Times apply to the coordinates above; recompute for other places.'}`), 186).forEach(l => { if (yy > 285) { doc.addPage(); yy = 16; } doc.text(l, 12, yy); yy += 3.8; });
                     pdfFooter(doc, L, location.tz);
                     deliverPdf(doc, `${fname}.pdf`, prShare, showToast, PM);
                 } catch (e) { showToast(String(e && e.message || e), 'error'); }
@@ -6728,17 +6751,27 @@
                         <button onClick={() => setPrOpen(!prOpen)} className="w-full text-start text-xs font-bold text-slate-700">{prOpen ? '▾' : '▸'} {st.pr_title}</button>
                         {prOpen && (
                             <div className="mt-2 space-y-2">
+                                <label className="block text-[10px] text-slate-500">{st.pk_kind}
+                                    <select value={prKind} onChange={e => { const v = e.target.value; setPrKind(v); if (v === 'imsak') setHjSel(o => ({ ...o, y: ramYear })); }} className={`${inp} font-bold text-slate-700`}>
+                                        {['gmonth', 'gyear', 'hmonth', 'hyear', 'imsak'].map(k => <option key={k} value={k}>{st['pk_' + k]}</option>)}
+                                    </select>
+                                </label>
+                                {(prKind === 'gmonth' || prKind === 'gyear') && <div className="grid grid-cols-3 gap-2">
+                                    {prKind === 'gmonth' && <label className="col-span-2 text-[10px] text-slate-500">{st.pk_m}<select value={prG.m} onChange={e => setPrG(o => ({ ...o, m: +e.target.value }))} className={inp}>{GMONTHS_FULL[pdfLang(lang)].map((n, i) => <option key={i} value={i + 1}>{n}</option>)}</select></label>}
+                                    <label className={`${prKind === 'gyear' ? 'col-span-3' : ''} text-[10px] text-slate-500`}>{st.pk_y}<input type="number" inputMode="numeric" value={prG.y} onChange={e => { const v = parseInt(e.target.value, 10); if (v > 1600 && v < 2600) setPrG(o => ({ ...o, y: v })); }} className={`${inp} text-center num`} /></label>
+                                </div>}
+                                {(prKind === 'hmonth' || prKind === 'hyear' || prKind === 'imsak') && <div className="grid grid-cols-3 gap-2">
+                                    {prKind === 'hmonth' && <label className="col-span-2 text-[10px] text-slate-500">{st.pk_m}<select value={hjSel.m} onChange={e => setHjSel(o => ({ ...o, m: +e.target.value }))} className={inp}>{hMonths(lang).map((n, i) => <option key={i} value={i + 1}>{i + 1}. {n}</option>)}</select></label>}
+                                    <label className={`${prKind === 'hmonth' ? '' : 'col-span-3'} text-[10px] text-slate-500`}>{st.pk_hy}<input type="number" inputMode="numeric" value={hjSel.y} onChange={e => { const v = parseInt(e.target.value, 10); if (v > 0 && v < 2000) setHjSel(o => ({ ...o, y: v })); }} className={`${inp} text-center num`} /></label>
+                                    <label className="col-span-3 text-[10px] text-slate-500">{prKind === 'imsak' ? st.pr_crit : st.pk_crit}<select value={hjSel.crit} onChange={e => setHjSel(o => ({ ...o, crit: e.target.value }))} className={inp}>{HJ_CRITS.map(k => <option key={k} value={k}>{hjCritName(k)}</option>)}</select></label>
+                                </div>}
+                                <div className="text-[10px] text-slate-500 font-bold pt-1">{st.pk_masjid}</div>
                                 <label className="block text-[10px] text-slate-500">{st.pr_name}<input value={prc.name} onChange={e => setPrc(o => ({ ...o, name: e.target.value }))} className={inp} /></label>
                                 <label className="block text-[10px] text-slate-500">{st.pr_addr}<input value={prc.addr} onChange={e => setPrc(o => ({ ...o, addr: e.target.value }))} className={inp} /></label>
-                                <div className="grid grid-cols-2 gap-2">
-                                    <label className="text-[10px] text-slate-500">{st.pr_year}<input type="number" inputMode="numeric" value={prYear || ramYear} onChange={e => { const v = parseInt(e.target.value, 10); if (v > 1000 && v < 2000) setPrYear(v); }} className={`${inp} text-center num`} /></label>
-                                    <label className="text-[10px] text-slate-500">{st.pr_crit}<select value={prc.crit} onChange={e => setPrc(o => ({ ...o, crit: e.target.value }))} className={inp}>{['neomabims', 'wh', 'ir238', 'khgt', 'ummulqura', 'urfi'].map(k => <option key={k} value={k}>{k === 'urfi' ? 'Urfi' : window.Hisab.CRITERIA[k].short || window.Hisab.CRITERIA[k].name}</option>)}</select></label>
-                                </div>
                                 <label className="flex items-center gap-2 text-[11px] text-slate-600"><input type="checkbox" checked={prShare} onChange={e => setPrShare(e.target.checked)} className="w-4 h-4" />{(PDFMSG[lang] || PDFMSG.en).share}</label>
-                                <div className="flex gap-2">
-                                    <button disabled={prBusy} onClick={() => printSchedule('imsak')} className="flex-1 bg-indigo-600 text-white text-[11px] font-bold py-2.5 rounded-xl disabled:opacity-60">{prBusy ? st.pr_busy : st.pr_imsak}</button>
-                                    <button disabled={prBusy} onClick={() => printSchedule('month')} className="flex-1 bg-emerald-600 text-white text-[11px] font-bold py-2.5 rounded-xl disabled:opacity-60">{st.pr_month}</button>
-                                </div>
+                                <button disabled={prBusy} onClick={() => printSchedule(prKind)} className="w-full bg-emerald-600 text-white text-sm font-bold py-3 rounded-xl shadow disabled:opacity-60">{prBusy ? st.pr_busy : st.pk_dl}</button>
+                                {prKind !== 'imsak' && <button onClick={() => openCsv({ gmonth: 'month', gyear: 'year', hmonth: 'hmonth', hyear: 'hyear' }[prKind])} className="w-full text-[11px] font-bold text-teal-700 underline">{st.pk_csv}</button>}
+                                <p className="text-[10px] text-slate-500 leading-snug">ⓘ {st.pk_note}</p>
                                 <div className="pt-2 border-t border-slate-100 space-y-2">
                                     <div className="text-[10px] text-slate-500">{st.mc_iq}</div>
                                     <div className="grid grid-cols-5 gap-1">
@@ -6922,33 +6955,6 @@
                                 {renderAlarmCard()}
                                 {renderPrintCard()}
                                 <SafarCard location={location} lang={lang} />
-                                <div className="flex gap-2 pt-1">
-                                    <button onClick={() => openCsv('month')} className="flex-1 bg-teal-600 text-white text-[11px] py-3 px-2 rounded-xl shadow-lg active:bg-teal-700 font-bold">{t.btn_month}</button>
-                                    <button onClick={() => openCsv('year')} className="flex-1 bg-emerald-600 text-white text-[11px] py-3 px-2 rounded-xl shadow-lg active:bg-emerald-700 font-bold">{t.btn_year}</button>
-                                </div>
-                                <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 space-y-2">
-                                    <div className="text-xs text-slate-500 uppercase tracking-widest font-bold">{t.hj_title}</div>
-                                    <div className="grid grid-cols-3 gap-2">
-                                        <label className="col-span-2 text-[10px] text-slate-500">{t.hj_m}
-                                            <select value={hjSel.m} onChange={e => setHjSel(s => ({ ...s, m: +e.target.value }))} className="mt-1 w-full text-sm font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded p-2">
-                                                {hMonths(lang).map((n, i) => <option key={i} value={i + 1}>{i + 1}. {n}</option>)}
-                                            </select>
-                                        </label>
-                                        <label className="text-[10px] text-slate-500">{t.hj_y}
-                                            <input type="number" inputMode="numeric" min="1" max="2000" value={hjSel.y} onChange={e => { const v = parseInt(e.target.value, 10); if (v > 0 && v < 2000) setHjSel(s => ({ ...s, y: v })); }} className="mt-1 w-full text-sm font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded p-2 text-center num" />
-                                        </label>
-                                    </div>
-                                    <label className="block text-[10px] text-slate-500">{t.hj_crit}
-                                        <select value={hjSel.crit} onChange={e => setHjSel(s => ({ ...s, crit: e.target.value }))} className="mt-1 w-full text-sm font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded p-2">
-                                            {HJ_CRITS.map(k => <option key={k} value={k}>{hjCritName(k)}</option>)}
-                                        </select>
-                                    </label>
-                                    <div className="flex gap-2">
-                                        <button onClick={() => openCsv('hmonth')} className="flex-1 bg-indigo-600 text-white text-[11px] py-3 px-2 rounded-xl shadow-lg active:bg-indigo-700 font-bold">{t.hj_month_btn}</button>
-                                        <button onClick={() => openCsv('hyear')} className="flex-1 bg-violet-600 text-white text-[11px] py-3 px-2 rounded-xl shadow-lg active:bg-violet-700 font-bold">{t.hj_year_btn}</button>
-                                    </div>
-                                    <p className="text-[10px] text-slate-500 leading-snug">ⓘ {t.hj_note}</p>
-                                </div>
                             </div>
                         )}
 
