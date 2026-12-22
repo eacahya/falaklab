@@ -1492,7 +1492,7 @@
         const { useState, useEffect, useRef, useMemo, useCallback } = React;
         const F = window.Falak;
         const PRAYER_KEYS = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'];
-        const APP_VERSION = '2.20';
+        const APP_VERSION = '2.21';
         // Versi Windows (Electron) memasang window.KAFFAH_PLATFORM = 'windows' sebelum halaman dimuat.
         const IS_WIN = window.KAFFAH_PLATFORM === 'windows';
         const LANGS = [['id', 'ID'], ['en', 'EN'], ['ar', 'عربي'], ['ja', '日本語'], ['zh', '中文']];
@@ -6956,6 +6956,11 @@
                             <div className={`space-y-3 animate-fade-in${IS_WIN ? ' desk-cols' : ''}`}>
                                 {renderTimeControls()}
                                 <ClockCheck lang={lang} />
+                                <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 shadow-inner space-y-3">
+                                    <h4 className="font-bold text-emerald-800 border-b border-emerald-200 pb-2 text-xs uppercase tracking-widest">{t.rashdul_title} · {dateValue}</h4>
+                                    <div className="flex justify-between gap-2"><span className="text-sm text-emerald-900">{t.rashdul_shadow}</span>{renderRashdulList(rashdulData.shadow)}</div>
+                                    <div className="flex justify-between gap-2"><span className="text-sm text-emerald-900">{t.rashdul_sun}</span>{renderRashdulList(rashdulData.sun)}</div>
+                                </div>
                                 {renderQiblaSteps()}
                                 <QiblaReport location={location} lang={lang} showToast={showToast} bld={bldA} defMethod="rashdul" hijriLabel={hijriLabel} />
                                 <div className="grid grid-cols-2 gap-3">
@@ -6968,11 +6973,6 @@
                                 </div>
                                 <p className="text-[10px] text-slate-500 px-1">ⓘ {t.az_note}</p>
                                 {sunData.alt > 75 && <div className="bg-amber-50 border border-amber-200 text-amber-800 text-xs p-3 rounded-lg">⚠️ {t.zenith_warn}</div>}
-                                <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 shadow-inner space-y-3">
-                                    <h4 className="font-bold text-emerald-800 border-b border-emerald-200 pb-2 text-xs uppercase tracking-widest">{t.rashdul_title} · {dateValue}</h4>
-                                    <div className="flex justify-between gap-2"><span className="text-sm text-emerald-900">{t.rashdul_shadow}</span>{renderRashdulList(rashdulData.shadow)}</div>
-                                    <div className="flex justify-between gap-2"><span className="text-sm text-emerald-900">{t.rashdul_sun}</span>{renderRashdulList(rashdulData.sun)}</div>
-                                </div>
                             </div>
                         )}
 
