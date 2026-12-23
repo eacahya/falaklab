@@ -1492,7 +1492,7 @@
         const { useState, useEffect, useRef, useMemo, useCallback } = React;
         const F = window.Falak;
         const PRAYER_KEYS = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'];
-        const APP_VERSION = '2.24';
+        const APP_VERSION = '2.25';
         // Versi Windows (Electron) memasang window.KAFFAH_PLATFORM = 'windows' sebelum halaman dimuat.
         const IS_WIN = window.KAFFAH_PLATFORM === 'windows';
         const LANGS = [['id', 'ID'], ['en', 'EN'], ['ar', 'عربي'], ['ja', '日本語'], ['zh', '中文']];
@@ -2470,6 +2470,14 @@
         const SFTXT = {
             id: { title: '🧳 Jarak safar, jamak & qashar', intro: 'Hitung jarak dari lokasi Anda ke tujuan perjalanan, lalu bandingkan dengan batas masāfat al-qashr menurut beberapa pendapat.', from: 'Dari', to: 'Tujuan', ph: 'Nama kota/tempat atau "lintang, bujur"', find: 'Cari', searching: 'Mencari…', none: 'Tempat tidak ditemukan', straight: 'Jarak garis lurus (lingkaran besar)', road: 'Jarak tempuh jalan raya', road_btn: 'Hitung jarak jalan', road_fail: 'Jarak jalan tidak tersedia (perlu internet)', dur: 'perkiraan waktu tempuh', basis: 'Dasar penilaian', b_road: 'jarak jalan', b_line: 'garis lurus', th: 'Batas jarak', ok: 'Boleh qashar', no: 'Belum mencapai', th_rows: [['±80 km', 80, 'Pendapat umum di Indonesia (2 marhalah, dibulatkan)'], ['82 km', 82, 'Hasan al-Kaff (Taqrīrāt as-Sadīdah)'], ['84 km', 84, 'ash-Shābūnī'], ['88,7 km', 88.704, 'Wahbah az-Zuhailī (al-Fiqh al-Islāmī)'], ['88,8 km', 88.8, 'Hanafi kontemporer: 48 mil syar\'i (3 hari perjalanan)']], cond_t: 'Syarat dan ketentuan ringkas', conds: ['Jarak dihitung dari batas akhir permukiman (kota/desa) asal, bukan dari rumah; angka di atas bersifat taqrībī (perkiraan).', 'Perjalanan untuk tujuan yang mubah (bukan maksiat) dan tujuannya jelas sejak berangkat.', 'Qashar hanya untuk sholat empat rakaat (Zuhur, Ashar, Isya) menjadi dua rakaat; Maghrib dan Subuh tidak diqashar.', 'Jamak taqdīm (di waktu pertama) atau ta\'khīr (di waktu kedua): Zuhur–Ashar dan Maghrib–Isya.', 'Mazhab Syafi\'i: rukhshah berlaku selama perjalanan dan bila berniat tinggal kurang dari 4 hari (selain hari datang dan pergi) di tujuan.', 'Makmum kepada imam yang tidak mengqashar wajib menyempurnakan empat rakaat.'], note: 'Keterangan fiqh ini ringkasan; untuk kasus khusus tanyakan kepada ulama atau penyuluh setempat.' },
             en: { title: '🧳 Travel distance, jam\' & qasr', intro: 'Compute the distance from your location to the destination and compare it with the masāfat al-qasr thresholds of several opinions.', from: 'From', to: 'Destination', ph: 'City/place name or "lat, lon"', find: 'Search', searching: 'Searching…', none: 'Place not found', straight: 'Straight-line (great-circle) distance', road: 'Road distance', road_btn: 'Compute road distance', road_fail: 'Road distance unavailable (needs internet)', dur: 'estimated travel time', basis: 'Assessed on', b_road: 'road distance', b_line: 'straight line', th: 'Threshold', ok: 'Qasr allowed', no: 'Not reached', th_rows: [['±80 km', 80, 'Common view in Indonesia (2 marhalah, rounded)'], ['82 km', 82, 'Hasan al-Kaff'], ['84 km', 84, 'al-Sabuni'], ['88.7 km', 88.704, 'Wahbah al-Zuhaili'], ['88.8 km', 88.8, 'Contemporary Hanafi: 48 shar\'i miles']], cond_t: 'Brief conditions', conds: ['Distance counts from the edge of the home settlement; figures are approximate (taqribi).', 'The journey must be for a permissible purpose with a known destination.', 'Qasr shortens only four-rak\'ah prayers (Zuhr, Asr, Isha) to two; Maghrib and Fajr are not shortened.', 'Jam\' taqdim (in the first time) or ta\'khir (in the second): Zuhr–Asr and Maghrib–Isha.', 'Shafi\'i school: the concession applies while travelling and when intending to stay under 4 days at the destination.', 'Following an imam who prays in full requires praying four rak\'ahs.'], note: 'This is a brief summary; ask local scholars for special cases.' },
+        };
+        // input tahun: boleh diketik bebas (sementara kosong/tidak lengkap), nilai baru dipakai bila sah
+        const YearInput = ({ value, min, max, onChange, className }) => {
+            const [txt, setTxt] = useState(String(value));
+            useEffect(() => { setTxt(String(value)); }, [value]);
+            return <input type="number" inputMode="numeric" value={txt} className={className}
+                onChange={e => { const t = e.target.value; setTxt(t); const v = parseInt(t, 10); if (v >= min && v <= max) onChange(v); }}
+                onBlur={() => setTxt(String(value))} />;
         };
         const SafarCard = ({ location, lang }) => {
             const T = SFTXT[lang === 'id' ? 'id' : 'en'];
@@ -6806,11 +6814,11 @@
                                 </label>
                                 {(prKind === 'gmonth' || prKind === 'gyear') && <div className="grid grid-cols-3 gap-2">
                                     {prKind === 'gmonth' && <label className="col-span-2 text-[10px] text-slate-500">{st.pk_m}<select value={prG.m} onChange={e => setPrG(o => ({ ...o, m: +e.target.value }))} className={inp}>{GMONTHS_FULL[pdfLang(lang)].map((n, i) => <option key={i} value={i + 1}>{n}</option>)}</select></label>}
-                                    <label className={`${prKind === 'gyear' ? 'col-span-3' : ''} text-[10px] text-slate-500`}>{st.pk_y}<input type="number" inputMode="numeric" value={prG.y} onChange={e => { const v = parseInt(e.target.value, 10); if (v > 1600 && v < 2600) setPrG(o => ({ ...o, y: v })); }} className={`${inp} text-center num`} /></label>
+                                    <label className={`${prKind === 'gyear' ? 'col-span-3' : ''} text-[10px] text-slate-500`}>{st.pk_y}<YearInput value={prG.y} min={1601} max={2599} onChange={v => setPrG(o => ({ ...o, y: v }))} className={`${inp} text-center num`} /></label>
                                 </div>}
                                 {(prKind === 'hmonth' || prKind === 'hyear' || prKind === 'imsak') && <div className="grid grid-cols-3 gap-2">
                                     {prKind === 'hmonth' && <label className="col-span-2 text-[10px] text-slate-500">{st.pk_m}<select value={hjSel.m} onChange={e => setHjSel(o => ({ ...o, m: +e.target.value }))} className={inp}>{hMonths(lang).map((n, i) => <option key={i} value={i + 1}>{i + 1}. {n}</option>)}</select></label>}
-                                    <label className={`${prKind === 'hmonth' ? '' : 'col-span-3'} text-[10px] text-slate-500`}>{st.pk_hy}<input type="number" inputMode="numeric" value={hjSel.y} onChange={e => { const v = parseInt(e.target.value, 10); if (v > 0 && v < 2000) setHjSel(o => ({ ...o, y: v })); }} className={`${inp} text-center num`} /></label>
+                                    <label className={`${prKind === 'hmonth' ? '' : 'col-span-3'} text-[10px] text-slate-500`}>{st.pk_hy}<YearInput value={hjSel.y} min={1000} max={1999} onChange={v => setHjSel(o => ({ ...o, y: v }))} className={`${inp} text-center num`} /></label>
                                     <label className="col-span-3 text-[10px] text-slate-500">{prKind === 'imsak' ? st.pr_crit : st.pk_crit}<select value={hjSel.crit} onChange={e => setHjSel(o => ({ ...o, crit: e.target.value }))} className={inp}>{HJ_CRITS.map(k => <option key={k} value={k}>{hjCritName(k)}</option>)}</select></label>
                                 </div>}
                                 <div className="text-[10px] text-slate-500 font-bold pt-1">{st.pk_masjid}</div>
