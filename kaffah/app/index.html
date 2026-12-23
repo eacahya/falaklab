@@ -1492,7 +1492,7 @@
         const { useState, useEffect, useRef, useMemo, useCallback } = React;
         const F = window.Falak;
         const PRAYER_KEYS = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'];
-        const APP_VERSION = '2.23';
+        const APP_VERSION = '2.24';
         // Versi Windows (Electron) memasang window.KAFFAH_PLATFORM = 'windows' sebelum halaman dimuat.
         const IS_WIN = window.KAFFAH_PLATFORM === 'windows';
         const LANGS = [['id', 'ID'], ['en', 'EN'], ['ar', 'عربي'], ['ja', '日本語'], ['zh', '中文']];
@@ -3667,6 +3667,11 @@
         // --- PETA VISIBILITAS HILAL GLOBAL (Odeh / Yallop) di atas Leaflet ---
         const VIS_CACHE = {};
         const MAB_COL = { M: '#16a34a', S: '#f59e0b' };
+        const MK_COL = { KN: '#065f46', N: '#4ade80', K: '#2563eb', S: '#f59e0b' };
+        const MK_TXT = {
+            id: { tab: 'Neo-MABIMS & KHGT', KN: 'Memenuhi Neo-MABIMS dan KHGT', N: 'Memenuhi Neo-MABIMS saja', K: 'Memenuhi KHGT saja', S: 'Neo-MABIMS baru satu syarat', note: 'Neo-MABIMS (Kemenag): tinggi mar\'i ≥ 3° dan elongasi geosentrik ≥ 6,4°. KHGT (kriteria Turki 2016): tinggi geosentrik ≥ 5° dan elongasi ≥ 8°. Keduanya dinilai saat Matahari terbenam di tiap tempat. Neo-MABIMS berlaku lokal (dinilai di wilayah Indonesia), sedangkan KHGT berlaku global: cukup terpenuhi di satu tempat mana pun di dunia sebelum pukul 24.00 UTC.', kh_yes: 'KHGT: syarat terpenuhi sebelum 24.00 UTC (paling awal di {p}, terbenam {t} UTC) → keesokan harinya 1 bulan baru di seluruh dunia.', kh_am: 'KHGT: syarat baru terpenuhi setelah 24.00 UTC di benua Amerika ({p}); keputusan mengikuti pengecualian Amerika (ijtimak sebelum fajar di Selandia Baru).', kh_no: 'KHGT: belum ada tempat yang memenuhi pada sore ini (dalam jangkauan peta).' },
+            en: { tab: 'Neo-MABIMS & KHGT', KN: 'Meets Neo-MABIMS and KHGT', N: 'Meets Neo-MABIMS only', K: 'Meets KHGT only', S: 'Neo-MABIMS: one condition only', note: 'Neo-MABIMS: apparent altitude ≥ 3° and geocentric elongation ≥ 6.4°. KHGT (Turkey 2016): geocentric altitude ≥ 5° and elongation ≥ 8°. Both are evaluated at local sunset. Neo-MABIMS is applied locally (within Indonesia); KHGT is global: met anywhere in the world before 24:00 UTC is enough.', kh_yes: 'KHGT: met before 24:00 UTC (earliest at {p}, sunset {t} UTC) → the next day is the 1st of the new month worldwide.', kh_am: 'KHGT: met only after 24:00 UTC in the Americas ({p}); the Americas exception applies (conjunction before dawn in New Zealand).', kh_no: 'KHGT: no place meets it this evening (within the map).' },
+        };
         const MAB_TXT = {
             id: { name: 'Neo-MABIMS', M: 'Memenuhi: tinggi hilal ≥ 3° dan elongasi ≥ 6,4°', S: 'Baru satu syarat terpenuhi', note: "Neo-MABIMS (Kemenag) dinilai saat Matahari terbenam: tinggi hilal mar'i ≥ 3° dan elongasi geosentrik ≥ 6,4°. Odeh dan Yallop adalah kriteria keterlihatan optik yang lebih ketat. Penetapan resmi tetap melalui sidang isbat." },
             en: { name: 'Neo-MABIMS', M: 'Met: altitude ≥ 3° and elongation ≥ 6.4°', S: 'Only one condition met', note: 'Neo-MABIMS is evaluated at sunset: apparent altitude ≥ 3° and geocentric elongation ≥ 6.4°. Odeh and Yallop are stricter optical visibility criteria.' },
@@ -3677,12 +3682,13 @@
         const VisibilityMap = ({ evening, conj, lang, loc, h }) => {
             const A = window.Astronomy, rr = RTXT[lang] || RTXT.en;
             const [day, setDay] = useState(evening);
-            const [crit, setCrit] = useState('mabims');
+            const [crit, setCrit] = useState('mk');
+            const MK = MK_TXT[lang] || MK_TXT.en;
             const [prog, setProg] = useState(null);
             const MB = MAB_TXT[lang] || MAB_TXT.en;
             const [, setTick] = useState(0);
             const elRef = useRef(null), mapRef = useRef(null), layRef = useRef(null);
-            const key = `${day.Y}-${day.M}-${day.D}`;
+            const key = `v2:${day.Y}-${day.M}-${day.D}`;
             useEffect(() => { setDay(evening); }, [evening.Y, evening.M, evening.D]);
             useEffect(() => {
                 if (!elRef.current || mapRef.current) return;
@@ -3722,7 +3728,8 @@
                                 const o = new A.Observer(la, lo, 0);
                                 const mq = A.Equator(A.Body.Moon, A.MakeTime(new Date(ss)), o, true, true), hm = A.Horizon(A.MakeTime(new Date(ss)), o, mq.ra, mq.dec);
                                 // Neo-MABIMS saat Matahari terbenam: tinggi mar'i (dengan refraksi) dan elongasi geosentrik
-                                const mab = { mAlt: A.Horizon(A.MakeTime(new Date(ss)), o, mq.ra, mq.dec, 'normal').altitude, mEl: A.AngleFromSun(A.Body.Moon, A.MakeTime(new Date(ss))) };
+                                const tt = A.MakeTime(new Date(ss)), gq = A.EquatorFromVector(A.RotateVector(A.Rotation_EQJ_EQD(tt), A.GeoMoon(tt)));
+                                const mab = { mAlt: A.Horizon(tt, o, mq.ra, mq.dec, 'normal').altitude, mEl: A.AngleFromSun(A.Body.Moon, tt), gAlt: A.Horizon(tt, o, gq.ra, gq.dec, null).altitude, ss };
                                 v = mab;
                                 if (hm.altitude > -0.8) {
                                     const msr = A.SearchAltitude(A.Body.Moon, o, -1, A.MakeTime(new Date(ss)), 0.6, -0.84);
@@ -3744,13 +3751,14 @@
                 if (layRef.current) { layRef.current.remove(); layRef.current = null; }
                 if (!c) return;
                 // raster halus: interpolasi bilinear nilai V / q pada piksel 0,25° lalu diklasifikasi (tepi kelas mengikuti kontur, bukan kotak)
-                const isM = crit === 'mabims', isO = crit === 'odeh', COL = isM ? MAB_COL : isO ? ODEH_COL : YALLOP_COL;
+                const isM = crit === 'mk', isO = crit === 'odeh', COL = isM ? MK_COL : isO ? ODEH_COL : YALLOP_COL;
                 const NONE = isO ? -12 : -1.2;   // tanpa hilal (Bulan terbenam dulu / belum ijtimak): nilai sangat rendah
                 const pick = (r, cc) => c.out[r * c.nc + Math.max(0, Math.min(c.nc - 1, cc))];   // tidak melintasi garis tanggal
                 const val = (r, cc) => { const v = pick(r, cc); return v && v.V !== undefined ? (isO ? v.V : v.q) : NONE; };
                 const valA = (r, cc) => { const v = pick(r, cc); return v && v.mAlt !== undefined ? v.mAlt : -10; };
                 const valE = (r, cc) => { const v = pick(r, cc); return v && v.mEl !== undefined ? v.mEl : 0; };
-                const cls = (x, y) => isM ? (x >= 3 && y >= 6.4 ? 'M' : (x >= 3 || (y >= 6.4 && x > 0)) ? 'S' : null) : isO ? (x >= 5.65 ? 'A' : x >= 2 ? 'B' : x >= -0.96 ? 'C' : null) : (x > 0.216 ? 'A' : x > -0.014 ? 'B' : x > -0.160 ? 'C' : x > -0.232 ? 'D' : x > -0.293 ? 'E' : null);
+                const valG = (r, cc) => { const v = pick(r, cc); return v && v.gAlt !== undefined ? v.gAlt : -10; };
+                const cls = (x, y, z) => isM ? ((neo, kh) => neo && kh ? 'KN' : neo ? 'N' : kh ? 'K' : (x >= 3 || (y >= 6.4 && x > 0)) ? 'S' : null)(x >= 3 && y >= 6.4, z >= 5 && y >= 8) : isO ? (x >= 5.65 ? 'A' : x >= 2 ? 'B' : x >= -0.96 ? 'C' : null) : (x > 0.216 ? 'A' : x > -0.014 ? 'B' : x > -0.160 ? 'C' : x > -0.232 ? 'D' : x > -0.293 ? 'E' : null);
                 const bil = (f, r0, c0, tr, tc) => (f(r0, c0) * (1 - tc) + f(r0, c0 + 1) * tc) * (1 - tr) + (f(r0 + 1, c0) * (1 - tc) + f(r0 + 1, c0 + 1) * tc) * tr;
                 const rgb = {}; Object.keys(COL).forEach(k => { const hx = COL[k]; rgb[k] = [parseInt(hx.slice(1, 3), 16), parseInt(hx.slice(3, 5), 16), parseInt(hx.slice(5, 7), 16)]; });
                 const latMax = c.lat0 + (c.nr - 1) * c.step, merc = (la) => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
@@ -3762,7 +3770,7 @@
                     const fr = (la - c.lat0) / c.step, r0 = Math.max(0, Math.min(c.nr - 2, Math.floor(fr))), tr = Math.max(0, Math.min(1, fr - r0));
                     for (let px = 0; px < CW; px++) {
                         const lo = -180 + (px + 0.5) * 360 / CW, fc = (lo + 180) / c.step, c0 = Math.floor(fc), tc = fc - c0;
-                        const k = isM ? cls(bil(valA, r0, c0, tr, tc), bil(valE, r0, c0, tr, tc)) : cls(bil(val, r0, c0, tr, tc)); if (!k) continue;
+                        const k = isM ? cls(bil(valA, r0, c0, tr, tc), bil(valE, r0, c0, tr, tc), bil(valG, r0, c0, tr, tc)) : cls(bil(val, r0, c0, tr, tc)); if (!k) continue;
                         const o = (py * CW + px) * 4, q = rgb[k]; dpx[o] = q[0]; dpx[o + 1] = q[1]; dpx[o + 2] = q[2]; dpx[o + 3] = 150;
                     }
                 }
@@ -3771,7 +3779,7 @@
                 g.addTo(m); layRef.current = g;
             });
             const shift = (k) => { const d = new Date(Date.UTC(day.Y, day.M - 1, day.D + k)); setDay({ Y: d.getUTCFullYear(), M: d.getUTCMonth() + 1, D: d.getUTCDate() }); };
-            const classes = crit === 'mabims' ? ['M', 'S'] : crit === 'odeh' ? ['A', 'B', 'C'] : ['A', 'B', 'C', 'D', 'E'];
+            const classes = crit === 'mk' ? ['KN', 'N', 'K', 'S'] : crit === 'odeh' ? ['A', 'B', 'C'] : ['A', 'B', 'C', 'D', 'E'];
             return (
                 <div className="space-y-2">
                     <div className="flex items-center gap-2">
@@ -3780,7 +3788,7 @@
                         <button onClick={() => shift(1)} className="w-9 h-9 rounded-full bg-slate-100 font-black">›</button>
                     </div>
                     <div className="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-lg">
-                        {[['mabims', MB.name], ['odeh', rr.odeh], ['yallop', rr.yallop]].map(([k, lb]) => <button key={k} onClick={() => setCrit(k)} className={`py-1.5 text-[11px] font-bold rounded-md ${crit === k ? 'bg-white text-emerald-700 shadow' : 'text-slate-500'}`}>{lb}</button>)}
+                        {[['mk', MK.tab], ['odeh', rr.odeh], ['yallop', rr.yallop]].map(([k, lb]) => <button key={k} onClick={() => setCrit(k)} className={`py-1.5 text-[11px] font-bold rounded-md ${crit === k ? 'bg-white text-emerald-700 shadow' : 'text-slate-500'}`}>{lb}</button>)}
                     </div>
                     <div className="relative">
                         <div ref={elRef} className="w-full h-64 rounded-xl border border-slate-200 z-0" />
@@ -3788,9 +3796,10 @@
                         {prog !== null && <div className="absolute inset-0 z-[400] flex items-center justify-center bg-white/60"><div className="text-xs font-bold text-emerald-800">{h.vm_calc.replace('{p}', prog)}</div></div>}
                     </div>
                     <div className="space-y-0.5">
-                        {classes.map(c => <div key={c} className="flex items-center gap-2 text-[10px] text-slate-600"><span className="inline-block w-3 h-3 rounded-sm shrink-0" style={{ background: (crit === 'mabims' ? MAB_COL : crit === 'odeh' ? ODEH_COL : YALLOP_COL)[c], opacity: 0.75 }}></span>{crit !== 'mabims' && <b>{c}</b>} {(crit === 'mabims' ? MB : crit === 'odeh' ? rr.odeh_c : rr.yallop_c)[c]}</div>)}
+                        {classes.map(c => <div key={c} className="flex items-center gap-2 text-[10px] text-slate-600"><span className="inline-block w-3 h-3 rounded-sm shrink-0" style={{ background: (crit === 'mk' ? MK_COL : crit === 'odeh' ? ODEH_COL : YALLOP_COL)[c], opacity: 0.75 }}></span>{crit !== 'mk' && <b>{c}</b>} {(crit === 'mk' ? MK : crit === 'odeh' ? rr.odeh_c : rr.yallop_c)[c]}</div>)}
                     </div>
-                    <p className="text-[10px] text-slate-500 leading-snug">ⓘ {crit === 'mabims' ? MB.note : h.vm_note}</p>
+                    {crit === 'mk' && VIS_CACHE[key] && (() => { const c = VIS_CACHE[key], mid = Date.UTC(day.Y, day.M - 1, day.D + 1); let hit = null, am = null; c.out.forEach((v, i) => { if (!v || v.gAlt === undefined || !(v.gAlt >= 5 && v.mEl >= 8)) return; const [la, lo] = c.cells[i]; if (v.ss < mid) { if (!hit || v.ss < hit.ss) hit = { ...v, la, lo }; } else if (lo <= -30 && lo >= -170 && (!am || v.ss < am.ss)) am = { ...v, la, lo }; }); const pl = (x) => `${Math.abs(x.la)}°${x.la < 0 ? 'S' : 'N'} ${Math.abs(x.lo)}°${x.lo < 0 ? 'W' : 'E'}`, tm = (x) => { const d = new Date(x.ss); return `${F.pad2(d.getUTCHours())}.${F.pad2(d.getUTCMinutes())}`; }; return <p className={`text-[11px] font-bold leading-snug rounded-lg px-2 py-1.5 ${hit ? 'bg-blue-50 text-blue-800' : 'bg-slate-50 text-slate-600'}`}>{hit ? MK.kh_yes.replace('{p}', pl(hit)).replace('{t}', tm(hit)) : am ? MK.kh_am.replace('{p}', pl(am)) : MK.kh_no}</p>; })()}
+                    <p className="text-[10px] text-slate-500 leading-snug">ⓘ {crit === 'mk' ? MK.note : h.vm_note}</p>
                 </div>
             );
         };
